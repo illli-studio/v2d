@@ -877,9 +877,9 @@ a:hover { text-decoration: underline; }
   width: 76px; height: 76px; border-radius: 22px; background: #fff;
   border: 1px solid rgba(20, 21, 24, 0.045);
   box-shadow: 0 12px 30px rgba(24, 34, 68, 0.07);
-  display: inline-flex; align-items: center; justify-content: center; font-size: 30px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 36px;
 }
-.v2d-squircle-box img { width: 42px; height: 42px; object-fit: contain; }
+.v2d-squircle-box img { width: 38px; height: 38px; object-fit: contain; border-radius: 9px; }
 .v2d-squircle span { font-size: 12.5px; font-weight: 540; }
 
 /* Ultra-Clean Download CTA + Calm 3-Step Install Band */
@@ -1260,7 +1260,7 @@ function buildLangSite(lang, registry, docs, blog) {
     actions: (p.manifest.actions || [])
       .filter((a) => a.when !== 'stopped' && a.when !== 'waiting_approval' && a.when !== 'voice_active')
       .slice(0, 4)
-      .map((a) => ({ label: a.label, hint: a.hint || '', kind: a.kind || 'secondary' })),
+      .map((a) => ({ label: a.label, hint: a.hint || (lang === 'en' ? 'One tap' : '一键触发'), kind: a.kind || 'secondary' })),
   }))
 
   // 1. Home — Warm-Ivory + Atmospheric Sky-Cloud Product Landing
@@ -1272,18 +1272,18 @@ function buildLangSite(lang, registry, docs, blog) {
 
   const scenarios = isEn
     ? [
-        { tag: 'AI Coding', color: 'rgb(178, 185, 194)', bg: 'linear-gradient(155deg,#e2efff 0%,#eff6ff 55%,#eef2ff 100%)', badge: 'Claude Code · Hook Sync', cardTitle: 'Waiting for Approval', cardSub: 'cargo test --workspace · Tap Allow on phone', title: 'Approve AI Agents from Anywhere', desc: 'Cursor, Claude Code, and Codex pause for approvals while running tasks. Tap once on your phone to approve, reject, or dictate the next prompt.' },
-        { tag: 'Low-Latency Mic', color: 'rgb(210, 189, 206)', bg: 'linear-gradient(155deg,#e5f3ff 0%,#f5f0ff 55%,#fff1f2 100%)', badge: '48 kHz PCM · Direct LAN', cardTitle: 'Whisper-Clear Voice Route', cardSub: 'Phone Mic → VB-Cable / V2DMicrophone', title: 'Speak Quietly, Captured Clearly', desc: 'Direct 48 kHz PCM audio travels strictly over your local Wi-Fi into your computer virtual microphone — zero cloud relays, ultra-low latency.' },
-        { tag: 'Live & Studio', color: 'rgb(187, 194, 162)', bg: 'linear-gradient(155deg,#e8f5ee 0%,#eff8ff 60%,#f5f7fb 100%)', badge: 'OBS Studio · Dual-OS', cardTitle: 'Recording Active · 00:18:42', cardSub: 'Mod + Shift + R · Mute / Stream Ready', title: 'One-Tap OBS & Media Control', desc: 'Start recording, toggle streaming, mute audio, or skip tracks straight from your phone without ever switching away from your main screen.' },
-        { tag: 'Wireless Slides', color: 'rgb(155, 192, 226)', bg: 'linear-gradient(155deg,#e3f1ff 0%,#f0f7ff 55%,#fff7ed 100%)', badge: 'PowerPoint · WPS · Keynote', cardTitle: 'Slide 08 / 24 · Presenting', cardSub: 'Auto F5 (Win) / ⌥⌘P (macOS)', title: 'Walk Around While Presenting', desc: 'One slide deck card works natively across PowerPoint, WPS, and macOS Keynote with automatic OS key mapping.' },
-        { tag: 'AI Built Plugins', color: 'rgb(197, 178, 165)', bg: 'linear-gradient(155deg,#f5efe9 0%,#eef5ff 60%,#f5f7fb 100%)', badge: 'schemaVersion: 2 · llms.txt', cardTitle: 'plugin.json Generated', cardSub: 'Saved directly to local v2d plugins folder', title: 'Add Any Desktop App in Seconds', desc: 'Paste our handbook to Cursor, Claude Code, or Codex — your AI writes a dual-OS plugin directly into v2d’s local plugins folder.' },
+        { tag: 'AI Coding', color: '#8391A1', bg: 'linear-gradient(155deg,#e2efff 0%,#eff6ff 55%,#eef2ff 100%)', badge: 'Claude Code · Hook Sync', cardTitle: 'Waiting for Approval', cardSub: 'cargo test --workspace · Tap Allow on phone', title: 'Approve AI Agents from Anywhere', desc: 'Cursor, Claude Code, and Codex pause for approvals while running tasks. Tap once on your phone to approve, reject, or dictate the next prompt.' },
+        { tag: 'Low-Latency Mic', color: '#A58BA2', bg: 'linear-gradient(155deg,#e5f3ff 0%,#f5f0ff 55%,#fff1f2 100%)', badge: '48 kHz PCM · Direct LAN', cardTitle: 'Whisper-Clear Voice Route', cardSub: 'Phone Mic → VB-Cable / V2DMicrophone', title: 'Speak Quietly, Captured Clearly', desc: 'Direct 48 kHz PCM audio travels strictly over your local Wi-Fi into your computer virtual microphone — zero cloud relays, ultra-low latency.' },
+        { tag: 'Live & Studio', color: '#8C9776', bg: 'linear-gradient(155deg,#e8f5ee 0%,#eff8ff 60%,#f5f7fb 100%)', badge: 'OBS Studio · Dual-OS', cardTitle: 'Recording Active · 00:18:42', cardSub: 'Mod + Shift + R · Mute / Stream Ready', title: 'One-Tap OBS & Media Control', desc: 'Start recording, toggle streaming, mute audio, or skip tracks straight from your phone without ever switching away from your main screen.' },
+        { tag: 'Wireless Slides', color: '#6E9BC7', bg: 'linear-gradient(155deg,#e3f1ff 0%,#f0f7ff 55%,#fff7ed 100%)', badge: 'PowerPoint · WPS · Keynote', cardTitle: 'Slide 08 / 24 · Presenting', cardSub: 'Auto F5 (Win) / ⌥⌘P (macOS)', title: 'Walk Around While Presenting', desc: 'One slide deck card works natively across PowerPoint, WPS, and macOS Keynote with automatic OS key mapping.' },
+        { tag: 'AI Built Plugins', color: '#A38B7D', bg: 'linear-gradient(155deg,#f5efe9 0%,#eef5ff 60%,#f5f7fb 100%)', badge: 'schemaVersion: 2 · llms.txt', cardTitle: 'plugin.json Generated', cardSub: 'Saved directly to local v2d plugins folder', title: 'Add Any Desktop App in Seconds', desc: 'Paste our handbook to Cursor, Claude Code, or Codex — your AI writes a dual-OS plugin directly into v2d’s local plugins folder.' },
       ]
     : [
-        { tag: 'AI 编程审批', color: 'rgb(178, 185, 194)', bg: 'linear-gradient(155deg,#e2efff 0%,#eff6ff 55%,#eef2ff 100%)', badge: 'Claude Code · Hook 实时同步', cardTitle: '等待命令审批', cardSub: 'cargo test --workspace · 手机轻点一键放行', title: '离开工位也能随时放行 Agent', desc: 'Cursor、Claude Code、WorkBuddy 跑测试卡在审批时，手机端实时弹出卡片，轻点即可放行、中断或继续口述需求。' },
-        { tag: '局域网无线麦', color: 'rgb(210, 189, 206)', bg: 'linear-gradient(155deg,#e5f3ff 0%,#f5f0ff 55%,#fff1f2 100%)', badge: '48 kHz PCM · 局域网直连', cardTitle: '高清低延迟语音通道', cardSub: '手机麦 → VB-Cable / V2DMicrophone', title: '轻声说话，48 kHz 清晰直达', desc: '手机收音经本地 Wi-Fi 直连进入电脑虚拟麦克风，不经云端中转，低延迟且隐私可控。' },
-        { tag: '录课与直播', color: 'rgb(187, 194, 162)', bg: 'linear-gradient(155deg,#e8f5ee 0%,#eff8ff 60%,#f5f7fb 100%)', badge: 'OBS Studio · 双端适配', cardTitle: '录制进行中 · 00:18:42', cardSub: 'Mod + Shift + R · 推流与静音随时切换', title: '不切窗口，隔空掌控 OBS', desc: '录制、推流、静音切换全部收进手机上的精致按键，全屏演示或录屏时再也不用频繁切窗口找按钮。' },
-        { tag: '无线演示翻页', color: 'rgb(155, 192, 226)', bg: 'linear-gradient(155deg,#e3f1ff 0%,#f0f7ff 55%,#fff7ed 100%)', badge: 'PowerPoint · WPS · Keynote', cardTitle: '第 08 / 24 页 · 放映中', cardSub: '自动映射 F5 (Win) / ⌥⌘P (macOS)', title: '告别翻页笔，手机就是演讲中控', desc: '一套卡片同时兼容 PowerPoint、WPS 与 macOS Keynote，自动适配系统快捷键，走动演讲从容翻页。' },
-        { tag: 'AI 原生插件', color: 'rgb(197, 178, 165)', bg: 'linear-gradient(155deg,#f5efe9 0%,#eef5ff 60%,#f5f7fb 100%)', badge: 'schemaVersion: 2 · llms.txt', cardTitle: '已生成 plugin.json', cardSub: '直接写入本机声控台插件目录，点击扫描即用', title: '想要什么软件，让 AI 现场写', desc: '把官网说明书发给任意 AI Agent，直接往你电脑的插件目录生成双端兼容的 plugin.json，点一下刷新立刻上线。' },
+        { tag: 'AI 编程审批', color: '#8391A1', bg: 'linear-gradient(155deg,#e2efff 0%,#eff6ff 55%,#eef2ff 100%)', badge: 'Claude Code · Hook 实时同步', cardTitle: '等待命令审批', cardSub: 'cargo test --workspace · 手机轻点一键放行', title: '离开工位也能随时放行 Agent', desc: 'Cursor、Claude Code、WorkBuddy 跑测试卡在审批时，手机端实时弹出卡片，轻点即可放行、中断或继续口述需求。' },
+        { tag: '局域网无线麦', color: '#A58BA2', bg: 'linear-gradient(155deg,#e5f3ff 0%,#f5f0ff 55%,#fff1f2 100%)', badge: '48 kHz PCM · 局域网直连', cardTitle: '高清低延迟语音通道', cardSub: '手机麦 → VB-Cable / V2DMicrophone', title: '轻声说话，48 kHz 清晰直达', desc: '手机收音经本地 Wi-Fi 直连进入电脑虚拟麦克风，不经云端中转，低延迟且隐私可控。' },
+        { tag: '录课与直播', color: '#8C9776', bg: 'linear-gradient(155deg,#e8f5ee 0%,#eff8ff 60%,#f5f7fb 100%)', badge: 'OBS Studio · 双端适配', cardTitle: '录制进行中 · 00:18:42', cardSub: 'Mod + Shift + R · 推流与静音随时切换', title: '不切窗口，隔空掌控 OBS', desc: '录制、推流、静音切换全部收进手机上的精致按键，全屏演示或录屏时再也不用频繁切窗口找按钮。' },
+        { tag: '无线演示翻页', color: '#6E9BC7', bg: 'linear-gradient(155deg,#e3f1ff 0%,#f0f7ff 55%,#fff7ed 100%)', badge: 'PowerPoint · WPS · Keynote', cardTitle: '第 08 / 24 页 · 放映中', cardSub: '自动映射 F5 (Win) / ⌥⌘P (macOS)', title: '告别翻页笔，手机就是演讲中控', desc: '一套卡片同时兼容 PowerPoint、WPS 与 macOS Keynote，自动适配系统快捷键，走动演讲从容翻页。' },
+        { tag: 'AI 原生插件', color: '#A38B7D', bg: 'linear-gradient(155deg,#f5efe9 0%,#eef5ff 60%,#f5f7fb 100%)', badge: 'schemaVersion: 2 · llms.txt', cardTitle: '已生成 plugin.json', cardSub: '直接写入本机声控台插件目录，点击扫描即用', title: '想要什么软件，让 AI 现场写', desc: '把官网说明书发给任意 AI Agent，直接往你电脑的插件目录生成双端兼容的 plugin.json，点一下刷新立刻上线。' },
       ]
 
   const topEco = registry.plugins.slice(0, 4)
@@ -1462,6 +1462,12 @@ function buildLangSite(lang, registry, docs, blog) {
       </div>
       <div class="v2d-slide-art" style="background:${s.bg}">
         <span class="v2d-slide-badge">${esc(s.badge)}</span>
+        <svg viewBox="0 0 240 90" width="100%" height="84" fill="none" aria-hidden="true" style="opacity:0.42;margin:auto 0">
+          <path d="M8 54 C 48 16, 86 84, 126 44 S 196 18, 232 52" stroke="#2b8aef" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 64 C 52 28, 92 86, 134 52 S 196 28, 232 60" stroke="#7c8cf8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+          <circle cx="126" cy="44" r="18" stroke="#2b8aef" stroke-opacity="0.28" stroke-width="1.2"/>
+          <circle cx="126" cy="44" r="32" stroke="#2b8aef" stroke-opacity="0.16" stroke-width="1"/>
+        </svg>
         <div class="v2d-slide-ui">
           <strong>${esc(s.cardTitle)}</strong>
           <span>${esc(s.cardSub)}</span>
