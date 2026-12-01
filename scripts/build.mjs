@@ -31,7 +31,7 @@ const I18N = {
     navHome: '首页',
     navDownload: '下载',
     navPlugins: '插件广场',
-    navCreate: 'AI 做插件',
+    navCreate: '制作插件',
     navDocs: '文档',
     navBlog: '博客',
     switchLabel: 'EN',
@@ -100,7 +100,7 @@ const I18N = {
     ],
     pluginsTitle: '插件广场',
     pluginsSub: (n) => `已收录 <strong>${n}</strong> 款声明式插件 · 在声控台桌面端「应用插件 → 插件广场」即可一键搜索安装，无需手动下载。`,
-    btnNewPlugin: 'AI 制作插件说明',
+    btnNewPlugin: '制作插件',
     btnContribute: '如何贡献插件',
     searchPh: '搜索插件名称、标签或功能…',
     noMatch: '还没有收录这款软件？ ',
@@ -152,7 +152,7 @@ const I18N = {
     navHome: 'Home',
     navDownload: 'Download',
     navPlugins: 'Plugins',
-    navCreate: 'AI Plugin Guide',
+    navCreate: 'Build Plugins',
     navDocs: 'Docs',
     navBlog: 'Blog',
     switchLabel: '中文',
@@ -557,16 +557,16 @@ const STYLES = `
   --ink2: #626773;
   --ink3: #8c919c;
   --line: rgba(20, 21, 24, 0.075);
-  --brand: #2b8aef;
-  --brand-deep: #1d70cc;
-  --brand-soft: rgba(43, 138, 239, 0.1);
+  --brand: #5b52f5;
+  --brand-deep: #463cd9;
+  --brand-soft: rgba(91, 82, 245, 0.1);
   --green: #15803d;
   --green-soft: rgba(34, 197, 94, 0.12);
   --radius: 24px;
   --header-h: 76px;
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-y: scroll; scrollbar-gutter: stable; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   background: var(--bg);
@@ -581,7 +581,7 @@ a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 
-/* 76px Transparent-at-Top -> Frosted-on-Scroll Header */
+/* 76px Zero-Jitter Transparent-at-Top -> Frosted-on-Scroll Header */
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: var(--header-h);
   background: transparent;
@@ -589,7 +589,7 @@ a:hover { text-decoration: underline; }
   transition: background 0.28s ease, backdrop-filter 0.28s ease, border-color 0.28s ease;
 }
 .site-header.is-scrolled {
-  background: rgba(250, 249, 246, 0.76);
+  background: rgba(250, 249, 246, 0.78);
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
   border-bottom-color: rgba(20, 21, 24, 0.055);
@@ -598,35 +598,40 @@ a:hover { text-decoration: underline; }
   max-width: 1320px; margin: 0 auto; padding: 0 48px; height: 100%;
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 17.5px; letter-spacing: -0.02em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 17.5px; letter-spacing: -0.02em; flex: none; }
 .brand:hover { text-decoration: none; }
-.brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 3px 10px rgba(20, 21, 24, 0.14); }
-.nav { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 3px 10px rgba(91, 82, 245, 0.22); }
+.nav { display: flex; align-items: center; gap: 28px; }
 .nav a {
-  color: rgba(20, 21, 24, 0.64); font-size: 14px; font-weight: 500; padding: 4px 0;
-  transition: color 0.16s ease;
+  position: relative;
+  color: rgba(20, 21, 24, 0.62); font-size: 14px; font-weight: 540; padding: 6px 0;
+  white-space: nowrap; transition: color 0.16s ease;
 }
 .nav a:hover, .nav a.active { color: var(--ink); text-decoration: none; }
-.nav a.active { font-weight: 640; }
+.nav a.active::after {
+  content: ""; position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%);
+  width: 16px; height: 2px; border-radius: 999px; background: var(--brand);
+}
 .nav-dl-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 36px; padding: 0 18px !important; margin-left: 6px;
+  height: 36px; min-width: 128px; padding: 0 18px !important; margin-left: 6px;
   border-radius: 999px !important; background: #141518 !important; color: #fff !important;
-  font-size: 13.5px !important; font-weight: 580 !important;
+  font-size: 13.5px !important; font-weight: 560 !important;
   box-shadow: 0 6px 18px rgba(20, 21, 24, 0.16);
   transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.16s ease !important;
 }
+.nav-dl-btn::after { display: none !important; }
 .nav-dl-btn:hover { background: #262830 !important; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(20, 21, 24, 0.22); }
-.lang-link { color: rgba(20, 21, 24, 0.5) !important; font-size: 13px !important; }
+.lang-link { color: rgba(20, 21, 24, 0.48) !important; font-size: 13px !important; min-width: 28px; text-align: center; }
 .lang-link:hover { color: var(--ink) !important; }
 
-/* Unified Soft Sky-Cloud Top Wash for All Subpages */
+/* Unified Soft Indigo-Lavender Top Wash for All Subpages */
 .subpage-shell {
   padding-top: calc(var(--header-h) + 34px);
   background:
-    radial-gradient(ellipse 68% 260px at 72% 0%, rgba(126, 200, 252, 0.34), transparent 72%),
-    radial-gradient(ellipse 56% 220px at 18% 0%, rgba(176, 222, 255, 0.28), transparent 70%),
-    linear-gradient(180deg, #dcf0ff 0px, #f2f7fc 130px, #faf9f6 280px);
+    radial-gradient(ellipse 68% 280px at 72% 0%, rgba(132, 122, 255, 0.26), transparent 72%),
+    radial-gradient(ellipse 56% 240px at 18% 0%, rgba(178, 172, 255, 0.24), transparent 70%),
+    linear-gradient(180deg, #e7e5ff 0px, #f4f3fc 140px, #faf9f6 300px);
 }
 
 /* Capsule CTA Buttons + Refined Ambient Aura */
@@ -647,21 +652,21 @@ a:hover { text-decoration: underline; }
 .btn-glow-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
 .btn-glow-bg {
   position: absolute; inset: -6px -10px; border-radius: 999px; z-index: 0; pointer-events: none;
-  background: radial-gradient(circle at 22% 50%, rgba(255, 178, 132, 0.36), transparent 58%),
-              radial-gradient(circle at 78% 50%, rgba(102, 188, 255, 0.42), transparent 58%);
+  background: radial-gradient(circle at 22% 50%, rgba(244, 154, 194, 0.34), transparent 58%),
+              radial-gradient(circle at 78% 50%, rgba(120, 110, 255, 0.42), transparent 58%);
   filter: blur(15px); opacity: 0.52; transition: opacity 0.24s ease, transform 0.24s ease;
 }
 .btn-glow-wrap:hover .btn-glow-bg { opacity: 0.96; transform: scale(1.06); }
 .btn-glow-wrap .btn { position: relative; z-index: 1; }
 
-/* Atmospheric Sky-Cloud Hero Band (starts at y=0 directly behind transparent navbar!) */
+/* Atmospheric Indigo-Lavender Hero Band (matches v2d desktop app identity!) */
 .v2d-hero-band {
   position: relative; overflow: hidden;
   padding: calc(var(--header-h) + 74px) 0 88px;
   background:
-    radial-gradient(ellipse 68% 48% at 72% 0%, rgba(92, 184, 252, 0.62), transparent 64%),
-    radial-gradient(ellipse 62% 44% at 18% 0%, rgba(168, 220, 255, 0.52), transparent 60%),
-    linear-gradient(180deg, #8fd0ff 0%, #c8e7ff 24%, #ecf5fc 54%, #faf9f6 100%);
+    radial-gradient(ellipse 68% 48% at 74% 0%, rgba(122, 112, 255, 0.48), transparent 64%),
+    radial-gradient(ellipse 62% 44% at 18% 0%, rgba(174, 166, 255, 0.44), transparent 60%),
+    linear-gradient(180deg, #c3beff 0%, #dfdcff 24%, #f2f0fc 54%, #faf9f6 100%);
 }
 .v2d-particles {
   position: absolute; top: -18px; right: max(-60px, calc(50% - 720px));
@@ -674,7 +679,7 @@ a:hover { text-decoration: underline; }
   letter-spacing: -0.03em; color: var(--ink);
   display: flex; align-items: baseline; flex-wrap: wrap;
 }
-.v2d-hl-slot { position: relative; display: inline-flex; min-width: 5.4em; color: var(--ink); }
+.v2d-hl-slot { position: relative; display: inline-flex; min-width: 5.4em; white-space: nowrap; color: var(--ink); }
 .v2d-hl-word { display: inline-flex; }
 .v2d-hl-char { display: inline-block; transition: opacity 0.34s ease, filter 0.34s ease, transform 0.34s ease; }
 .v2d-hl-char.is-exit { opacity: 0; filter: blur(6px); transform: translateY(-6px); }
@@ -694,10 +699,10 @@ a:hover { text-decoration: underline; }
   max-width: 920px; margin: 12px auto 0;
   border-radius: 28px; padding: 36px;
   background:
-    radial-gradient(ellipse 75% 70% at 50% 0%, rgba(146, 208, 255, 0.36), transparent 68%),
-    linear-gradient(180deg, rgba(235, 246, 255, 0.88) 0%, rgba(255, 255, 255, 0.96) 100%);
+    radial-gradient(ellipse 75% 70% at 50% 0%, rgba(154, 146, 255, 0.28), transparent 68%),
+    linear-gradient(180deg, rgba(242, 240, 255, 0.88) 0%, rgba(255, 255, 255, 0.96) 100%);
   border: 1px solid rgba(255, 255, 255, 0.98);
-  box-shadow: 0 32px 76px rgba(28, 66, 120, 0.085), 0 1px 3px rgba(20, 21, 24, 0.03);
+  box-shadow: 0 32px 76px rgba(58, 48, 140, 0.085), 0 1px 3px rgba(20, 21, 24, 0.03);
 }
 .v2d-stage-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 24px; align-items: stretch; }
 .v2d-console-mock {
@@ -765,7 +770,7 @@ a:hover { text-decoration: underline; }
 .v2d-feat-row.is-rev .v2d-feat-copy { order: 2; }
 .v2d-pill-tag {
   display: inline-flex; align-items: center; padding: 4px 14px; border-radius: 999px;
-  background: linear-gradient(135deg, #52a8fa, #2b8aef); color: #fff;
+  background: linear-gradient(135deg, #776eff, #5b52f5); color: #fff;
   font-size: 12.5px; font-weight: 560; margin-bottom: 18px;
 }
 .v2d-feat-copy h3 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 720; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); }
@@ -773,11 +778,11 @@ a:hover { text-decoration: underline; }
 .v2d-feat-panel {
   border-radius: 28px; padding: 36px; min-height: 330px;
   background:
-    radial-gradient(ellipse 76% 70% at 18% 16%, rgba(142, 208, 255, 0.38), transparent 64%),
-    radial-gradient(ellipse 68% 64% at 88% 88%, rgba(196, 228, 255, 0.34), transparent 62%),
-    linear-gradient(155deg, #eef6ff 0%, #f8fbff 54%, #f4f7fb 100%);
+    radial-gradient(ellipse 76% 70% at 18% 16%, rgba(154, 146, 255, 0.3), transparent 64%),
+    radial-gradient(ellipse 68% 64% at 88% 88%, rgba(206, 200, 255, 0.28), transparent 62%),
+    linear-gradient(155deg, #f3f1ff 0%, #faf9ff 54%, #f6f5fb 100%);
   border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow: 0 24px 56px rgba(32, 68, 122, 0.065);
+  box-shadow: 0 24px 56px rgba(58, 48, 140, 0.065);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
 }
 .v2d-glass-card {
@@ -803,12 +808,12 @@ a:hover { text-decoration: underline; }
   font-size: 12.5px; font-weight: 540; box-shadow: 0 12px 26px rgba(20, 21, 24, 0.18);
 }
 
-/* Full-Bleed Sky-Blue 3D-Perspective 5-Card Scenarios Carousel */
+/* Full-Bleed Indigo-Lavender 3D-Perspective 5-Card Scenarios Carousel */
 .v2d-carousel-band {
   padding: 104px 0 96px; overflow: hidden;
-  background: linear-gradient(170deg, #6ec0fa 0%, #a2d6ff 38%, #dceeff 72%, #faf9f6 100%);
+  background: linear-gradient(170deg, #7c74ff 0%, #aca6ff 38%, #e2dfff 72%, #faf9f6 100%);
 }
-.v2d-carousel-band .v2d-sec-head h2 { color: #fff; text-shadow: 0 2px 18px rgba(24, 88, 168, 0.14); }
+.v2d-carousel-band .v2d-sec-head h2 { color: #fff; text-shadow: 0 2px 18px rgba(56, 44, 152, 0.16); }
 .v2d-carousel-band .v2d-sec-head p { color: rgba(255, 255, 255, 0.9); }
 .v2d-carousel-stage {
   position: relative; max-width: 1180px; margin: 0 auto; height: 430px;
@@ -894,7 +899,7 @@ a:hover { text-decoration: underline; }
 .v2d-install-clean { max-width: 960px; margin: 56px auto 0; text-align: left; }
 .v2d-install-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
 .v2d-install-bar h3 { font-size: 18px; font-weight: 680; color: var(--ink); }
-.v2d-steps-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.v2d-steps-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; min-height: 148px; }
 .v2d-step-item { padding: 4px 0; }
 .v2d-step-num { font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: 0.04em; margin-bottom: 8px; }
 .v2d-step-item h4 { font-size: 16px; font-weight: 660; color: var(--ink); margin-bottom: 8px; }
@@ -915,9 +920,9 @@ a:hover { text-decoration: underline; }
   box-shadow: 0 10px 30px rgba(20, 24, 38, 0.035);
   border-radius: var(--radius); padding: 22px;
 }
-.plugin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 16px; }
+.plugin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 16px; align-content: start; min-height: 460px; }
 .plugin-card { display: flex; flex-direction: column; gap: 11px; color: inherit; transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.16s ease; }
-.plugin-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 18px 38px rgba(24, 34, 68, 0.075); border-color: rgba(43, 138, 239, 0.28); }
+.plugin-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 18px 38px rgba(42, 36, 110, 0.08); border-color: rgba(91, 82, 245, 0.28); }
 .pc-head { display: flex; align-items: center; gap: 12px; }
 .p-icon { flex: none; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; font-weight: 700; color: var(--brand); line-height: 1; }
 .p-icon img { object-fit: contain; display: block; }
@@ -935,27 +940,106 @@ a:hover { text-decoration: underline; }
 
 .market-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 14px 0 18px; }
 .cat-bar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.cat-btn { height: 34px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink2); font-size: 13px; font-weight: 540; cursor: pointer; }
+.cat-btn { height: 34px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink2); font-size: 13px; font-weight: 540; cursor: pointer; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease; }
 .cat-btn.active { background: #141518; border-color: #141518; color: #fff; }
 .search-input { width: 260px; max-width: 100%; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13.5px; color: var(--ink); outline: none; }
 .search-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
 
-.ai-hero {
-  border-radius: 26px; padding: 36px 38px; margin-bottom: 18px;
-  background: radial-gradient(ellipse 75% 80% at 88% 12%, rgba(124, 196, 250, 0.42), transparent 62%), linear-gradient(150deg, #eaf5ff 0%, #f7faff 60%, #ffffff 100%);
-  color: var(--ink); border: 1px solid rgba(43, 138, 239, 0.14);
+/* Flagship Build Plugins Page (/create/) */
+.bp-hero { text-align: center; max-width: 720px; margin: 0 auto 44px; padding-top: 18px; }
+.bp-kicker {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: 999px;
+  background: rgba(91, 82, 245, 0.09); color: var(--brand); font-size: 12.5px; font-weight: 600;
+  margin-bottom: 18px;
 }
-.ai-hero h1 { font-size: clamp(24px, 3.4vw, 38px); font-weight: 760; line-height: 1.22; letter-spacing: -0.025em; margin-top: 10px; }
-.ai-hero h1 em { font-style: normal; color: var(--brand); }
-.ai-hero p { margin-top: 12px; font-size: 15.5px; color: var(--ink2); max-width: 740px; }
+.bp-hero h1 { font-size: clamp(32px, 4vw, 46px); font-weight: 740; letter-spacing: -0.03em; line-height: 1.2; color: var(--ink); }
+.bp-hero h1 em { font-style: normal; color: var(--brand); }
+.bp-hero p { margin-top: 16px; font-size: 16.5px; color: var(--ink2); line-height: 1.72; }
+
+.bp-studio-wrap {
+  max-width: 920px; margin: 0 auto;
+  border-radius: 28px; padding: 28px;
+  background:
+    radial-gradient(ellipse 72% 60% at 50% 0%, rgba(154, 146, 255, 0.22), transparent 68%),
+    linear-gradient(180deg, rgba(244, 242, 255, 0.85) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 28px 66px rgba(58, 48, 140, 0.075), 0 1px 3px rgba(20, 21, 24, 0.03);
+}
+.bp-studio-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
 .mode-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20, 21, 24, 0.055); flex-wrap: wrap; }
-.mode-btn { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 580; color: var(--ink2); cursor: pointer; }
+.mode-btn { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 540; color: var(--ink2); cursor: pointer; transition: background 0.16s ease, color 0.16s ease; }
 .mode-btn.active { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(20, 21, 24, 0.07); }
-.prompt-box {
-  border-radius: 16px; background: #141622; color: #e8edf8;
-  padding: 20px 22px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 13px; line-height: 1.68; white-space: pre-wrap; word-break: break-word;
+
+.bp-app-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.bp-app-label { font-size: 12.5px; color: var(--ink3); margin-right: 2px; }
+.bp-app-chip {
+  height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(20, 21, 24, 0.08);
+  background: rgba(255, 255, 255, 0.86); color: var(--ink2); font-size: 12.5px; font-weight: 520; cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
+.bp-app-chip:hover, .bp-app-chip.active { border-color: rgba(91, 82, 245, 0.36); color: var(--brand); background: #fff; }
+.bp-app-input {
+  height: 30px; width: 150px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid rgba(20, 21, 24, 0.1); background: #fff; color: var(--ink);
+  font-size: 12.5px; outline: none;
+}
+.bp-app-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+
+.bp-prompt-sheet {
+  border-radius: 20px; background: #141622; color: #e8ecf8;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 18px 42px rgba(14, 18, 34, 0.18);
+  overflow: hidden;
+}
+.bp-sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12px; color: rgba(226, 232, 255, 0.56);
+}
+.bp-dots { display: inline-flex; gap: 6px; }
+.bp-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); display: block; }
+.bp-prompt-body {
+  padding: 20px 22px; min-height: 274px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px; line-height: 1.72; white-space: pre-wrap; word-break: break-word;
+}
+.bp-studio-foot {
+  margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--ink3);
+}
+.bp-spec-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.bp-spec-links a { color: var(--ink2); font-weight: 540; }
+.bp-spec-links a:hover { color: var(--brand); text-decoration: none; }
+
+.bp-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 920px; margin: 56px auto 0; }
+.bp-info-card { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.bp-info-card h3 { font-size: 18px; font-weight: 700; color: var(--ink); }
+.bp-info-card p { font-size: 14px; color: var(--ink2); line-height: 1.68; }
+.bp-path-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; border-radius: 14px; background: #f7f7fb; border: 1px solid rgba(20, 21, 24, 0.055);
+}
+.bp-path-row div { min-width: 0; }
+.bp-path-os { font-size: 11.5px; font-weight: 640; color: var(--ink3); display: block; margin-bottom: 2px; }
+.bp-path-code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: var(--ink);
+  word-break: break-all; display: block;
+}
+.bp-copy-mini {
+  flex: none; height: 28px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid rgba(20, 21, 24, 0.1); background: #fff; color: var(--ink);
+  font-size: 12px; font-weight: 560; cursor: pointer;
+}
+.bp-copy-mini:hover { border-color: var(--brand); color: var(--brand); }
+.bp-contrib-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.bp-contrib-list li { font-size: 14px; color: var(--ink2); line-height: 1.68; padding-left: 22px; position: relative; }
+.bp-contrib-list li::before { content: "→"; position: absolute; left: 0; color: var(--brand); font-weight: 700; }
+.bp-spec-drawer { max-width: 920px; margin: 28px auto 0; }
+.bp-spec-drawer summary {
+  cursor: pointer; list-style: none; text-align: center; font-size: 13.5px; font-weight: 560;
+  color: var(--ink3); padding: 10px;
+}
+.bp-spec-drawer summary:hover { color: var(--ink); }
 
 .docs-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; padding: 28px 0 56px; }
 .docs-nav { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 14px; }
@@ -992,7 +1076,7 @@ a:hover { text-decoration: underline; }
 @media (max-width: 900px) {
   .header-inner { padding: 0 18px; }
   .v2d-particles { opacity: 0.3; right: -200px; }
-  .v2d-stage-grid, .v2d-feat-row, .v2d-feat-row.is-rev, .v2d-steps-3, .docs-layout { grid-template-columns: 1fr; }
+  .v2d-stage-grid, .v2d-feat-row, .v2d-feat-row.is-rev, .v2d-steps-3, .bp-two-col, .docs-layout { grid-template-columns: 1fr; }
   .v2d-feat-row.is-rev .v2d-feat-copy { order: 0; }
   .v2d-slide { grid-template-columns: 1fr; height: auto; min-height: 360px; }
   .v2d-slide-art { margin: 0 14px 14px; min-height: 150px; }
@@ -1054,6 +1138,7 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
     </nav>
   </div>
 </header>
+<script>;(()=>{const u=(navigator.userAgent||'')+' '+(navigator.platform||''),b=document.getElementById('nav-dl-btn');if(!b)return;const e='${lang}'==='en';if(/mac/i.test(u)&&!/iphone|ipad/i.test(u))b.textContent=e?'Download macOS':'下载 macOS 版';else if(/win/i.test(u))b.textContent=e?'Download Windows':'下载 Windows 版'})()</script>
 <main class="${isHome ? '' : 'subpage-shell'}">${bodyHtml}</main>
 <footer class="site-footer">
   <div class="footer-links">
@@ -1462,11 +1547,11 @@ function buildLangSite(lang, registry, docs, blog) {
       </div>
       <div class="v2d-slide-art" style="background:${s.bg}">
         <span class="v2d-slide-badge">${esc(s.badge)}</span>
-        <svg viewBox="0 0 240 90" width="100%" height="84" fill="none" aria-hidden="true" style="opacity:0.42;margin:auto 0">
-          <path d="M8 54 C 48 16, 86 84, 126 44 S 196 18, 232 52" stroke="#2b8aef" stroke-width="2" stroke-linecap="round"/>
-          <path d="M8 64 C 52 28, 92 86, 134 52 S 196 28, 232 60" stroke="#7c8cf8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
-          <circle cx="126" cy="44" r="18" stroke="#2b8aef" stroke-opacity="0.28" stroke-width="1.2"/>
-          <circle cx="126" cy="44" r="32" stroke="#2b8aef" stroke-opacity="0.16" stroke-width="1"/>
+        <svg viewBox="0 0 240 90" width="100%" height="84" fill="none" aria-hidden="true" style="opacity:0.44;margin:auto 0">
+          <path d="M8 54 C 48 16, 86 84, 126 44 S 196 18, 232 52" stroke="#5b52f5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 64 C 52 28, 92 86, 134 52 S 196 28, 232 60" stroke="#8b5cf6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+          <circle cx="126" cy="44" r="18" stroke="#5b52f5" stroke-opacity="0.28" stroke-width="1.2"/>
+          <circle cx="126" cy="44" r="32" stroke="#5b52f5" stroke-opacity="0.16" stroke-width="1"/>
         </svg>
         <div class="v2d-slide-ui">
           <strong>${esc(s.cardTitle)}</strong>
@@ -1716,10 +1801,10 @@ function buildLangSite(lang, registry, docs, blog) {
       const u = i / (perRibbon - 1)
       const spread = (Math.random() - 0.5) * 44
       const env = Math.sin(u * Math.PI)
-      let color = 'rgba(56, 189, 248, 0.55)'
-      if (r === 1 || r === 2) color = 'rgba(43, 138, 239, 0.52)'
-      else if (r === 3 || r === 4) color = 'rgba(129, 140, 248, 0.46)'
-      else if (r === 5) color = 'rgba(244, 132, 95, 0.42)'
+      let color = 'rgba(91, 82, 245, 0.56)'
+      if (r === 1 || r === 2) color = 'rgba(124, 108, 255, 0.52)'
+      else if (r === 3 || r === 4) color = 'rgba(96, 165, 250, 0.46)'
+      else if (r === 5) color = 'rgba(217, 119, 170, 0.42)'
       pts.push({
         u, r, env, spread,
         size: 1.1 + Math.random() * 2.1,
@@ -1870,139 +1955,229 @@ function buildLangSite(lang, registry, docs, blog) {
     }))
   }
 
-  // 4. Pure, Crisp AI Agent Plugin Handbook (/create/) — Zero forms, pure spec + copyable AI prompt!
-  const promptLocal = lang === 'en'
-    ? `Create a v2d (声控台) plugin for "<App Name>" and install it directly on my computer.
+  // 4. Flagship Build Plugins Handbook (/create/)
+  const quickApps = isEn
+    ? ['Notion', 'Figma', 'VS Code', 'Discord', 'Blender']
+    : ['Notion', '剪映', 'Figma', '微信', 'VS Code']
 
-1. Read the official plugin specification at:
-   ${SITE_ORIGIN}/plugin-spec.md
-   (Overview: ${SITE_ORIGIN}/llms.txt)
-2. Design a clean dual-OS (Windows + macOS) schemaVersion: 2 plugin JSON with:
-   - An appropriate Emoji icon (e.g. "📝", "🎬", "🎵") and soft iconBg
+  const promptLocalTpl = isEn
+    ? `Create a dual-OS (Windows + macOS) v2d plugin for "{{APP}}" and install it directly on my computer.
+
+1. Read the official plugin spec: ${SITE_ORIGIN}/plugin-spec.md
+   (Agent overview: ${SITE_ORIGIN}/llms.txt)
+2. Generate a clean schemaVersion: 2 plugin.json with:
+   - An appropriate Emoji icon and soft iconBg
    - Accurate detect.windowPatterns & exePaths for BOTH Windows and macOS (/Applications/<App>.app)
-   - 4 to 6 genuinely useful mobile remote buttons (use "Mod +" so hotkeys work as Ctrl on Windows and Cmd on macOS, or add "chordMac" / "hintMac" when shortcuts differ)
-3. Save the file directly into my local v2d plugins directory:
+   - 4 to 6 high-frequency mobile buttons (use "Mod +" for Ctrl/Cmd, or "chordMac" / "hintMac" when OS shortcuts differ)
+3. Write the file directly into my local v2d plugins directory:
    - Windows: %APPDATA%\\dev.v2d.desktop\\plugins\\<id>\\plugin.json
    - macOS: ~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json
-4. Tell me once saved so I can click "Scan" in v2d Desktop to activate it immediately.`
-    : `请帮我为「<软件名，例如 Notion / 剪映 / Figma>」制作一个声控台 (v2d) 插件，并直接保存到我电脑的软件插件目录中。
+4. Let me know once saved so I can click "Scan" in v2d Desktop.`
+    : `请帮我为「{{APP}}」制作一个兼容 Windows 与 macOS 双端的声控台 (v2d) 插件，并直接保存到本机插件目录。
 
-1. 先读取官方插件规范：
-   ${SITE_ORIGIN}/plugin-spec.md
-   （索引概览：${SITE_ORIGIN}/llms.txt）
-2. 按 schemaVersion: 2 生成一份兼容 Windows 与 macOS 双端的干净 plugin.json：
-   - 图标直接选一个贴切的 Emoji（如 "📝"、"🎬"、"🎵"）配柔和 iconBg
+1. 先读取官方插件规范：${SITE_ORIGIN}/plugin-spec.md
+   （规范索引：${SITE_ORIGIN}/llms.txt）
+2. 按 schemaVersion: 2 生成干净的 plugin.json：
+   - 选一个贴切的 Emoji 图标与柔和的 iconBg
    - 写准该软件的 detect.windowPatterns 及双端 exePaths（含 /Applications/<App>.app）
-   - 设计 4~6 个高频好用的手机控制按键（快捷键优先用 "Mod +"，Windows 自动映射 Ctrl、Mac 自动映射 ⌘，有差异可加 "chordMac" / "hintMac"）
-3. 直接把文件写入本机声控台插件目录：
+   - 设计 4~6 个高频好用的手机按键（快捷键优先用 "Mod +" 自动适配 Ctrl / ⌘，有差异可加 "chordMac" / "hintMac"）
+3. 直接写入我电脑的声控台插件目录：
    - Windows：%APPDATA%\\dev.v2d.desktop\\plugins\\<id>\\plugin.json
    - macOS：~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json
-4. 写完告诉我，我在桌面端「应用插件」点一下「扫描本机」即可立即使用并同步到手机。`
+4. 写完告诉我，我在桌面端「应用插件」点「扫描本机」即可生效。`
 
-  const promptPr = lang === 'en'
-    ? `Build a v2d (声控台) plugin for "<App Name>" and submit a Pull Request to the official marketplace.
+  const promptPrTpl = isEn
+    ? `Create a dual-OS v2d plugin for "{{APP}}" and open a Pull Request to the official marketplace.
 
 1. Read ${SITE_ORIGIN}/plugin-spec.md and ${SITE_ORIGIN}/llms.txt.
-2. Clone/fork https://github.com/${SITE_REPO}.
-3. Create plugins/<id>/plugin.json (schemaVersion: 2) with Emoji icon or icon.svg, accurate detect rules, 4–6 practical buttons, and both description (ZH) & descriptionEn (EN).
-4. Run \`npm run build\` to validate the schema and regenerate registry.json + plugins/dist/<id>.v2dplugin.
+2. Fork or clone https://github.com/${SITE_REPO}.
+3. Add plugins/<id>/plugin.json (schemaVersion: 2) with Emoji icon or icon.svg, Windows + macOS paths & Mod hotkeys, and both ZH & EN descriptions.
+4. Run \`npm run build\` to validate and regenerate registry.json.
 5. Open a Pull Request to main.`
-    : `请帮我为「<软件名>」制作一个声控台 (v2d) 插件，并提交 Pull Request 贡献到官方插件广场。
+    : `请帮我为「{{APP}}」制作一个双端兼容的声控台 (v2d) 插件，并提交 PR 贡献到官方插件广场。
 
 1. 先读取规范：${SITE_ORIGIN}/plugin-spec.md 与 ${SITE_ORIGIN}/llms.txt。
-2. 克隆或 Fork 仓库 https://github.com/${SITE_REPO}。
-3. 在 plugins/<id>/ 下创建 plugin.json（schemaVersion: 2），选好 Emoji 图标（或放 icon.svg），补齐窗口识别规则、4~6 个高频按键及中英文简介（description / descriptionEn）。
-4. 运行 \`npm run build\` 自动校验并更新 registry.json 与 plugins/dist/<id>.v2dplugin。
-5. 提交 Pull Request 到 main 分支。`
+2. Fork 或克隆仓库 https://github.com/${SITE_REPO}。
+3. 在 plugins/<id>/ 下新增 plugin.json（schemaVersion: 2），选好 Emoji 图标（或放 icon.svg），补齐 Windows + macOS 识别路径、Mod 快捷键与中英文简介。
+4. 运行 \`npm run build\` 自动校验并更新 registry.json。
+5. 向 main 分支提交 Pull Request。`
+
+  const defaultAppName = quickApps[0]
+  const winPathStr = '%APPDATA%\\dev.v2d.desktop\\plugins\\<id>\\plugin.json'
+  const macPathStr = '~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json'
 
   const createBody = `
-<section class="sec" style="padding-top:30px">
-  <div class="wrap" style="max-width:920px">
-    <div class="ai-hero">
-      <div class="hero-kicker"><span class="hero-dot"></span>${esc(t.createBadge)}</div>
-      <h1>${t.createH1}</h1>
-      <p>${t.createLead}</p>
+<section class="sec" style="padding-top:16px;padding-bottom:76px">
+  <div class="wrap">
+    <div class="bp-hero">
+      <div class="bp-kicker">${isEn ? 'Open Declarative Ecosystem · schemaVersion 2' : '开放插件生态 · 无需手写配置'}</div>
+      <h1>${isEn ? 'One Prompt.<br><em>Any Desktop App.</em>' : '一句话，让 AI<br><em>为你制作插件</em>'}</h1>
+      <p>${isEn
+        ? 'You never need to write JSON by hand. Copy the prompt below into Cursor, Claude Code, Codex, or ChatGPT — your AI writes a dual-OS plugin straight into your local v2d folder.'
+        : '人类无需手写配置文件。复制下方提示词发给 Cursor、Claude Code、Codex 或任意 AI Agent，AI 会自动读取规范并将双端兼容插件直接写入你的软件插件目录。'}</p>
     </div>
 
-    <div class="card" style="display:flex;flex-direction:column;gap:14px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+    <div class="bp-studio-wrap">
+      <div class="bp-studio-bar">
         <div class="mode-tabs" role="tablist">
-          <button type="button" class="mode-btn active" data-mode="local">${esc(t.modeLocal)}</button>
-          <button type="button" class="mode-btn" data-mode="pr">${esc(t.modePr)}</button>
+          <button type="button" class="mode-btn active" data-mode="local">${isEn ? 'Save Locally (Instant Use)' : '本机直用（写入软件目录）'}</button>
+          <button type="button" class="mode-btn" data-mode="pr">${isEn ? 'Contribute via PR' : '贡献到官方广场（提交 PR）'}</button>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" id="copy-ai-prompt">${esc(t.btnCopyPrompt)}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="copy-ai-prompt">${isEn ? 'Copy Prompt' : '复制提示词'}</button>
       </div>
 
-      <div class="prompt-box" id="ai-prompt-out">${esc(promptLocal)}</div>
+      <div class="bp-app-bar">
+        <span class="bp-app-label">${isEn ? 'Target app:' : '目标软件：'}</span>
+        ${quickApps.map((a, i) => `<button type="button" class="bp-app-chip${i === 0 ? ' active' : ''}" data-app="${esc(a)}">${esc(a)}</button>`).join('')}
+        <input type="text" class="bp-app-input" id="bp-custom-app" placeholder="${isEn ? 'Or type any app…' : '或输入任意软件名…'}" aria-label="${isEn ? 'Target app name' : '目标软件名称'}">
+      </div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)">
-        <span style="font-size:13px;color:var(--ink2)"><strong>${esc(t.specLinksTitle)}：</strong></span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn btn-sm" href="/llms.txt" target="_blank">llms.txt ↗</a>
-          <a class="btn btn-sm" href="/plugin-spec.md" target="_blank">plugin-spec.md ↗</a>
-          <a class="btn btn-sm" href="/registry.json" target="_blank">registry.json ↗</a>
+      <div class="bp-prompt-sheet">
+        <div class="bp-sheet-head">
+          <span class="bp-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>v2d · AI Agent Prompt</span>
+        </div>
+        <div class="bp-prompt-body" id="ai-prompt-out">${esc(promptLocalTpl.replace('{{APP}}', defaultAppName))}</div>
+      </div>
+
+      <div class="bp-studio-foot">
+        <span>${isEn ? 'Works with Cursor, Claude Code, Codex, Antigravity & ChatGPT' : '适用于 Cursor · Claude Code · Codex · Antigravity · ChatGPT'}</span>
+        <div class="bp-spec-links">
+          <a href="/llms.txt" target="_blank">llms.txt ↗</a>
+          <a href="/plugin-spec.md" target="_blank">plugin-spec.md ↗</a>
+          <a href="/registry.json" target="_blank">registry.json ↗</a>
         </div>
       </div>
     </div>
 
-    <div class="card prose" style="margin-top:16px">
-      <h2 style="margin-top:0">${esc(t.localDirTitle)}</h2>
-      <p>${t.localDirSub}</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>OS</th><th>Plugin Path</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Windows</strong></td><td><code>%APPDATA%\\dev.v2d.desktop\\plugins\\&lt;id&gt;\\plugin.json</code></td></tr>
-            <tr><td><strong>macOS</strong></td><td><code>~/Library/Application Support/dev.v2d.desktop/plugins/&lt;id&gt;/plugin.json</code></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h2>${esc(t.contribTitle)}</h2>
-      <ol>
-        ${t.contribSteps.map((s) => `<li>${s}</li>`).join('')}
-      </ol>
-
-      <h2>${esc(t.specRefTitle)}</h2>
-      <p>${t.specRefSub}</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Field</th><th>Values</th></tr></thead>
-          <tbody>
-            <tr><td><code>icon</code></td><td>Emoji (<code>"🎬"</code>, <code>"📝"</code>, <code>"🎵"</code>) · <code>icon.svg</code> · <code>data:image/...</code></td></tr>
-            <tr><td><code>exec.type</code></td><td><code>focus</code> · <code>hotkey</code> (<code>chord</code>) · <code>send_text</code> (<code>text</code>) · <code>uia</code> (<code>target</code>) · <code>reset</code></td></tr>
-            <tr><td><code>when</code></td><td><code>always</code> · <code>stopped</code> · <code>running</code> · <code>waiting_approval</code> · <code>running_or_wait</code></td></tr>
-            <tr><td><code>ui</code></td><td><code>"compose"</code> (opens mobile keyboard input sheet on tap)</td></tr>
-          </tbody>
-        </table>
+    <div style="max-width:920px;margin:64px auto 0">
+      <div class="v2d-steps-3">
+        <div class="v2d-step-item">
+          <div class="v2d-step-num">01</div>
+          <h4>${isEn ? 'Send Prompt to Your AI' : '复制提示词发给 AI'}</h4>
+          <p>${isEn ? 'Pick or type any desktop app above, click Copy Prompt, and paste it directly into your coding or chat agent.' : '在上方点选或输入任意想控制的桌面软件，一键复制提示词发给你的 AI 助手。'}</p>
+        </div>
+        <div class="v2d-step-item">
+          <div class="v2d-step-num">02</div>
+          <h4>${isEn ? 'AI Writes Dual-OS Manifest' : 'AI 自动生成并落盘'}</h4>
+          <p>${isEn ? 'Your agent fetches plugin-spec.md, picks an Emoji icon, maps Windows & macOS shortcuts, and saves plugin.json to disk.' : 'AI 会读取官方规范，自动补齐 Windows 与 macOS 双端路径和 Mod 快捷键，并直接保存到本机插件目录。'}</p>
+        </div>
+        <div class="v2d-step-item">
+          <div class="v2d-step-num">03</div>
+          <h4>${isEn ? 'Scan & Sync to Mobile' : '点一下扫描即刻生效'}</h4>
+          <p>${isEn ? 'Click Plugins → Scan inside v2d Desktop. Your new card loads immediately and syncs live to the WeChat Mini Program.' : '在声控台桌面端「应用插件」点击「扫描本机」，新卡片立刻出现并自动同步至微信小程序。'}</p>
+        </div>
       </div>
     </div>
+
+    <div class="bp-two-col">
+      <div class="card bp-info-card">
+        <h3>${isEn ? 'Local Plugin Directories' : '本机插件目录'}</h3>
+        <p>${isEn ? 'AI Agents can write directly to these paths — zero restart needed, just click Scan in v2d Desktop.' : 'AI 可直接将生成的 plugin.json 写入以下目录，软件内点「扫描本机」即可加载：'}</p>
+        <div class="bp-path-row">
+          <div>
+            <span class="bp-path-os">Windows</span>
+            <span class="bp-path-code">${esc(winPathStr)}</span>
+          </div>
+          <button type="button" class="bp-copy-mini" data-copy="${esc(winPathStr)}">${isEn ? 'Copy' : '复制'}</button>
+        </div>
+        <div class="bp-path-row">
+          <div>
+            <span class="bp-path-os">macOS</span>
+            <span class="bp-path-code">${esc(macPathStr)}</span>
+          </div>
+          <button type="button" class="bp-copy-mini" data-copy="${esc(macPathStr)}">${isEn ? 'Copy' : '复制'}</button>
+        </div>
+      </div>
+
+      <div class="card bp-info-card">
+        <h3>${isEn ? 'Share with Every v2d User' : '贡献到官方插件广场'}</h3>
+        <p>${isEn ? 'Built a great plugin? Publish it to illli-studio/v2d so everyone can install it inside v2d Desktop in one click.' : '做出的插件很好用？欢迎分享到官方广场，审核通过后所有用户都能在软件内一键安装：'}</p>
+        <ul class="bp-contrib-list">
+          <li>${isEn
+            ? 'Switch above to <strong>Contribute via PR</strong> and let your AI add <code>plugins/&lt;id&gt;/plugin.json</code>, run <code>npm run build</code>, and open a PR.'
+            : '切到上方「贡献到官方广场」，让 AI 自动在 <code>plugins/&lt;id&gt;/</code> 写入文件、运行 <code>npm run build</code> 并提交 Pull Request。'}</li>
+          <li>${isEn
+            ? 'No Git? Paste the generated JSON straight into our <a href="https://github.com/illli-studio/v2d/issues/new?template=plugin-submission.yml" target="_blank" rel="noopener">GitHub Plugin Submission Form ↗</a>.'
+            : '不想折腾 Git？直接打开 <a href="https://github.com/illli-studio/v2d/issues/new?template=plugin-submission.yml" target="_blank" rel="noopener">插件投稿表单 ↗</a> 粘贴 JSON 即可由维护者合入。'}</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="bp-spec-drawer">
+      <summary>${isEn ? 'View schemaVersion: 2 technical capabilities ▾' : '展开查看 schemaVersion: 2 核心能力说明 ▾'}</summary>
+      <div class="card prose" style="margin-top:10px">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>${isEn ? 'Field' : '字段'}</th><th>${isEn ? 'Capabilities' : '说明与取值'}</th></tr></thead>
+            <tbody>
+              <tr><td><code>icon</code></td><td>Emoji (<code>"🎬"</code>, <code>"📝"</code>, <code>"🎵"</code>) · <code>icon.svg</code> · <code>data:image/...</code></td></tr>
+              <tr><td><code>detect.exePaths</code></td><td>${isEn ? 'Supports both Windows paths and macOS <code>/Applications/&lt;App&gt;.app</code> bundles' : '同时支持 Windows 路径与 macOS <code>/Applications/&lt;App&gt;.app</code> 应用包'}</td></tr>
+              <tr><td><code>exec.type</code></td><td><code>focus</code> · <code>hotkey</code> (<code>Mod + ...</code> / <code>chordMac</code>) · <code>send_text</code> · <code>uia</code> · <code>reset</code></td></tr>
+              <tr><td><code>ui</code></td><td><code>"compose"</code> (${isEn ? 'opens mobile keyboard input sheet' : '手机端点击弹出键盘快捷输入框'})</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
   </div>
 </section>`
 
   const createScript = `<script>
 (() => {
-  const prompts = { local: ${JSON.stringify(promptLocal)}, pr: ${JSON.stringify(promptPr)} }
+  const tpls = { local: ${JSON.stringify(promptLocalTpl)}, pr: ${JSON.stringify(promptPrTpl)} }
   const out = document.getElementById('ai-prompt-out')
   const copyBtn = document.getElementById('copy-ai-prompt')
-  let active = 'local'
+  const customInput = document.getElementById('bp-custom-app')
+  const appChips = [...document.querySelectorAll('.bp-app-chip')]
+  let activeMode = 'local'
+  let currentApp = ${JSON.stringify(defaultAppName)}
+
+  function renderPrompt() {
+    const app = (currentApp || '').trim() || ${JSON.stringify(defaultAppName)}
+    out.textContent = tpls[activeMode].replace('{{APP}}', app)
+  }
+
   document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.mode-btn').forEach((x) => x.classList.remove('active'))
     b.classList.add('active')
-    active = b.dataset.mode || 'local'
-    out.textContent = prompts[active]
+    activeMode = b.dataset.mode || 'local'
+    renderPrompt()
   }))
+
+  appChips.forEach((chip) => chip.addEventListener('click', () => {
+    appChips.forEach((x) => x.classList.remove('active'))
+    chip.classList.add('active')
+    currentApp = chip.dataset.app || ''
+    if (customInput) customInput.value = ''
+    renderPrompt()
+  }))
+
+  if (customInput) {
+    customInput.addEventListener('input', () => {
+      const v = customInput.value.trim()
+      if (v) {
+        appChips.forEach((x) => x.classList.remove('active'))
+        currentApp = v
+      } else {
+        appChips[0]?.classList.add('active')
+        currentApp = appChips[0]?.dataset.app || ${JSON.stringify(defaultAppName)}
+      }
+      renderPrompt()
+    })
+  }
+
   copyBtn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(prompts[active]) } catch {}
+    try { await navigator.clipboard.writeText(out.textContent || '') } catch {}
     const old = copyBtn.textContent
-    copyBtn.textContent = '${esc(t.copied)}'
-    setTimeout(() => { copyBtn.textContent = old }, 1500)
+    copyBtn.textContent = '${isEn ? 'Copied ✓' : '已复制 ✓'}'
+    setTimeout(() => { copyBtn.textContent = old }, 1600)
   })
 })()
 </script>`
 
   writePage(`${lang}/create/index.html`, pageShell({
-    lang, title: t.createTitle, description: t.createDesc, activeNav: 'create', routeSuffix: '/create/', bodyHtml: createBody, extraScript: createScript,
+    lang, title: isEn ? 'Build Plugins' : '制作插件', description: t.createDesc, activeNav: 'create', routeSuffix: '/create/', bodyHtml: createBody, extraScript: createScript,
   }))
 
   // 5. Docs
