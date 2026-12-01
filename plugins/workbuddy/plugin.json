@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "id": "workbuddy",
+  "name": "WorkBuddy",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "ai",
+  "tags": ["AI", "编程助手", "审批联动"],
+  "description": "自动适配 ~/.workbuddy 与 ~/.codebuddy 配置目录、窗口状态、审批放行与会话日志",
+  "homepage": "https://copilot.tencent.com",
+  "iconBg": "#ffffff",
+  "detect": {
+    "aliases": ["codebuddy", "codebuddy-code"],
+    "windowPatterns": ["workbuddy", "codebuddy"],
+    "startAppPatterns": ["workbuddy", "codebuddy"],
+    "exePaths": [
+      "$LOCALAPPDATA/Programs/WorkBuddy/WorkBuddy.exe",
+      "$LOCALAPPDATA/Programs/CodeBuddy CN/CodeBuddy CN.exe",
+      "$LOCALAPPDATA/workbuddy-ai/WorkBuddy.exe"
+    ],
+    "cliNames": ["workbuddy", "codebuddy"],
+    "sessionDirs": [
+      "$HOME/.workbuddy/sessions",
+      "$HOME/.workbuddy-ai/sessions",
+      "$HOME/.codebuddy/logs",
+      "$APPDATA/WorkBuddy/logs"
+    ]
+  },
+  "hook": {
+    "schema": "nested",
+    "configPaths": [
+      "$HOME/.workbuddy/settings.json",
+      "$HOME/.codebuddy/settings.json",
+      "$HOME/.workbuddy-ai/settings.json"
+    ],
+    "events": [
+      "SessionStart",
+      "UserPromptSubmit",
+      "PreToolUse",
+      "PermissionRequest",
+      "PostToolUse",
+      "PostToolUseFailure",
+      "Stop",
+      "SessionEnd"
+    ]
+  },
+  "actions": [
+    {
+      "id": "launch",
+      "label": "启动 WorkBuddy",
+      "hint": "打开并置顶",
+      "icon": "window",
+      "kind": "primary",
+      "when": "stopped",
+      "exec": { "type": "focus" }
+    },
+    {
+      "id": "reset",
+      "label": "刷新状态",
+      "icon": "refresh",
+      "kind": "secondary",
+      "when": "stopped",
+      "exec": { "type": "reset" }
+    },
+    {
+      "id": "approve_wait",
+      "label": "允许执行",
+      "hint": "点击立即放行",
+      "icon": "check",
+      "kind": "primary",
+      "when": "waiting_approval",
+      "exec": { "type": "uia", "target": "approve" }
+    },
+    {
+      "id": "stop_wait",
+      "label": "拒绝 / 停止",
+      "hint": "中断当前输出",
+      "icon": "stop",
+      "kind": "danger",
+      "when": "waiting_approval",
+      "exec": { "type": "uia", "target": "stop" }
+    },
+    {
+      "id": "focus_wait",
+      "label": "切到窗口",
+      "icon": "window",
+      "kind": "secondary",
+      "when": "waiting_approval",
+      "exec": { "type": "focus" }
+    },
+    {
+      "id": "focus",
+      "label": "切到窗口",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "running",
+      "exec": { "type": "focus" }
+    },
+    {
+      "id": "approve",
+      "label": "允许执行",
+      "icon": "check",
+      "kind": "secondary",
+      "when": "running",
+      "exec": { "type": "uia", "target": "approve" }
+    },
+    {
+      "id": "stop",
+      "label": "停止生成",
+      "icon": "stop",
+      "kind": "secondary",
+      "when": "running",
+      "exec": { "type": "uia", "target": "stop" }
+    },
+    {
+      "id": "new_chat",
+      "label": "新对话",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running",
+      "exec": { "type": "uia", "target": "new_chat" }
+    },
+    {
+      "id": "continue_run",
+      "label": "发「继续」",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "running",
+      "exec": { "type": "send_text", "text": "继续" }
+    },
+    {
+      "id": "voice_input",
+      "label": "语音输入",
+      "hint": "开口转文字",
+      "icon": "mic",
+      "kind": "secondary",
+      "when": "running",
+      "autoMic": true,
+      "exec": { "type": "uia", "target": "composer" }
+    },
+    {
+      "id": "compose",
+      "label": "发文字指令",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "always",
+      "ui": "compose",
+      "exec": { "type": "send_text" }
+    }
+  ]
+}

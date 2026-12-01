@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "id": "claude-code",
+  "name": "Claude Code",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "ai",
+  "tags": ["AI", "终端代理", "Hooks"],
+  "description": "自动识别 claude CLI、~/.claude/settings.json Hooks、终端审批放行与项目会话日志",
+  "homepage": "https://claude.ai/code",
+  "iconBg": "#fff7f0",
+  "detect": {
+    "aliases": ["claude", "claudecode"],
+    "windowPatterns": ["claude", "windowsterminal", "terminal", "powershell", "cmd"],
+    "startAppPatterns": ["claude", "terminal"],
+    "exePaths": ["$HOME/.local/bin/claude.exe"],
+    "cliNames": ["claude"],
+    "sessionDirs": ["$HOME/.claude/projects"],
+    "alwaysShowRunning": true
+  },
+  "hook": {
+    "schema": "nested",
+    "configPaths": ["$HOME/.claude/settings.json"],
+    "events": [
+      "SessionStart",
+      "UserPromptSubmit",
+      "PreToolUse",
+      "PermissionRequest",
+      "PostToolUse",
+      "Stop",
+      "SessionEnd"
+    ]
+  },
+  "actions": [
+    {
+      "id": "approve_wait",
+      "label": "允许执行",
+      "hint": "回车立即放行",
+      "icon": "check",
+      "kind": "primary",
+      "when": "waiting_approval",
+      "exec": { "type": "hotkey", "chord": "Enter" }
+    },
+    {
+      "id": "stop_wait",
+      "label": "拒绝 (Esc)",
+      "hint": "中断当前审批",
+      "icon": "stop",
+      "kind": "danger",
+      "when": "waiting_approval",
+      "exec": { "type": "hotkey", "chord": "Esc" }
+    },
+    {
+      "id": "focus",
+      "label": "切到终端",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "running",
+      "exec": { "type": "focus" }
+    },
+    {
+      "id": "approve",
+      "label": "允许 / 回车",
+      "icon": "check",
+      "kind": "secondary",
+      "when": "running",
+      "exec": { "type": "hotkey", "chord": "Enter" }
+    },
+    {
+      "id": "stop",
+      "label": "取消 (Esc)",
+      "icon": "stop",
+      "kind": "secondary",
+      "when": "running",
+      "exec": { "type": "hotkey", "chord": "Esc" }
+    },
+    {
+      "id": "interrupt",
+      "label": "中断 Ctrl+C",
+      "icon": "stop",
+      "kind": "secondary",
+      "when": "always",
+      "exec": { "type": "hotkey", "chord": "Ctrl + C" }
+    },
+    {
+      "id": "continue_run",
+      "label": "发「继续」",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "always",
+      "exec": { "type": "send_text", "text": "继续" }
+    },
+    {
+      "id": "run_test",
+      "label": "跑测试",
+      "icon": "command",
+      "kind": "secondary",
+      "when": "always",
+      "exec": { "type": "send_text", "text": "请运行测试并修复发现的问题" }
+    },
+    {
+      "id": "compose",
+      "label": "发文字指令",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "always",
+      "ui": "compose",
+      "exec": { "type": "send_text" }
+    }
+  ]
+}

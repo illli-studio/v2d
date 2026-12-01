@@ -1,0 +1,59 @@
+name: 投稿新插件（Plugin Submission）
+description: 向声控台官方插件广场提交一个新的声明式插件
+title: "[插件投稿] "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢为声控台贡献插件！你可以先在官网「插件制作器」生成 JSON 并在桌面端导入实测，再把内容贴到下方；如果你熟悉 Git，也可以直接向 `plugins/<id>/` 提交 Pull Request。
+  - type: input
+    id: plugin_id
+    attributes:
+      label: 插件 ID（小写字母、数字、-、_）
+      placeholder: 例如 obs-studio、powerpoint、windsurf
+    validations:
+      required: true
+  - type: input
+    id: plugin_name
+    attributes:
+      label: 插件显示名称
+      placeholder: 例如 OBS Studio
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属分类
+      options:
+        - ai（AI 助手）
+        - media（影音直播）
+        - office（办公演示）
+        - tools（效率工具）
+    validations:
+      required: true
+  - type: textarea
+    id: plugin_json
+    attributes:
+      label: plugin.json 完整内容
+      description: 可从在线插件制作器直接复制
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: icon_svg
+    attributes:
+      label: icon.svg 源码（可选）
+      description: 推荐 24x24 viewBox 的开源 SVG 图标
+      render: xml
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 投稿前确认
+      options:
+        - label: 我已在声控台桌面端导入该插件并实测可用
+          required: true
+        - label: 该插件配置与图标可按 MIT 协议公开发布
+          required: true

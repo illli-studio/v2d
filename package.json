@@ -1,0 +1,14 @@
+{
+  "name": "v2d-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "声控台 (v2d) 官网、开放插件广场、文档与博客（纯静态前端，Cloudflare Pages 一键上线）",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && npx --yes serve dist -l 4173"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

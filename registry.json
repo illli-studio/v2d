@@ -1,0 +1,873 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/illli-studio/v2d",
+  "appRepository": "https://github.com/ITELMN/v2d",
+  "generatedAt": "2026-12-01T07:07:30.453Z",
+  "categories": [
+    {
+      "id": "all",
+      "label": "全部"
+    },
+    {
+      "id": "ai",
+      "label": "AI 助手"
+    },
+    {
+      "id": "media",
+      "label": "影音直播"
+    },
+    {
+      "id": "office",
+      "label": "办公演示"
+    },
+    {
+      "id": "tools",
+      "label": "效率工具"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "version": "1.0.0",
+      "author": "v2d-official",
+      "category": "ai",
+      "tags": [
+        "AI",
+        "语音对话",
+        "桌面助手"
+      ],
+      "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：自动识别窗口、实时语音对话、听写、审批放行与文字指令",
+      "homepage": "https://chatgpt.com",
+      "iconBg": "#ffffff",
+      "icon": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTExMTExIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMWVtIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+T3BlbkFJPC90aXRsZT48cGF0aCBkPSJNOS4yMDUgOC42NTh2LTIuMjZjMC0uMTkuMDcyLS4zMzMuMjM4LS40MjhsNC41NDMtMi42MTZjLjYxOS0uMzU3IDEuMzU2LS41MjMgMi4xMTctLjUyMyAyLjg1NCAwIDQuNjYyIDIuMjEyIDQuNjYyIDQuNTY2IDAgLjE2NyAwIC4zNTctLjAyNC41NDdsLTQuNzEtMi43NTlhLjc5Ny43OTcgMCAwMC0uODU2IDBsLTUuOTcgMy40NzN6bTEwLjYwOSA4LjhWMTIuMDZjMC0uMzMzLS4xNDMtLjU3LS40MjktLjczN2wtNS45Ny0zLjQ3MyAxLjk1LTEuMTE4YS40MzMuNDMzIDAgMDEuNDc2IDBsNC41NDMgMi42MTdjMS4zMDkuNzYgMi4xODkgMi4zNzggMi4xODkgMy45NDggMCAxLjgwOC0xLjA3IDMuNDczLTIuNzYgNC4xNjN6TTcuODAyIDEyLjcwM2wtMS45NS0xLjE0MmMtLjE2Ny0uMDk1LS4yMzktLjIzOC0uMjM5LS40MjhWNS44OTljMC0yLjU0NSAxLjk1LTQuNDcyIDQuNTkxLTQuNDcyIDEgMCAxLjkyNy4zMzMgMi43MTIuOTI4TDguMjMgNS4wNjdjLS4yODUuMTY2LS40MjguNDA0LS40MjguNzM3djYuODk4ek0xMiAxNS4xMjhsLTIuNzk1LTEuNTd2LTMuMzNMMTIgOC42NThsMi43OTUgMS41N3YzLjMzTDEyIDE1LjEyOHptMS43OTYgNy4yM2MtMSAwLTEuOTI3LS4zMzItMi43MTItLjkyN2w0LjY4Ni0yLjcxMmMuMjg1LS4xNjYuNDI4LS40MDQuNDI4LS43Mzd2LTYuODk4bDEuOTc0IDEuMTQyYy4xNjcuMDk1LjIzOC4yMzguMjM4LjQyOHY1LjIzM2MwIDIuNTQ1LTEuOTc0IDQuNDcyLTQuNjE0IDQuNDcyem0tNS42MzctNS4zMDNsLTQuNTQ0LTIuNjE3Yy0xLjMwOC0uNzYxLTIuMTg4LTIuMzc4LTIuMTg4LTMuOTQ4QTQuNDgyIDQuNDgyIDAgMDE0LjIxIDYuMzI3djUuNDIzYzAgLjMzMy4xNDMuNTcxLjQyOC43MzhsNS45NDcgMy40NDktMS45NSAxLjExOGEuNDMyLjQzMiAwIDAxLS40NzYgMHptLS4yNjIgMy45Yy0yLjY4OCAwLTQuNjYyLTIuMDIxLTQuNjYyLTQuNTE5IDAtLjE5LjAyNC0uMzguMDQ3LS41N2w0LjY4NiAyLjcxYy4yODYuMTY3LjU3MS4xNjcuODU2IDBsNS45Ny0zLjQ0OHYyLjI2YzAgLjE5LS4wNy4zMzMtLjIzNy40MjhsLTQuNTQzIDIuNjE2Yy0uNjE5LjM1Ny0xLjM1Ni41MjMtMi4xMTcuNTIzem01Ljg5OSAyLjgzYTUuOTQ3IDUuOTQ3IDAgMDA1LjgyNy00Ljc1NkMyMi4yODcgMTguMzM5IDI0IDE1Ljg0IDI0IDEzLjI5NmMwLTEuNjY1LS43MTMtMy4yODItMS45OTgtNC40NDguMTE5LS41LjE5LS45OTkuMTktMS40OTggMC0zLjQwMS0yLjc1OS01Ljk0Ny01Ljk0Ni01Ljk0Ny0uNjQyIDAtMS4yNi4wOTUtMS44OC4zMUE1Ljk2MiA1Ljk2MiAwIDAwMTAuMjA1IDBhNS45NDcgNS45NDcgMCAwMC01LjgyNyA0Ljc1N0MxLjcxMyA1LjQ0NyAwIDcuOTQ1IDAgMTAuNDljMCAxLjY2Ni43MTMgMy4yODMgMS45OTggNC40NDgtLjExOS41LS4xOSAxLS4xOSAxLjQ5OSAwIDMuNDAxIDIuNzU5IDUuOTQ2IDUuOTQ2IDUuOTQ2LjY0MiAwIDEuMjYtLjA5NSAxLjg4LS4zMDlhNS45NiA1Ljk2IDAgMDA0LjE2MiAxLjcxM3oiPjwvcGF0aD48L3N2Zz4=",
+      "hookSupported": true,
+      "previewActions": [
+        "启动 ChatGPT",
+        "刷新状态",
+        "允许执行",
+        "拒绝 / 停止",
+        "切到窗口",
+        "结束语音"
+      ],
+      "detailUrl": "/plugins/chatgpt/",
+      "downloadPath": "plugins/dist/chatgpt.v2dplugin",
+      "downloadUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/chatgpt.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/chatgpt.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "chatgpt",
+        "name": "ChatGPT",
+        "version": "1.0.0",
+        "author": "v2d-official",
+        "category": "ai",
+        "tags": [
+          "AI",
+          "语音对话",
+          "桌面助手"
+        ],
+        "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：自动识别窗口、实时语音对话、听写、审批放行与文字指令",
+        "homepage": "https://chatgpt.com",
+        "iconBg": "#ffffff",
+        "detect": {
+          "aliases": [
+            "codex",
+            "openai-codex",
+            "openai"
+          ],
+          "windowPatterns": [
+            "chatgpt",
+            "codex"
+          ],
+          "startAppPatterns": [
+            "openai.codex",
+            "chatgpt"
+          ],
+          "exePaths": [
+            "$LOCALAPPDATA/Programs/OpenAI/Codex/bin/codex.exe"
+          ],
+          "cliNames": [
+            "codex"
+          ],
+          "sessionDirs": [
+            "$CODEX_HOME/sessions",
+            "$HOME/.codex/sessions"
+          ],
+          "voiceProbe": "gpt"
+        },
+        "hook": {
+          "schema": "nested",
+          "configPaths": [
+            "$CODEX_HOME/hooks.json",
+            "$HOME/.codex/hooks.json"
+          ],
+          "events": [
+            "SessionStart",
+            "UserPromptSubmit",
+            "PreToolUse",
+            "PermissionRequest",
+            "PostToolUse",
+            "Stop",
+            "SessionEnd"
+          ]
+        },
+        "actions": [
+          {
+            "id": "launch",
+            "label": "启动 ChatGPT",
+            "hint": "打开并置顶",
+            "icon": "window",
+            "kind": "primary",
+            "when": "stopped",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "reset",
+            "label": "刷新状态",
+            "icon": "refresh",
+            "kind": "secondary",
+            "when": "stopped",
+            "exec": {
+              "type": "reset"
+            }
+          },
+          {
+            "id": "approve",
+            "label": "允许执行",
+            "hint": "点击立即放行",
+            "icon": "check",
+            "kind": "primary",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "uia",
+              "target": "approve"
+            }
+          },
+          {
+            "id": "stop",
+            "label": "拒绝 / 停止",
+            "hint": "中断当前输出",
+            "icon": "stop",
+            "kind": "danger",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "uia",
+              "target": "stop"
+            }
+          },
+          {
+            "id": "focus",
+            "label": "切到窗口",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "secondary",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "voice_end",
+            "label": "结束语音",
+            "hint": "挂断当前通话",
+            "icon": "voice",
+            "kind": "danger",
+            "when": "voice_active",
+            "exec": {
+              "type": "uia",
+              "target": "voice"
+            }
+          },
+          {
+            "id": "voice",
+            "label": "语音对话",
+            "hint": "实时语音通话",
+            "icon": "voice",
+            "kind": "primary",
+            "when": "running_no_voice",
+            "exec": {
+              "type": "uia",
+              "target": "voice"
+            }
+          },
+          {
+            "id": "dictate",
+            "label": "听写输入",
+            "hint": "开口转文字",
+            "icon": "mic",
+            "kind": "secondary",
+            "when": "running",
+            "autoMic": true,
+            "exec": {
+              "type": "uia",
+              "target": "dictate"
+            }
+          },
+          {
+            "id": "focus_running",
+            "label": "切到窗口",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "approve_running",
+            "label": "允许 / 确认",
+            "icon": "check",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "uia",
+              "target": "approve"
+            }
+          },
+          {
+            "id": "stop_running",
+            "label": "停止生成",
+            "icon": "stop",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "uia",
+              "target": "stop"
+            }
+          },
+          {
+            "id": "new_chat",
+            "label": "新对话",
+            "hint": "开启新话题",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "uia",
+              "target": "new_chat"
+            }
+          },
+          {
+            "id": "compose",
+            "label": "发文字指令",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "always",
+            "ui": "compose",
+            "exec": {
+              "type": "send_text"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTExMTExIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMWVtIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+T3BlbkFJPC90aXRsZT48cGF0aCBkPSJNOS4yMDUgOC42NTh2LTIuMjZjMC0uMTkuMDcyLS4zMzMuMjM4LS40MjhsNC41NDMtMi42MTZjLjYxOS0uMzU3IDEuMzU2LS41MjMgMi4xMTctLjUyMyAyLjg1NCAwIDQuNjYyIDIuMjEyIDQuNjYyIDQuNTY2IDAgLjE2NyAwIC4zNTctLjAyNC41NDdsLTQuNzEtMi43NTlhLjc5Ny43OTcgMCAwMC0uODU2IDBsLTUuOTcgMy40NzN6bTEwLjYwOSA4LjhWMTIuMDZjMC0uMzMzLS4xNDMtLjU3LS40MjktLjczN2wtNS45Ny0zLjQ3MyAxLjk1LTEuMTE4YS40MzMuNDMzIDAgMDEuNDc2IDBsNC41NDMgMi42MTdjMS4zMDkuNzYgMi4xODkgMi4zNzggMi4xODkgMy45NDggMCAxLjgwOC0xLjA3IDMuNDczLTIuNzYgNC4xNjN6TTcuODAyIDEyLjcwM2wtMS45NS0xLjE0MmMtLjE2Ny0uMDk1LS4yMzktLjIzOC0uMjM5LS40MjhWNS44OTljMC0yLjU0NSAxLjk1LTQuNDcyIDQuNTkxLTQuNDcyIDEgMCAxLjkyNy4zMzMgMi43MTIuOTI4TDguMjMgNS4wNjdjLS4yODUuMTY2LS40MjguNDA0LS40MjguNzM3djYuODk4ek0xMiAxNS4xMjhsLTIuNzk1LTEuNTd2LTMuMzNMMTIgOC42NThsMi43OTUgMS41N3YzLjMzTDEyIDE1LjEyOHptMS43OTYgNy4yM2MtMSAwLTEuOTI3LS4zMzItMi43MTItLjkyN2w0LjY4Ni0yLjcxMmMuMjg1LS4xNjYuNDI4LS40MDQuNDI4LS43Mzd2LTYuODk4bDEuOTc0IDEuMTQyYy4xNjcuMDk1LjIzOC4yMzguMjM4LjQyOHY1LjIzM2MwIDIuNTQ1LTEuOTc0IDQuNDcyLTQuNjE0IDQuNDcyem0tNS42MzctNS4zMDNsLTQuNTQ0LTIuNjE3Yy0xLjMwOC0uNzYxLTIuMTg4LTIuMzc4LTIuMTg4LTMuOTQ4QTQuNDgyIDQuNDgyIDAgMDE0LjIxIDYuMzI3djUuNDIzYzAgLjMzMy4xNDMuNTcxLjQyOC43MzhsNS45NDcgMy40NDktMS45NSAxLjExOGEuNDMyLjQzMiAwIDAxLS40NzYgMHptLS4yNjIgMy45Yy0yLjY4OCAwLTQuNjYyLTIuMDIxLTQuNjYyLTQuNTE5IDAtLjE5LjAyNC0uMzguMDQ3LS41N2w0LjY4NiAyLjcxYy4yODYuMTY3LjU3MS4xNjcuODU2IDBsNS45Ny0zLjQ0OHYyLjI2YzAgLjE5LS4wNy4zMzMtLjIzNy40MjhsLTQuNTQzIDIuNjE2Yy0uNjE5LjM1Ny0xLjM1Ni41MjMtMi4xMTcuNTIzem01Ljg5OSAyLjgzYTUuOTQ3IDUuOTQ3IDAgMDA1LjgyNy00Ljc1NkMyMi4yODcgMTguMzM5IDI0IDE1Ljg0IDI0IDEzLjI5NmMwLTEuNjY1LS43MTMtMy4yODItMS45OTgtNC40NDguMTE5LS41LjE5LS45OTkuMTktMS40OTggMC0zLjQwMS0yLjc1OS01Ljk0Ny01Ljk0Ni01Ljk0Ny0uNjQyIDAtMS4yNi4wOTUtMS44OC4zMUE1Ljk2MiA1Ljk2MiAwIDAwMTAuMjA1IDBhNS45NDcgNS45NDcgMCAwMC01LjgyNyA0Ljc1N0MxLjcxMyA1LjQ0NyAwIDcuOTQ1IDAgMTAuNDljMCAxLjY2Ni43MTMgMy4yODMgMS45OTggNC40NDgtLjExOS41LS4xOSAxLS4xOSAxLjQ5OSAwIDMuNDAxIDIuNzU5IDUuOTQ2IDUuOTQ2IDUuOTQ2LjY0MiAwIDEuMjYtLjA5NSAxLjg4LS4zMDlhNS45NiA1Ljk2IDAgMDA0LjE2MiAxLjcxM3oiPjwvcGF0aD48L3N2Zz4="
+      }
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "version": "1.0.0",
+      "author": "v2d-official",
+      "category": "ai",
+      "tags": [
+        "AI",
+        "终端代理",
+        "Hooks"
+      ],
+      "description": "自动识别 claude CLI、~/.claude/settings.json Hooks、终端审批放行与项目会话日志",
+      "homepage": "https://claude.ai/code",
+      "iconBg": "#fff7f0",
+      "icon": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNsYXVkZTwvdGl0bGU+PHBhdGggZD0iTTQuNzA5IDE1Ljk1NWw0LjcyLTIuNjQ3LjA4LS4yMy0uMDgtLjEyOEg5LjJsLS43OS0uMDQ4LTIuNjk4LS4wNzMtMi4zMzktLjA5Ny0yLjI2Ni0uMTIyLS41NzEtLjEyMUwwIDExLjc4NGwuMDU1LS4zNTIuNDgtLjMyMS42ODYuMDYgMS41Mi4xMDMgMi4yNzguMTU4IDEuNjUyLjA5NyAyLjQ0OS4yNTVoLjM4OWwuMDU1LS4xNTctLjEzNC0uMDk4LS4xMDMtLjA5Ny0yLjM1OC0xLjU5Ni0yLjU1Mi0xLjY4OC0xLjMzNi0uOTcyLS43MjQtLjQ5MS0uMzY0LS40NjItLjE1OC0xLjAwOC42NTYtLjcyMi44ODEuMDYuMjI1LjA2MS44OTMuNjg2IDEuOTA4IDEuNDc2IDIuNDkxIDEuODMzLjM2NS4zMDQuMTQ1LS4xMDMuMDE5LS4wNzMtLjE2NC0uMjc0LTEuMzU1LTIuNDQ2LTEuNDQ2LTIuNDktLjY0NC0xLjAzMi0uMTctLjYxOWEyLjk3IDIuOTcgMCAwMS0uMTA0LS43MjlMNi4yODMuMTM0IDYuNjk2IDBsLjk5Ni4xMzQuNDIuMzY0LjYyIDEuNDE0IDEuMDAyIDIuMjI5IDEuNTU1IDMuMDMuNDU2Ljg5OC4yNDMuODMyLjA5MS4yNTVoLjE1OFY5LjAxbC4xMjgtMS43MDYuMjM3LTIuMDk1LjIzLTIuNjk1LjA4LS43Ni4zNzYtLjkxLjc0Ny0uNDkyLjU4NC4yOC40OC42ODUtLjA2Ny40NDQtLjI4NiAxLjg1MS0uNTU5IDIuOTAzLS4zNjQgMS45NDJoLjIxMmwuMjQzLS4yNDIuOTg1LTEuMzA2IDEuNjUyLTIuMDY0LjczLS44Mi44NS0uOTA0LjU0Ny0uNDMxaDEuMDMzbC43NiAxLjEyOS0uMzQgMS4xNjYtMS4wNjQgMS4zNDctLjg4MSAxLjE0Mi0xLjI2NCAxLjctLjc5IDEuMzYuMDczLjExLjE4OC0uMDIgMi44NTYtLjYwNiAxLjU0My0uMjggMS44NDEtLjMxNS44MzMuMzg4LjA5MS4zOTUtLjMyOC44MDctMS45NjkuNDg2LTIuMzA5LjQ2Mi0zLjQzOS44MTMtLjA0Mi4wMy4wNDkuMDYxIDEuNTQ5LjE0Ni42NjIuMDM2aDEuNjIybDMuMDIuMjI1Ljc5LjUyMi40NzQuNjM4LS4wNzkuNDg1LTEuMjE1LjYyLTEuNjQtLjM4OS0zLjgyOS0uOTEtMS4zMTItLjMyOWgtLjE4MnYuMTFsMS4wOTMgMS4wNjggMi4wMDYgMS44MSAyLjUwOSAyLjMzLjEyNy41NzgtLjMyMi40NTUtLjM0LS4wNDktMi4yMDUtMS42NTctLjg1MS0uNzQ3LTEuOTI2LTEuNjJoLS4xMjh2LjE3bC40NDQuNjQ5IDIuMzQ1IDMuNTIxLjEyMiAxLjA4LS4xNy4zNTMtLjYwOC4yMTMtLjY2OC0uMTIyLTEuMzc0LTEuOTI1LTEuNDE1LTIuMTY3LTEuMTQzLTEuOTQzLS4xNC4wOC0uNjc0IDcuMjU0LS4zMTYuMzctLjcyOS4yOC0uNjA3LS40NjEtLjMyMi0uNzQ3LjMyMi0xLjQ3Ni4zODktMS45MjQuMzE1LTEuNTMuMjg2LTEuOS4xNy0uNjMyLS4wMTItLjA0Mi0uMTQuMDE4LTEuNDM0IDEuOTY3LTIuMTggMi45NDUtMS43MjYgMS44NDUtLjQxNC4xNjQtLjcxNy0uMzcuMDY3LS42NjIuNDAxLS41ODkgMi4zODgtMy4wMzYgMS40NC0xLjg4Mi45My0xLjA4Ni0uMDA2LS4xNThoLS4wNTVMNC4xMzIgMTguNTZsLTEuMTMuMTQ2LS40ODctLjQ1Ni4wNjEtLjc0Ni4yMzEtLjI0MyAxLjkwOC0xLjMxMi0uMDA2LjAwNnoiIGZpbGw9IiNEOTc3NTciIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg==",
+      "hookSupported": true,
+      "previewActions": [
+        "允许执行",
+        "拒绝 (Esc)",
+        "切到终端",
+        "允许 / 回车",
+        "取消 (Esc)",
+        "中断 Ctrl+C"
+      ],
+      "detailUrl": "/plugins/claude-code/",
+      "downloadPath": "plugins/dist/claude-code.v2dplugin",
+      "downloadUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/claude-code.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/claude-code.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "claude-code",
+        "name": "Claude Code",
+        "version": "1.0.0",
+        "author": "v2d-official",
+        "category": "ai",
+        "tags": [
+          "AI",
+          "终端代理",
+          "Hooks"
+        ],
+        "description": "自动识别 claude CLI、~/.claude/settings.json Hooks、终端审批放行与项目会话日志",
+        "homepage": "https://claude.ai/code",
+        "iconBg": "#fff7f0",
+        "detect": {
+          "aliases": [
+            "claude",
+            "claudecode"
+          ],
+          "windowPatterns": [
+            "claude",
+            "windowsterminal",
+            "terminal",
+            "powershell",
+            "cmd"
+          ],
+          "startAppPatterns": [
+            "claude",
+            "terminal"
+          ],
+          "exePaths": [
+            "$HOME/.local/bin/claude.exe"
+          ],
+          "cliNames": [
+            "claude"
+          ],
+          "sessionDirs": [
+            "$HOME/.claude/projects"
+          ],
+          "alwaysShowRunning": true
+        },
+        "hook": {
+          "schema": "nested",
+          "configPaths": [
+            "$HOME/.claude/settings.json"
+          ],
+          "events": [
+            "SessionStart",
+            "UserPromptSubmit",
+            "PreToolUse",
+            "PermissionRequest",
+            "PostToolUse",
+            "Stop",
+            "SessionEnd"
+          ]
+        },
+        "actions": [
+          {
+            "id": "approve_wait",
+            "label": "允许执行",
+            "hint": "回车立即放行",
+            "icon": "check",
+            "kind": "primary",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Enter"
+            }
+          },
+          {
+            "id": "stop_wait",
+            "label": "拒绝 (Esc)",
+            "hint": "中断当前审批",
+            "icon": "stop",
+            "kind": "danger",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Esc"
+            }
+          },
+          {
+            "id": "focus",
+            "label": "切到终端",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "primary",
+            "when": "running",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "approve",
+            "label": "允许 / 回车",
+            "icon": "check",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Enter"
+            }
+          },
+          {
+            "id": "stop",
+            "label": "取消 (Esc)",
+            "icon": "stop",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Esc"
+            }
+          },
+          {
+            "id": "interrupt",
+            "label": "中断 Ctrl+C",
+            "icon": "stop",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Ctrl + C"
+            }
+          },
+          {
+            "id": "continue_run",
+            "label": "发「继续」",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "send_text",
+              "text": "继续"
+            }
+          },
+          {
+            "id": "run_test",
+            "label": "跑测试",
+            "icon": "command",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "send_text",
+              "text": "请运行测试并修复发现的问题"
+            }
+          },
+          {
+            "id": "compose",
+            "label": "发文字指令",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "always",
+            "ui": "compose",
+            "exec": {
+              "type": "send_text"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNsYXVkZTwvdGl0bGU+PHBhdGggZD0iTTQuNzA5IDE1Ljk1NWw0LjcyLTIuNjQ3LjA4LS4yMy0uMDgtLjEyOEg5LjJsLS43OS0uMDQ4LTIuNjk4LS4wNzMtMi4zMzktLjA5Ny0yLjI2Ni0uMTIyLS41NzEtLjEyMUwwIDExLjc4NGwuMDU1LS4zNTIuNDgtLjMyMS42ODYuMDYgMS41Mi4xMDMgMi4yNzguMTU4IDEuNjUyLjA5NyAyLjQ0OS4yNTVoLjM4OWwuMDU1LS4xNTctLjEzNC0uMDk4LS4xMDMtLjA5Ny0yLjM1OC0xLjU5Ni0yLjU1Mi0xLjY4OC0xLjMzNi0uOTcyLS43MjQtLjQ5MS0uMzY0LS40NjItLjE1OC0xLjAwOC42NTYtLjcyMi44ODEuMDYuMjI1LjA2MS44OTMuNjg2IDEuOTA4IDEuNDc2IDIuNDkxIDEuODMzLjM2NS4zMDQuMTQ1LS4xMDMuMDE5LS4wNzMtLjE2NC0uMjc0LTEuMzU1LTIuNDQ2LTEuNDQ2LTIuNDktLjY0NC0xLjAzMi0uMTctLjYxOWEyLjk3IDIuOTcgMCAwMS0uMTA0LS43MjlMNi4yODMuMTM0IDYuNjk2IDBsLjk5Ni4xMzQuNDIuMzY0LjYyIDEuNDE0IDEuMDAyIDIuMjI5IDEuNTU1IDMuMDMuNDU2Ljg5OC4yNDMuODMyLjA5MS4yNTVoLjE1OFY5LjAxbC4xMjgtMS43MDYuMjM3LTIuMDk1LjIzLTIuNjk1LjA4LS43Ni4zNzYtLjkxLjc0Ny0uNDkyLjU4NC4yOC40OC42ODUtLjA2Ny40NDQtLjI4NiAxLjg1MS0uNTU5IDIuOTAzLS4zNjQgMS45NDJoLjIxMmwuMjQzLS4yNDIuOTg1LTEuMzA2IDEuNjUyLTIuMDY0LjczLS44Mi44NS0uOTA0LjU0Ny0uNDMxaDEuMDMzbC43NiAxLjEyOS0uMzQgMS4xNjYtMS4wNjQgMS4zNDctLjg4MSAxLjE0Mi0xLjI2NCAxLjctLjc5IDEuMzYuMDczLjExLjE4OC0uMDIgMi44NTYtLjYwNiAxLjU0My0uMjggMS44NDEtLjMxNS44MzMuMzg4LjA5MS4zOTUtLjMyOC44MDctMS45NjkuNDg2LTIuMzA5LjQ2Mi0zLjQzOS44MTMtLjA0Mi4wMy4wNDkuMDYxIDEuNTQ5LjE0Ni42NjIuMDM2aDEuNjIybDMuMDIuMjI1Ljc5LjUyMi40NzQuNjM4LS4wNzkuNDg1LTEuMjE1LjYyLTEuNjQtLjM4OS0zLjgyOS0uOTEtMS4zMTItLjMyOWgtLjE4MnYuMTFsMS4wOTMgMS4wNjggMi4wMDYgMS44MSAyLjUwOSAyLjMzLjEyNy41NzgtLjMyMi40NTUtLjM0LS4wNDktMi4yMDUtMS42NTctLjg1MS0uNzQ3LTEuOTI2LTEuNjJoLS4xMjh2LjE3bC40NDQuNjQ5IDIuMzQ1IDMuNTIxLjEyMiAxLjA4LS4xNy4zNTMtLjYwOC4yMTMtLjY2OC0uMTIyLTEuMzc0LTEuOTI1LTEuNDE1LTIuMTY3LTEuMTQzLTEuOTQzLS4xNC4wOC0uNjc0IDcuMjU0LS4zMTYuMzctLjcyOS4yOC0uNjA3LS40NjEtLjMyMi0uNzQ3LjMyMi0xLjQ3Ni4zODktMS45MjQuMzE1LTEuNTMuMjg2LTEuOS4xNy0uNjMyLS4wMTItLjA0Mi0uMTQuMDE4LTEuNDM0IDEuOTY3LTIuMTggMi45NDUtMS43MjYgMS44NDUtLjQxNC4xNjQtLjcxNy0uMzcuMDY3LS42NjIuNDAxLS41ODkgMi4zODgtMy4wMzYgMS40NC0xLjg4Mi45My0xLjA4Ni0uMDA2LS4xNThoLS4wNTVMNC4xMzIgMTguNTZsLTEuMTMuMTQ2LS40ODctLjQ1Ni4wNjEtLjc0Ni4yMzEtLjI0MyAxLjkwOC0xLjMxMi0uMDA2LjAwNnoiIGZpbGw9IiNEOTc3NTciIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg=="
+      }
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "version": "1.0.0",
+      "author": "v2d-official",
+      "category": "ai",
+      "tags": [
+        "AI",
+        "IDE",
+        "代码审查"
+      ],
+      "description": "自动定位 Cursor 窗口与安装路径，适配 ~/.cursor/hooks.json 协议与改动一键接受/拒绝",
+      "homepage": "https://cursor.com",
+      "iconBg": "#111116",
+      "icon": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMWVtIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q3Vyc29yPC90aXRsZT48cGF0aCBkPSJNMjIuMTA2IDUuNjhMMTIuNS4xMzVhLjk5OC45OTggMCAwMC0uOTk4IDBMMS44OTMgNS42OGEuODQuODQgMCAwMC0uNDE5LjcyNnYxMS4xODZjMCAuMy4xNi41NzcuNDIuNzI3bDkuNjA3IDUuNTQ3YS45OTkuOTk5IDAgMDAuOTk4IDBsOS42MDgtNS41NDdhLjg0Ljg0IDAgMDAuNDItLjcyN1Y2LjQwN2EuODQuODQgMCAwMC0uNDItLjcyNnptLS42MDMgMS4xNzZMMTIuMjI4IDIyLjkyYy0uMDYzLjEwOC0uMjI4LjA2NC0uMjI4LS4wNjFWMTIuMzRhLjU5LjU5IDAgMDAtLjI5NS0uNTFsLTkuMTEtNS4yNmMtLjEwNy0uMDYyLS4wNjMtLjIyOC4wNjItLjIyOGgxOC41NWMuMjY0IDAgLjQyOC4yODYuMjk2LjUxNHoiPjwvcGF0aD48L3N2Zz4=",
+      "hookSupported": true,
+      "previewActions": [
+        "启动 Cursor",
+        "刷新状态",
+        "接受改动",
+        "拒绝改动",
+        "切到窗口",
+        "打开对话"
+      ],
+      "detailUrl": "/plugins/cursor/",
+      "downloadPath": "plugins/dist/cursor.v2dplugin",
+      "downloadUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/cursor.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/cursor.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "cursor",
+        "name": "Cursor",
+        "version": "1.0.0",
+        "author": "v2d-official",
+        "category": "ai",
+        "tags": [
+          "AI",
+          "IDE",
+          "代码审查"
+        ],
+        "description": "自动定位 Cursor 窗口与安装路径，适配 ~/.cursor/hooks.json 协议与改动一键接受/拒绝",
+        "homepage": "https://cursor.com",
+        "iconBg": "#111116",
+        "detect": {
+          "aliases": [
+            "anysphere"
+          ],
+          "windowPatterns": [
+            "cursor"
+          ],
+          "startAppPatterns": [
+            "anysphere.cursor",
+            "cursor"
+          ],
+          "exePaths": [
+            "$LOCALAPPDATA/Programs/cursor/Cursor.exe"
+          ],
+          "cliNames": [
+            "cursor"
+          ],
+          "sessionDirs": [
+            "$HOME/.cursor/projects"
+          ]
+        },
+        "hook": {
+          "schema": "cursor",
+          "configPaths": [
+            "$HOME/.cursor/hooks.json"
+          ],
+          "events": [
+            "sessionStart",
+            "beforeSubmitPrompt",
+            "preToolUse",
+            "postToolUse",
+            "stop",
+            "sessionEnd"
+          ]
+        },
+        "actions": [
+          {
+            "id": "launch",
+            "label": "启动 Cursor",
+            "hint": "打开并置顶",
+            "icon": "window",
+            "kind": "primary",
+            "when": "stopped",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "reset",
+            "label": "刷新状态",
+            "icon": "refresh",
+            "kind": "secondary",
+            "when": "stopped",
+            "exec": {
+              "type": "reset"
+            }
+          },
+          {
+            "id": "accept",
+            "label": "接受改动",
+            "hint": "Ctrl + Enter",
+            "icon": "check",
+            "kind": "primary",
+            "when": "running_or_wait",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Ctrl + Enter"
+            }
+          },
+          {
+            "id": "reject",
+            "label": "拒绝改动",
+            "hint": "Ctrl + Backspace",
+            "icon": "stop",
+            "kind": "danger",
+            "when": "running_or_wait",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Ctrl + Backspace"
+            }
+          },
+          {
+            "id": "focus",
+            "label": "切到窗口",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "secondary",
+            "when": "running_or_wait",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "agent",
+            "label": "打开对话",
+            "hint": "Ctrl + L",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running_or_wait",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Ctrl + L"
+            }
+          },
+          {
+            "id": "stop",
+            "label": "停止生成",
+            "icon": "stop",
+            "kind": "secondary",
+            "when": "running_or_wait",
+            "exec": {
+              "type": "uia",
+              "target": "stop"
+            }
+          },
+          {
+            "id": "continue_run",
+            "label": "发「继续」",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "running_or_wait",
+            "exec": {
+              "type": "send_text",
+              "text": "继续"
+            }
+          },
+          {
+            "id": "compose",
+            "label": "发文字指令",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "always",
+            "ui": "compose",
+            "exec": {
+              "type": "send_text"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMWVtIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q3Vyc29yPC90aXRsZT48cGF0aCBkPSJNMjIuMTA2IDUuNjhMMTIuNS4xMzVhLjk5OC45OTggMCAwMC0uOTk4IDBMMS44OTMgNS42OGEuODQuODQgMCAwMC0uNDE5LjcyNnYxMS4xODZjMCAuMy4xNi41NzcuNDIuNzI3bDkuNjA3IDUuNTQ3YS45OTkuOTk5IDAgMDAuOTk4IDBsOS42MDgtNS41NDdhLjg0Ljg0IDAgMDAuNDItLjcyN1Y2LjQwN2EuODQuODQgMCAwMC0uNDItLjcyNnptLS42MDMgMS4xNzZMMTIuMjI4IDIyLjkyYy0uMDYzLjEwOC0uMjI4LjA2NC0uMjI4LS4wNjFWMTIuMzRhLjU5LjU5IDAgMDAtLjI5NS0uNTFsLTkuMTEtNS4yNmMtLjEwNy0uMDYyLS4wNjMtLjIyOC4wNjItLjIyOGgxOC41NWMuMjY0IDAgLjQyOC4yODYuMjk2LjUxNHoiPjwvcGF0aD48L3N2Zz4="
+      }
+    },
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "version": "1.0.0",
+      "author": "v2d-official",
+      "category": "ai",
+      "tags": [
+        "AI",
+        "编程助手",
+        "审批联动"
+      ],
+      "description": "自动适配 ~/.workbuddy 与 ~/.codebuddy 配置目录、窗口状态、审批放行与会话日志",
+      "homepage": "https://copilot.tencent.com",
+      "iconBg": "#ffffff",
+      "icon": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPldvcmtCdWRkeTwvdGl0bGU+PGcgY2xpcC1wYXRoPSJ1cmwoI2xvYmUtaWNvbnMtd29yay1idWRkeS0wLV9SXzBfKSI+PG1hc2sgaGVpZ2h0PSIyNCIgaWQ9ImxvYmUtaWNvbnMtd29yay1idWRkeS0xLV9SXzBfIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgd2lkdGg9IjI0IiB4PSIwIiB5PSIwIj48cGF0aCBkPSJNMTguODIxIDBINS4xNzlBNS4xOCA1LjE4IDAgMCAwIDAgNS4xNzl2MTMuNjQyQTUuMTggNS4xOCAwIDAgMCA1LjE3OSAyNGgxMy42NDJBNS4xOCA1LjE4IDAgMCAwIDI0IDE4LjgyMVY1LjE3OUE1LjE4IDUuMTggMCAwIDAgMTguODIxIDAiIGZpbGw9IiNmZmYiPjwvcGF0aD48L21hc2s+PGcgbWFzaz0idXJsKCNsb2JlLWljb25zLXdvcmstYnVkZHktMS1fUl8wXykiPjxwYXRoIGQ9Ik0xOC44MjEgMEg1LjE3OUE1LjE4IDUuMTggMCAwIDAgMCA1LjE3OXYxMy42NDJBNS4xOCA1LjE4IDAgMCAwIDUuMTc5IDI0aDEzLjY0MkE1LjE4IDUuMTggMCAwIDAgMjQgMTguODIxVjUuMTc5QTUuMTggNS4xOCAwIDAgMCAxOC44MjEgMCIgZmlsbD0idXJsKCNsb2JlLWljb25zLXdvcmstYnVkZHktMi1fUl8wXykiPjwvcGF0aD48ZyBmaWx0ZXI9InVybCgjbG9iZS1pY29ucy13b3JrLWJ1ZGR5LTMtX1JfMF8pIj48cGF0aCBkPSJNMTguODA0IDMzLjg5NGE3LjcyMiA3LjcyMiAwIDEgMCAwLTE1LjQ0NSA3LjcyMiA3LjcyMiAwIDAgMCAwIDE1LjQ0NSIgZmlsbD0iI2ZmZTM1NSIgZmlsbC1vcGFjaXR5PSIuNDkiPjwvcGF0aD48L2c+PHBhdGggZD0iTTE4LjQ1NiAyLjAzMWMuMjM1LS4yMS4yNS0uMjE5LjQyMi0uMjMuMjgtLjAyLjUzNS4xMTUuOTcxLjUxMiAxLjAxOS45MjUgMi40MzcgMi44MjcgMy4zMTggNC40NTJsLjM0LjYzLjQ4Mi4yNGMuNDY0LjIzNSAxLjIyNi43MTUgMS41NDQuOTczLjE0NC4xMi4xNjUuMTIyLjMxNS4wNjQuNjc1LS4yNjMgMS42NDIuMDg2IDIuNDk1LjkwNC43NjguNzM2IDEuNTA0IDEuOTk0IDEuNzg2IDMuMDQ0LjA0MS4xNy4wOTYuNTMzLjExNi44MDMuMDY0Ljk1LS4yNCAxLjcwOC0uODI3IDIuMDUyLS4xMi4wNjktLjEyOC4wODgtLjEyNS4zODYuMDI3IDEuNDIzLS4zNTYgMi44NDItMS4xMjYgNC4yMjctLjg3IDEuNTU1LTIuNDE4IDMuMTYzLTQuNTEzIDQuNjc5LTEuMTI2LjgxOS0zLjc4OCAyLjM3LTQuOTkxIDIuOTE1LTIuODg0IDEuMjk4LTUuMTk2IDEuNzk1LTcuMjA0IDEuNTUtMS4xOTctLjE0Ni0yLjU1My0uNjEzLTMuMzU1LTEuMTU2LS4yMTEtLjE0Ni0uMjQ1LS4xNTUtLjQwNi0uMTA5LS44NTkuMjQ3LTEuOTgzLS4yNi0yLjkzOC0xLjMyLS4zODEtLjQyNC0uOTk2LTEuNDY1LTEuMTk2LTIuMDIyLS40NjEtMS4zMDMtLjM3LTIuNDguMjQ1LTMuMTgyLjE1OS0uMTgxLjE2NC0uMTg5LjEyOS0uNDkzYTEyIDEyIDAgMCAxLS4wNTctMS43MWwuMDItLjQ0NS0uNjY2LTEuMThjLTEuMDMzLTEuODM4LTEuNjktMy4zODEtMS45NDMtNC41Ni0uMTMzLS42NDctLjEyNS0uOTM0LjAzOS0xLjE0Ni4xLS4xMjguNDI4LS4yNjEuODIzLS4zMzUuOTk0LS4xNzQgMy4xNjItLjAxNiA1LjU3NS40MWwuMjUuMDQ0LjU1MS0uNDg4Yy45MTQtLjgxIDEuNTIyLTEuMjYzIDIuNjQyLTEuOTYyIDEuMTY2LS43MyAyLjQ4My0xLjMzIDMuOTY3LTEuODA2bC40NzUtLjE1Mi4yNjItLjY4N2MuOTM3LTIuNDczIDEuODk2LTQuMjk1IDIuNTgtNC45MDJtLTcuODQ1IDEyLjY3Yy0xLjA1OS42MS0xLjU4OC45MTYtMS45NzcgMS4yNTlhNS4yMSA1LjIxIDAgMCAwLTEuNDk0IDUuNTdjLjE2NS40OTEuNDcgMS4wMiAxLjA4MiAyLjA4LjYxIDEuMDU4LjkxNyAxLjU4NyAxLjI2IDEuOTc2YTUuMjEgNS4yMSAwIDAgMCA1LjU3MSAxLjQ5M2MuNDkxLS4xNjUgMS4wMi0uNDcxIDIuMDc5LTEuMDgybDYuMDktMy41MTZjMS4wNTgtLjYxMSAxLjU4Ny0uOTE2IDEuOTc2LTEuMjU5YTUuMjEgNS4yMSAwIDAgMCAxLjQ5Mi01LjU3MmMtLjE2NS0uNDkxLS40Ny0xLjAyLTEuMDgyLTIuMDc5LS42MTEtMS4wNTgtLjkxNi0xLjU4OC0xLjI1OS0xLjk3NmE1LjIxIDUuMjEgMCAwIDAtNS41NzEtMS40OTNjLS40OTEuMTY1LTEuMDIuNDctMi4wOCAxLjA4MnoiIGZpbGw9InVybCgjbG9iZS1pY29ucy13b3JrLWJ1ZGR5LTQtX1JfMF8pIj48L3BhdGg+PHBhdGggZD0iTTEzLjg4MiAxOC43OTVhMS4yMDMgMS4yMDMgMCAwIDAtMi4wODMgMS4yMDNsMS4yOTUgMi4yNDNhMS4yMDMgMS4yMDMgMCAxIDAgMi4wODMtMS4yMDN6bTYuNDktMy43NDdhMS4yMDMgMS4yMDMgMCAxIDAtMi4wODMgMS4yMDNsMS4yOTUgMi4yNDNhMS4yMDMgMS4yMDMgMCAwIDAgMi4wODMtMS4yMDN6IiBmaWxsPSIjZmZmIj48L3BhdGg+PC9nPjwvZz48ZGVmcz48bGluZWFyR3JhZGllbnQgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJsb2JlLWljb25zLXdvcmstYnVkZHktMi1fUl8wXyIgeDE9IjEyIiB4Mj0iMTIiIHkxPSIwIiB5Mj0iMjQiPjxzdG9wIHN0b3AtY29sb3I9IiMwZWM4YTkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMWM4ODYiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtd29yay1idWRkeS00LV9SXzBfIiB4MT0iMTAuMDk4IiB4Mj0iMjEuMzI1IiB5MT0iNi44MDIiIHkyPSIyNi4yNDgiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjgiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii40MzgiIHN0b3AtY29sb3I9IiNmZmYiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxjbGlwUGF0aCBpZD0ibG9iZS1pY29ucy13b3JrLWJ1ZGR5LTAtX1JfMF8iPjxwYXRoIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2NsaXBQYXRoPjxmaWx0ZXIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGhlaWdodD0iMzcuNDQ1IiBpZD0ibG9iZS1pY29ucy13b3JrLWJ1ZGR5LTMtX1JfMF8iIHdpZHRoPSIzNy40NDYiIHg9Ii4wODIiIHk9IjcuNDQ5Ij48ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCI+PC9mZUZsb29kPjxmZUJsZW5kIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSI+PC9mZUJsZW5kPjxmZUdhdXNzaWFuQmx1ciByZXN1bHQ9ImVmZmVjdDFfZm9yZWdyb3VuZEJsdXJfNzI2XzI0IiBzdGREZXZpYXRpb249IjUuNSI+PC9mZUdhdXNzaWFuQmx1cj48L2ZpbHRlcj48L2RlZnM+PC9zdmc+",
+      "hookSupported": true,
+      "previewActions": [
+        "启动 WorkBuddy",
+        "刷新状态",
+        "允许执行",
+        "拒绝 / 停止",
+        "切到窗口",
+        "停止生成"
+      ],
+      "detailUrl": "/plugins/workbuddy/",
+      "downloadPath": "plugins/dist/workbuddy.v2dplugin",
+      "downloadUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/workbuddy.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/workbuddy.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "workbuddy",
+        "name": "WorkBuddy",
+        "version": "1.0.0",
+        "author": "v2d-official",
+        "category": "ai",
+        "tags": [
+          "AI",
+          "编程助手",
+          "审批联动"
+        ],
+        "description": "自动适配 ~/.workbuddy 与 ~/.codebuddy 配置目录、窗口状态、审批放行与会话日志",
+        "homepage": "https://copilot.tencent.com",
+        "iconBg": "#ffffff",
+        "detect": {
+          "aliases": [
+            "codebuddy",
+            "codebuddy-code"
+          ],
+          "windowPatterns": [
+            "workbuddy",
+            "codebuddy"
+          ],
+          "startAppPatterns": [
+            "workbuddy",
+            "codebuddy"
+          ],
+          "exePaths": [
+            "$LOCALAPPDATA/Programs/WorkBuddy/WorkBuddy.exe",
+            "$LOCALAPPDATA/Programs/CodeBuddy CN/CodeBuddy CN.exe",
+            "$LOCALAPPDATA/workbuddy-ai/WorkBuddy.exe"
+          ],
+          "cliNames": [
+            "workbuddy",
+            "codebuddy"
+          ],
+          "sessionDirs": [
+            "$HOME/.workbuddy/sessions",
+            "$HOME/.workbuddy-ai/sessions",
+            "$HOME/.codebuddy/logs",
+            "$APPDATA/WorkBuddy/logs"
+          ]
+        },
+        "hook": {
+          "schema": "nested",
+          "configPaths": [
+            "$HOME/.workbuddy/settings.json",
+            "$HOME/.codebuddy/settings.json",
+            "$HOME/.workbuddy-ai/settings.json"
+          ],
+          "events": [
+            "SessionStart",
+            "UserPromptSubmit",
+            "PreToolUse",
+            "PermissionRequest",
+            "PostToolUse",
+            "PostToolUseFailure",
+            "Stop",
+            "SessionEnd"
+          ]
+        },
+        "actions": [
+          {
+            "id": "launch",
+            "label": "启动 WorkBuddy",
+            "hint": "打开并置顶",
+            "icon": "window",
+            "kind": "primary",
+            "when": "stopped",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "reset",
+            "label": "刷新状态",
+            "icon": "refresh",
+            "kind": "secondary",
+            "when": "stopped",
+            "exec": {
+              "type": "reset"
+            }
+          },
+          {
+            "id": "approve_wait",
+            "label": "允许执行",
+            "hint": "点击立即放行",
+            "icon": "check",
+            "kind": "primary",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "uia",
+              "target": "approve"
+            }
+          },
+          {
+            "id": "stop_wait",
+            "label": "拒绝 / 停止",
+            "hint": "中断当前输出",
+            "icon": "stop",
+            "kind": "danger",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "uia",
+              "target": "stop"
+            }
+          },
+          {
+            "id": "focus_wait",
+            "label": "切到窗口",
+            "icon": "window",
+            "kind": "secondary",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "focus",
+            "label": "切到窗口",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "primary",
+            "when": "running",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "approve",
+            "label": "允许执行",
+            "icon": "check",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "uia",
+              "target": "approve"
+            }
+          },
+          {
+            "id": "stop",
+            "label": "停止生成",
+            "icon": "stop",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "uia",
+              "target": "stop"
+            }
+          },
+          {
+            "id": "new_chat",
+            "label": "新对话",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "uia",
+              "target": "new_chat"
+            }
+          },
+          {
+            "id": "continue_run",
+            "label": "发「继续」",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "send_text",
+              "text": "继续"
+            }
+          },
+          {
+            "id": "voice_input",
+            "label": "语音输入",
+            "hint": "开口转文字",
+            "icon": "mic",
+            "kind": "secondary",
+            "when": "running",
+            "autoMic": true,
+            "exec": {
+              "type": "uia",
+              "target": "composer"
+            }
+          },
+          {
+            "id": "compose",
+            "label": "发文字指令",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "always",
+            "ui": "compose",
+            "exec": {
+              "type": "send_text"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPldvcmtCdWRkeTwvdGl0bGU+PGcgY2xpcC1wYXRoPSJ1cmwoI2xvYmUtaWNvbnMtd29yay1idWRkeS0wLV9SXzBfKSI+PG1hc2sgaGVpZ2h0PSIyNCIgaWQ9ImxvYmUtaWNvbnMtd29yay1idWRkeS0xLV9SXzBfIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgd2lkdGg9IjI0IiB4PSIwIiB5PSIwIj48cGF0aCBkPSJNMTguODIxIDBINS4xNzlBNS4xOCA1LjE4IDAgMCAwIDAgNS4xNzl2MTMuNjQyQTUuMTggNS4xOCAwIDAgMCA1LjE3OSAyNGgxMy42NDJBNS4xOCA1LjE4IDAgMCAwIDI0IDE4LjgyMVY1LjE3OUE1LjE4IDUuMTggMCAwIDAgMTguODIxIDAiIGZpbGw9IiNmZmYiPjwvcGF0aD48L21hc2s+PGcgbWFzaz0idXJsKCNsb2JlLWljb25zLXdvcmstYnVkZHktMS1fUl8wXykiPjxwYXRoIGQ9Ik0xOC44MjEgMEg1LjE3OUE1LjE4IDUuMTggMCAwIDAgMCA1LjE3OXYxMy42NDJBNS4xOCA1LjE4IDAgMCAwIDUuMTc5IDI0aDEzLjY0MkE1LjE4IDUuMTggMCAwIDAgMjQgMTguODIxVjUuMTc5QTUuMTggNS4xOCAwIDAgMCAxOC44MjEgMCIgZmlsbD0idXJsKCNsb2JlLWljb25zLXdvcmstYnVkZHktMi1fUl8wXykiPjwvcGF0aD48ZyBmaWx0ZXI9InVybCgjbG9iZS1pY29ucy13b3JrLWJ1ZGR5LTMtX1JfMF8pIj48cGF0aCBkPSJNMTguODA0IDMzLjg5NGE3LjcyMiA3LjcyMiAwIDEgMCAwLTE1LjQ0NSA3LjcyMiA3LjcyMiAwIDAgMCAwIDE1LjQ0NSIgZmlsbD0iI2ZmZTM1NSIgZmlsbC1vcGFjaXR5PSIuNDkiPjwvcGF0aD48L2c+PHBhdGggZD0iTTE4LjQ1NiAyLjAzMWMuMjM1LS4yMS4yNS0uMjE5LjQyMi0uMjMuMjgtLjAyLjUzNS4xMTUuOTcxLjUxMiAxLjAxOS45MjUgMi40MzcgMi44MjcgMy4zMTggNC40NTJsLjM0LjYzLjQ4Mi4yNGMuNDY0LjIzNSAxLjIyNi43MTUgMS41NDQuOTczLjE0NC4xMi4xNjUuMTIyLjMxNS4wNjQuNjc1LS4yNjMgMS42NDIuMDg2IDIuNDk1LjkwNC43NjguNzM2IDEuNTA0IDEuOTk0IDEuNzg2IDMuMDQ0LjA0MS4xNy4wOTYuNTMzLjExNi44MDMuMDY0Ljk1LS4yNCAxLjcwOC0uODI3IDIuMDUyLS4xMi4wNjktLjEyOC4wODgtLjEyNS4zODYuMDI3IDEuNDIzLS4zNTYgMi44NDItMS4xMjYgNC4yMjctLjg3IDEuNTU1LTIuNDE4IDMuMTYzLTQuNTEzIDQuNjc5LTEuMTI2LjgxOS0zLjc4OCAyLjM3LTQuOTkxIDIuOTE1LTIuODg0IDEuMjk4LTUuMTk2IDEuNzk1LTcuMjA0IDEuNTUtMS4xOTctLjE0Ni0yLjU1My0uNjEzLTMuMzU1LTEuMTU2LS4yMTEtLjE0Ni0uMjQ1LS4xNTUtLjQwNi0uMTA5LS44NTkuMjQ3LTEuOTgzLS4yNi0yLjkzOC0xLjMyLS4zODEtLjQyNC0uOTk2LTEuNDY1LTEuMTk2LTIuMDIyLS40NjEtMS4zMDMtLjM3LTIuNDguMjQ1LTMuMTgyLjE1OS0uMTgxLjE2NC0uMTg5LjEyOS0uNDkzYTEyIDEyIDAgMCAxLS4wNTctMS43MWwuMDItLjQ0NS0uNjY2LTEuMThjLTEuMDMzLTEuODM4LTEuNjktMy4zODEtMS45NDMtNC41Ni0uMTMzLS42NDctLjEyNS0uOTM0LjAzOS0xLjE0Ni4xLS4xMjguNDI4LS4yNjEuODIzLS4zMzUuOTk0LS4xNzQgMy4xNjItLjAxNiA1LjU3NS40MWwuMjUuMDQ0LjU1MS0uNDg4Yy45MTQtLjgxIDEuNTIyLTEuMjYzIDIuNjQyLTEuOTYyIDEuMTY2LS43MyAyLjQ4My0xLjMzIDMuOTY3LTEuODA2bC40NzUtLjE1Mi4yNjItLjY4N2MuOTM3LTIuNDczIDEuODk2LTQuMjk1IDIuNTgtNC45MDJtLTcuODQ1IDEyLjY3Yy0xLjA1OS42MS0xLjU4OC45MTYtMS45NzcgMS4yNTlhNS4yMSA1LjIxIDAgMCAwLTEuNDk0IDUuNTdjLjE2NS40OTEuNDcgMS4wMiAxLjA4MiAyLjA4LjYxIDEuMDU4LjkxNyAxLjU4NyAxLjI2IDEuOTc2YTUuMjEgNS4yMSAwIDAgMCA1LjU3MSAxLjQ5M2MuNDkxLS4xNjUgMS4wMi0uNDcxIDIuMDc5LTEuMDgybDYuMDktMy41MTZjMS4wNTgtLjYxMSAxLjU4Ny0uOTE2IDEuOTc2LTEuMjU5YTUuMjEgNS4yMSAwIDAgMCAxLjQ5Mi01LjU3MmMtLjE2NS0uNDkxLS40Ny0xLjAyLTEuMDgyLTIuMDc5LS42MTEtMS4wNTgtLjkxNi0xLjU4OC0xLjI1OS0xLjk3NmE1LjIxIDUuMjEgMCAwIDAtNS41NzEtMS40OTNjLS40OTEuMTY1LTEuMDIuNDctMi4wOCAxLjA4MnoiIGZpbGw9InVybCgjbG9iZS1pY29ucy13b3JrLWJ1ZGR5LTQtX1JfMF8pIj48L3BhdGg+PHBhdGggZD0iTTEzLjg4MiAxOC43OTVhMS4yMDMgMS4yMDMgMCAwIDAtMi4wODMgMS4yMDNsMS4yOTUgMi4yNDNhMS4yMDMgMS4yMDMgMCAxIDAgMi4wODMtMS4yMDN6bTYuNDktMy43NDdhMS4yMDMgMS4yMDMgMCAxIDAtMi4wODMgMS4yMDNsMS4yOTUgMi4yNDNhMS4yMDMgMS4yMDMgMCAwIDAgMi4wODMtMS4yMDN6IiBmaWxsPSIjZmZmIj48L3BhdGg+PC9nPjwvZz48ZGVmcz48bGluZWFyR3JhZGllbnQgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJsb2JlLWljb25zLXdvcmstYnVkZHktMi1fUl8wXyIgeDE9IjEyIiB4Mj0iMTIiIHkxPSIwIiB5Mj0iMjQiPjxzdG9wIHN0b3AtY29sb3I9IiMwZWM4YTkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMWM4ODYiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtd29yay1idWRkeS00LV9SXzBfIiB4MT0iMTAuMDk4IiB4Mj0iMjEuMzI1IiB5MT0iNi44MDIiIHkyPSIyNi4yNDgiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjgiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii40MzgiIHN0b3AtY29sb3I9IiNmZmYiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxjbGlwUGF0aCBpZD0ibG9iZS1pY29ucy13b3JrLWJ1ZGR5LTAtX1JfMF8iPjxwYXRoIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2NsaXBQYXRoPjxmaWx0ZXIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGhlaWdodD0iMzcuNDQ1IiBpZD0ibG9iZS1pY29ucy13b3JrLWJ1ZGR5LTMtX1JfMF8iIHdpZHRoPSIzNy40NDYiIHg9Ii4wODIiIHk9IjcuNDQ5Ij48ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCI+PC9mZUZsb29kPjxmZUJsZW5kIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSI+PC9mZUJsZW5kPjxmZUdhdXNzaWFuQmx1ciByZXN1bHQ9ImVmZmVjdDFfZm9yZWdyb3VuZEJsdXJfNzI2XzI0IiBzdGREZXZpYXRpb249IjUuNSI+PC9mZUdhdXNzaWFuQmx1cj48L2ZpbHRlcj48L2RlZnM+PC9zdmc+"
+      }
+    }
+  ]
+}

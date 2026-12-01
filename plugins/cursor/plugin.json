@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "id": "cursor",
+  "name": "Cursor",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "ai",
+  "tags": ["AI", "IDE", "代码审查"],
+  "description": "自动定位 Cursor 窗口与安装路径，适配 ~/.cursor/hooks.json 协议与改动一键接受/拒绝",
+  "homepage": "https://cursor.com",
+  "iconBg": "#111116",
+  "detect": {
+    "aliases": ["anysphere"],
+    "windowPatterns": ["cursor"],
+    "startAppPatterns": ["anysphere.cursor", "cursor"],
+    "exePaths": ["$LOCALAPPDATA/Programs/cursor/Cursor.exe"],
+    "cliNames": ["cursor"],
+    "sessionDirs": ["$HOME/.cursor/projects"]
+  },
+  "hook": {
+    "schema": "cursor",
+    "configPaths": ["$HOME/.cursor/hooks.json"],
+    "events": [
+      "sessionStart",
+      "beforeSubmitPrompt",
+      "preToolUse",
+      "postToolUse",
+      "stop",
+      "sessionEnd"
+    ]
+  },
+  "actions": [
+    {
+      "id": "launch",
+      "label": "启动 Cursor",
+      "hint": "打开并置顶",
+      "icon": "window",
+      "kind": "primary",
+      "when": "stopped",
+      "exec": { "type": "focus" }
+    },
+    {
+      "id": "reset",
+      "label": "刷新状态",
+      "icon": "refresh",
+      "kind": "secondary",
+      "when": "stopped",
+      "exec": { "type": "reset" }
+    },
+    {
+      "id": "accept",
+      "label": "接受改动",
+      "hint": "Ctrl + Enter",
+      "icon": "check",
+      "kind": "primary",
+      "when": "running_or_wait",
+      "exec": { "type": "hotkey", "chord": "Ctrl + Enter" }
+    },
+    {
+      "id": "reject",
+      "label": "拒绝改动",
+      "hint": "Ctrl + Backspace",
+      "icon": "stop",
+      "kind": "danger",
+      "when": "running_or_wait",
+      "exec": { "type": "hotkey", "chord": "Ctrl + Backspace" }
+    },
+    {
+      "id": "focus",
+      "label": "切到窗口",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "secondary",
+      "when": "running_or_wait",
+      "exec": { "type": "focus" }
+    },
+    {
+      "id": "agent",
+      "label": "打开对话",
+      "hint": "Ctrl + L",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running_or_wait",
+      "exec": { "type": "hotkey", "chord": "Ctrl + L" }
+    },
+    {
+      "id": "stop",
+      "label": "停止生成",
+      "icon": "stop",
+      "kind": "secondary",
+      "when": "running_or_wait",
+      "exec": { "type": "uia", "target": "stop" }
+    },
+    {
+      "id": "continue_run",
+      "label": "发「继续」",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "running_or_wait",
+      "exec": { "type": "send_text", "text": "继续" }
+    },
+    {
+      "id": "compose",
+      "label": "发文字指令",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "always",
+      "ui": "compose",
+      "exec": { "type": "send_text" }
+    }
+  ]
+}
