@@ -2,19 +2,26 @@
   "schemaVersion": 2,
   "id": "music-remote",
   "name": "音乐遥控",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "illli-studio",
   "category": "media",
   "tags": ["音乐", "播放控制", "切歌"],
   "tagsEn": ["Music", "Playback", "Media"],
-  "description": "隔空控制 Spotify、网易云音乐、QQ 音乐播放暂停、切歌与音量微调",
-  "descriptionEn": "Remote play/pause, skip tracks, and switch windows for Spotify and desktop music apps.",
+  "description": "Windows & macOS 隔空控制 Spotify、Apple Music、网易云音乐、QQ 音乐播放与切歌",
+  "descriptionEn": "Remote play/pause and skip tracks for Spotify, Apple Music & desktop players on Windows & macOS.",
   "homepage": "https://v2d.illli.cc",
   "icon": "🎵",
   "iconBg": "#ecfdf5",
   "detect": {
-    "aliases": ["spotify", "cloudmusic", "qqmusic"],
-    "windowPatterns": ["spotify", "cloudmusic", "qqmusic", "music"],
+    "aliases": ["spotify", "cloudmusic", "qqmusic", "applemusic"],
+    "windowPatterns": ["spotify", "cloudmusic", "qqmusic", "neteasemusic", "music"],
+    "startAppPatterns": ["spotify", "music", "netease", "qqmusic"],
+    "exePaths": [
+      "/Applications/Spotify.app",
+      "/Applications/NeteaseMusic.app",
+      "/Applications/QQMusic.app",
+      "/System/Applications/Music.app"
+    ],
     "alwaysShowRunning": true
   },
   "hook": {
@@ -35,20 +42,20 @@
     {
       "id": "next",
       "label": "下一首",
-      "hint": "Ctrl + Right",
+      "hint": "Mod + Right",
       "icon": "right",
       "kind": "secondary",
       "when": "always",
-      "exec": { "type": "hotkey", "chord": "Ctrl + Right" }
+      "exec": { "type": "hotkey", "chord": "Mod + Right" }
     },
     {
       "id": "prev",
       "label": "上一首",
-      "hint": "Ctrl + Left",
+      "hint": "Mod + Left",
       "icon": "left",
       "kind": "secondary",
       "when": "always",
-      "exec": { "type": "hotkey", "chord": "Ctrl + Left" }
+      "exec": { "type": "hotkey", "chord": "Mod + Left" }
     },
     {
       "id": "focus",

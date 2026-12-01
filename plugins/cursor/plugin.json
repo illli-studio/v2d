@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "cursor",
   "name": "Cursor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "v2d-official",
   "category": "ai",
   "tags": [
@@ -10,7 +10,7 @@
     "IDE",
     "代码审查"
   ],
-  "description": "自动定位 Cursor 窗口与安装路径，适配 ~/.cursor/hooks.json 协议与改动一键接受/拒绝",
+  "description": "Windows & macOS 自动定位 Cursor 窗口与路径，适配 ~/.cursor/hooks.json 与改动一键接受/拒绝",
   "homepage": "https://cursor.com",
   "iconBg": "#111116",
   "detect": {
@@ -25,7 +25,8 @@
       "cursor"
     ],
     "exePaths": [
-      "$LOCALAPPDATA/Programs/cursor/Cursor.exe"
+      "$LOCALAPPDATA/Programs/cursor/Cursor.exe",
+      "/Applications/Cursor.app"
     ],
     "cliNames": [
       "cursor"
@@ -73,25 +74,25 @@
     {
       "id": "accept",
       "label": "接受改动",
-      "hint": "Ctrl + Enter",
+      "hint": "Mod + Enter",
       "icon": "check",
       "kind": "primary",
       "when": "running_or_wait",
       "exec": {
         "type": "hotkey",
-        "chord": "Ctrl + Enter"
+        "chord": "Mod + Enter"
       }
     },
     {
       "id": "reject",
       "label": "拒绝改动",
-      "hint": "Ctrl + Backspace",
+      "hint": "Mod + Backspace",
       "icon": "stop",
       "kind": "danger",
       "when": "running_or_wait",
       "exec": {
         "type": "hotkey",
-        "chord": "Ctrl + Backspace"
+        "chord": "Mod + Backspace"
       }
     },
     {
@@ -108,13 +109,13 @@
     {
       "id": "agent",
       "label": "打开对话",
-      "hint": "Ctrl + L",
+      "hint": "Mod + L",
       "icon": "spark",
       "kind": "secondary",
       "when": "running_or_wait",
       "exec": {
         "type": "hotkey",
-        "chord": "Ctrl + L"
+        "chord": "Mod + L"
       }
     },
     {

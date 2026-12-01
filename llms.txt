@@ -13,7 +13,7 @@
 - ChatGPT (chatgpt): OpenAI ChatGPT / Codex desktop & CLI: auto window detection, live voice mode, dictation, approval controls & text commands.
 - Claude Code (claude-code): Auto-detects claude CLI, ~/.claude/settings.json Hooks, terminal approval controls & live session logs.
 - Cursor (cursor): Auto-detects Cursor IDE window & ~/.cursor/hooks.json with one-tap accept/reject diff controls.
-- 音乐遥控 (music-remote): Remote play/pause, skip tracks, and switch windows for Spotify and desktop music apps.
-- OBS Studio (obs-studio): Control OBS recording, streaming, and mic mute straight from your phone.
-- PPT 演示遥控 (powerpoint): Turn your phone into a wireless slide presenter for PowerPoint, WPS, and Keynote.
+- 音乐遥控 (music-remote): Remote play/pause and skip tracks for Spotify, Apple Music & desktop players on Windows & macOS.
+- OBS Studio (obs-studio): Control OBS recording, streaming, and mic mute on Windows & macOS straight from your phone.
+- PPT 演示遥控 (powerpoint): Wireless slide presenter for PowerPoint, WPS, and Keynote on both Windows & macOS.
 - WorkBuddy (workbuddy): Auto-detects ~/.workbuddy & ~/.codebuddy workspaces, window focus, approval controls & session activity.

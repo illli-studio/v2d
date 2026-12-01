@@ -543,252 +543,467 @@ function loadMarkdownCollection(dir, langPrefix, isBlog = false) {
     : items.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))
 }
 
+const ICO_WIN = `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.6l6-.8v5.8H1V2.6zm0 10.8l6 .8V8.4H1v5zm6.8.9l7.2 1V8.4H7.8v5.9zm0-12.6v5.9H15V.7l-7.2 1z"/></svg>`
+const ICO_APPLE = `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.6 8.4c0-1.6 1.3-2.4 1.4-2.5-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.2.9 6.9.6.8 1.3 1.7 2.2 1.7.9 0 1.2-.6 2.3-.6s1.4.6 2.3.6c.9 0 1.6-.8 2.1-1.7.7-1 1-2 1-2-.1 0-2.3-.9-2.3-2.8zM9.9 3.5c.5-.6.8-1.4.7-2.2-.7 0-1.6.5-2.1 1.1-.4.5-.8 1.4-.7 2.2.8.1 1.6-.4 2.1-1.1z"/></svg>`
+const ICO_CHECK = `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1 6.5-7"/></svg>`
+const ICO_MIC = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>`
+
 const STYLES = `
 :root {
-  --bg: #f5f7fd;
-  --surface: rgba(255, 255, 255, 0.88);
+  --bg: #faf9f6;
+  --surface: rgba(255, 255, 255, 0.92);
   --card: #ffffff;
-  --ink: #12131f;
-  --ink2: #565c72;
-  --ink3: #8990a6;
-  --line: rgba(18, 22, 52, 0.085);
-  --brand: #554af5;
-  --brand-deep: #4338ca;
-  --brand-soft: rgba(85, 74, 245, 0.1);
-  --green: #167c2c;
-  --green-soft: rgba(40, 205, 65, 0.13);
-  --radius: 20px;
+  --ink: #141518;
+  --ink2: #626773;
+  --ink3: #8c919c;
+  --line: rgba(20, 21, 24, 0.075);
+  --brand: #2b8aef;
+  --brand-deep: #1d70cc;
+  --brand-soft: rgba(43, 138, 239, 0.1);
+  --green: #15803d;
+  --green-soft: rgba(34, 197, 94, 0.12);
+  --radius: 24px;
+  --header-h: 76px;
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background:
-    radial-gradient(ellipse 92% 40% at 14% -8%, rgba(99, 102, 241, 0.15), transparent 62%),
-    radial-gradient(ellipse 84% 38% at 88% 4%, rgba(139, 92, 246, 0.12), transparent 60%),
-    linear-gradient(180deg, #f8f9ff 0%, #f3f5fc 55%, #eef1fb 100%);
-  color: var(--ink); line-height: 1.65; min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 
+/* 76px Transparent-at-Top -> Frosted-on-Scroll Header */
 .site-header {
-  position: sticky; top: 0; z-index: 40;
-  background: rgba(248, 249, 255, 0.82);
-  backdrop-filter: blur(24px) saturate(185%);
-  border-bottom: 1px solid var(--line);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: var(--header-h);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 0.28s ease, backdrop-filter 0.28s ease, border-color 0.28s ease;
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 760; font-size: 16px; letter-spacing: -0.35px; }
+.site-header.is-scrolled {
+  background: rgba(250, 249, 246, 0.76);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-bottom-color: rgba(20, 21, 24, 0.055);
+}
+.header-inner {
+  max-width: 1320px; margin: 0 auto; padding: 0 48px; height: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 17.5px; letter-spacing: -0.02em; }
 .brand:hover { text-decoration: none; }
-.brand img { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 4px 12px rgba(85, 74, 245, 0.24); }
-.brand-tag { font-size: 11px; font-weight: 640; color: var(--brand); background: var(--brand-soft); padding: 2px 8px; border-radius: 999px; }
-.nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-.nav a { color: var(--ink2); font-size: 13.8px; font-weight: 560; padding: 6px 12px; border-radius: 999px; transition: background 0.16s, color 0.16s; }
-.nav a:hover, .nav a.active { color: var(--ink); background: rgba(85, 74, 245, 0.09); text-decoration: none; }
-.nav a.active { color: var(--brand); font-weight: 650; }
-.lang-pill {
-  border: 1px solid var(--line); background: var(--card); color: var(--ink) !important;
-  font-size: 12.5px !important; font-weight: 660 !important; padding: 5px 12px !important; margin-left: 6px;
+.brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 3px 10px rgba(20, 21, 24, 0.14); }
+.nav { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.nav a {
+  color: rgba(20, 21, 24, 0.64); font-size: 14px; font-weight: 500; padding: 4px 0;
+  transition: color 0.16s ease;
 }
+.nav a:hover, .nav a.active { color: var(--ink); text-decoration: none; }
+.nav a.active { font-weight: 640; }
+.nav-dl-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 18px !important; margin-left: 6px;
+  border-radius: 999px !important; background: #141518 !important; color: #fff !important;
+  font-size: 13.5px !important; font-weight: 580 !important;
+  box-shadow: 0 6px 18px rgba(20, 21, 24, 0.16);
+  transition: transform 0.16s ease, box-shadow 0.18s ease, background 0.16s ease !important;
+}
+.nav-dl-btn:hover { background: #262830 !important; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(20, 21, 24, 0.22); }
+.lang-link { color: rgba(20, 21, 24, 0.5) !important; font-size: 13px !important; }
+.lang-link:hover { color: var(--ink) !important; }
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  height: 42px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line);
-  background: var(--card); color: var(--ink); font-size: 14px; font-weight: 620; cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.16s ease;
-}
-.btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(18, 22, 52, 0.08); }
-.btn-primary {
-  background: linear-gradient(145deg, #6256ff, #4c40ec); border-color: transparent; color: #fff;
-  box-shadow: 0 10px 24px rgba(85, 74, 245, 0.3);
-}
-.btn-primary:hover { box-shadow: 0 14px 30px rgba(85, 74, 245, 0.38); }
-.btn-sm { height: 34px; padding: 0 13px; border-radius: 10px; font-size: 13px; }
-
-/* Hero */
-.hero { padding: 36px 0 28px; }
-.hero-box {
-  position: relative; overflow: hidden; border-radius: 30px; padding: 48px 46px;
+/* Unified Soft Sky-Cloud Top Wash for All Subpages */
+.subpage-shell {
+  padding-top: calc(var(--header-h) + 34px);
   background:
-    radial-gradient(ellipse 72% 72% at 86% 12%, rgba(124, 92, 255, 0.36), transparent 60%),
-    radial-gradient(ellipse 60% 60% at 12% 100%, rgba(56, 189, 248, 0.22), transparent 60%),
-    linear-gradient(150deg, #101122 0%, #171732 54%, #0c0d1a 100%);
-  color: #f4f5ff; box-shadow: 0 32px 76px rgba(14, 16, 40, 0.26);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+    radial-gradient(ellipse 68% 260px at 72% 0%, rgba(126, 200, 252, 0.34), transparent 72%),
+    radial-gradient(ellipse 56% 220px at 18% 0%, rgba(176, 222, 255, 0.28), transparent 70%),
+    linear-gradient(180deg, #dcf0ff 0px, #f2f7fc 130px, #faf9f6 280px);
 }
-.hero-aurora { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.72; }
-.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 36px; align-items: center; }
-.hero-kicker {
-  display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 12.5px; font-weight: 560; color: #dcd9ff; margin-bottom: 18px;
-}
-.hero-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
-.hero h1 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 820; line-height: 1.16; letter-spacing: -0.03em; }
-.hero h1 em { font-style: normal; background: linear-gradient(92deg, #a5b4fc, #c4b5fd 52%, #67e8f9); -webkit-background-clip: text; color: transparent; }
-.hero-lead { margin-top: 16px; font-size: 15.5px; color: rgba(226, 232, 255, 0.8); max-width: 540px; line-height: 1.68; }
-.hero-actions { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; margin-top: 26px; }
-.hero .btn-ghost { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.16); color: #fff; }
 
-/* Interactive Phone Card Preview */
+/* Capsule CTA Buttons + Refined Ambient Aura */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(20, 21, 24, 0.09);
+  background: #fff; color: var(--ink); font-size: 14.5px; font-weight: 580; cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.16s ease;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1.5px); box-shadow: 0 12px 28px rgba(20, 21, 24, 0.08); }
+.btn-primary {
+  background: #141518; border-color: #141518; color: #fff;
+  box-shadow: 0 10px 26px rgba(20, 21, 24, 0.16);
+}
+.btn-primary:hover { background: #23252c; box-shadow: 0 14px 32px rgba(20, 21, 24, 0.22); }
+.btn-lg { height: 52px; padding: 0 28px; font-size: 15px; }
+.btn-sm { height: 36px; padding: 0 16px; font-size: 13px; }
+.btn-glow-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.btn-glow-bg {
+  position: absolute; inset: -6px -10px; border-radius: 999px; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 22% 50%, rgba(255, 178, 132, 0.36), transparent 58%),
+              radial-gradient(circle at 78% 50%, rgba(102, 188, 255, 0.42), transparent 58%);
+  filter: blur(15px); opacity: 0.52; transition: opacity 0.24s ease, transform 0.24s ease;
+}
+.btn-glow-wrap:hover .btn-glow-bg { opacity: 0.96; transform: scale(1.06); }
+.btn-glow-wrap .btn { position: relative; z-index: 1; }
+
+/* Atmospheric Sky-Cloud Hero Band (starts at y=0 directly behind transparent navbar!) */
+.v2d-hero-band {
+  position: relative; overflow: hidden;
+  padding: calc(var(--header-h) + 74px) 0 88px;
+  background:
+    radial-gradient(ellipse 68% 48% at 72% 0%, rgba(92, 184, 252, 0.62), transparent 64%),
+    radial-gradient(ellipse 62% 44% at 18% 0%, rgba(168, 220, 255, 0.52), transparent 60%),
+    linear-gradient(180deg, #8fd0ff 0%, #c8e7ff 24%, #ecf5fc 54%, #faf9f6 100%);
+}
+.v2d-particles {
+  position: absolute; top: -18px; right: max(-60px, calc(50% - 720px));
+  width: 820px; height: 560px; pointer-events: none; z-index: 1;
+}
+.v2d-hero-inner { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.v2d-hero-copy { max-width: 640px; padding: 28px 0 64px; }
+.v2d-hero-h1 {
+  font-size: clamp(36px, 4.5vw, 52px); font-weight: 720; line-height: 1.2;
+  letter-spacing: -0.03em; color: var(--ink);
+  display: flex; align-items: baseline; flex-wrap: wrap;
+}
+.v2d-hl-slot { position: relative; display: inline-flex; min-width: 5.4em; color: var(--ink); }
+.v2d-hl-word { display: inline-flex; }
+.v2d-hl-char { display: inline-block; transition: opacity 0.34s ease, filter 0.34s ease, transform 0.34s ease; }
+.v2d-hl-char.is-exit { opacity: 0; filter: blur(6px); transform: translateY(-6px); }
+.v2d-hl-char.is-enter { opacity: 0; filter: blur(6px); transform: translateY(7px); }
+.v2d-hero-sub { margin-top: 20px; font-size: 18px; line-height: 1.68; color: #5b616e; max-width: 520px; font-weight: 400; }
+.v2d-cta-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 36px; }
+.v2d-platform-links {
+  margin-top: 28px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  font-size: 13.5px; color: var(--ink3);
+}
+.v2d-platform-links a { color: var(--ink3); transition: color 0.16s ease; }
+.v2d-platform-links a:hover { color: var(--ink); text-decoration: none; }
+
+/* Centered Airy Hero Showcase Frame */
+.v2d-stage-frame {
+  position: relative; z-index: 2;
+  max-width: 920px; margin: 12px auto 0;
+  border-radius: 28px; padding: 36px;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 0%, rgba(146, 208, 255, 0.36), transparent 68%),
+    linear-gradient(180deg, rgba(235, 246, 255, 0.88) 0%, rgba(255, 255, 255, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 32px 76px rgba(28, 66, 120, 0.085), 0 1px 3px rgba(20, 21, 24, 0.03);
+}
+.v2d-stage-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 24px; align-items: stretch; }
+.v2d-console-mock {
+  border-radius: 22px; padding: 24px 26px;
+  background: linear-gradient(155deg, #141726 0%, #1b223d 56%, #111422 100%);
+  color: #f4f7ff; display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 22px 48px rgba(14, 18, 34, 0.18); min-height: 280px;
+}
+.v2d-cm-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(226, 236, 255, 0.72); }
+.v2d-cm-pill {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09); color: #fff; font-weight: 540;
+}
+.v2d-cm-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+.v2d-wave-bars { display: flex; align-items: center; justify-content: center; gap: 6px; height: 84px; margin: 20px 0; }
+.v2d-wave-bars i {
+  display: block; width: 3.5px; border-radius: 999px;
+  background: linear-gradient(180deg, #93c5fd, #60a5fa, #a5b4fc);
+  animation: v2dWave 1.7s ease-in-out infinite alternate;
+}
+@keyframes v2dWave { from { transform: scaleY(0.28); opacity: 0.55; } to { transform: scaleY(1); opacity: 1; } }
+.v2d-cm-route {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 12px; color: rgba(226, 236, 255, 0.76);
+}
+.v2d-cm-chip { padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.075); color: rgba(255, 255, 255, 0.9); }
+
+/* Minimal Phone Deck inside Showcase */
 .phone-stage {
-  background: linear-gradient(180deg, rgba(248, 249, 255, 0.96), rgba(238, 241, 253, 0.94));
-  color: var(--ink); border-radius: 30px; padding: 18px 18px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.82); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.36);
+  background: #ffffff; color: var(--ink);
+  border-radius: 22px; padding: 20px 20px 16px;
+  border: 1px solid rgba(20, 21, 24, 0.05);
+  box-shadow: 0 18px 40px rgba(24, 48, 92, 0.075);
+  display: flex; flex-direction: column;
 }
-.ps-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.ps-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 760; }
-.ps-pill { font-size: 11px; font-weight: 620; color: var(--green); background: var(--green-soft); padding: 3px 10px; border-radius: 999px; }
-.ps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; min-height: 162px; }
+.ps-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.ps-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.ps-pill { font-size: 11px; font-weight: 580; color: var(--green); background: var(--green-soft); padding: 3px 10px; border-radius: 999px; }
+.ps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1; }
 .ps-tile {
-  border-radius: 17px; padding: 13px 13px 11px; background: rgba(255, 255, 255, 0.92);
-  border: 1px solid #fff; box-shadow: 0 6px 16px rgba(24, 30, 74, 0.06);
-  display: flex; flex-direction: column; justify-content: space-between; min-height: 76px;
+  border-radius: 15px; padding: 13px 13px 11px; background: #f7f8fb;
+  border: 1px solid rgba(20, 21, 24, 0.04);
+  display: flex; flex-direction: column; justify-content: space-between; min-height: 72px;
 }
-.ps-tile.primary { background: linear-gradient(148deg, #272446, #151424); color: #fff; border-color: rgba(255,255,255,0.12); }
-.ps-tile.danger { background: #fff1f1; color: #c8231b; border-color: rgba(255,59,48,0.2); }
-.ps-tile strong { font-size: 13px; font-weight: 660; }
-.ps-tile span { font-size: 10.5px; opacity: 0.72; }
-.ps-dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
-.ps-dot { width: 7px; height: 7px; border-radius: 999px; border: 0; padding: 0; background: rgba(85,74,245,0.22); cursor: pointer; transition: all 0.2s ease; }
-.ps-dot.active { width: 22px; background: var(--brand); }
-.ps-foot { margin-top: 10px; text-align: center; font-size: 11px; color: var(--ink3); }
+.ps-tile.primary { background: #141518; color: #fff; border-color: transparent; }
+.ps-tile.danger { background: #fef2f2; color: #dc2626; border-color: rgba(220, 38, 38, 0.12); }
+.ps-tile strong { font-size: 13px; font-weight: 600; }
+.ps-tile span { font-size: 10.5px; opacity: 0.68; }
+.ps-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+.ps-dot { width: 6px; height: 6px; border-radius: 999px; border: 0; padding: 0; background: rgba(43, 138, 239, 0.22); cursor: pointer; transition: all 0.22s ease; }
+.ps-dot.active { width: 20px; background: var(--brand); }
+.ps-foot { margin-top: 9px; text-align: center; font-size: 11px; color: var(--ink3); }
 
-/* Sections & Cards */
-.sec { padding: 32px 0; }
-.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
-.sec-head h1, .sec-head h2 { font-size: 26px; font-weight: 780; letter-spacing: -0.025em; }
-.sec-head p { color: var(--ink2); font-size: 14.5px; margin-top: 4px; }
+/* Generous Centered Section Rhythm */
+.v2d-sec { padding: 104px 0; }
+.v2d-sec-head { text-align: center; max-width: 620px; margin: 0 auto 68px; }
+.v2d-sec-head h2 { font-size: clamp(28px, 3.5vw, 42px); font-weight: 720; letter-spacing: -0.025em; line-height: 1.24; color: var(--ink); }
+.v2d-sec-head p { margin-top: 16px; font-size: 16px; color: var(--ink2); line-height: 1.72; }
 
-.card {
-  background: var(--surface); backdrop-filter: blur(18px);
+/* 4 Ultra-Clean Alternating Split Feature Rows */
+.v2d-feat-stack { display: flex; flex-direction: column; gap: 108px; max-width: 1040px; margin: 0 auto; }
+.v2d-feat-row { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr); gap: 60px; align-items: center; }
+.v2d-feat-row.is-rev { grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr); }
+.v2d-feat-row.is-rev .v2d-feat-copy { order: 2; }
+.v2d-pill-tag {
+  display: inline-flex; align-items: center; padding: 4px 14px; border-radius: 999px;
+  background: linear-gradient(135deg, #52a8fa, #2b8aef); color: #fff;
+  font-size: 12.5px; font-weight: 560; margin-bottom: 18px;
+}
+.v2d-feat-copy h3 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 720; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); }
+.v2d-feat-copy p { margin-top: 14px; font-size: 15.5px; color: var(--ink2); line-height: 1.76; }
+.v2d-feat-panel {
+  border-radius: 28px; padding: 36px; min-height: 330px;
+  background:
+    radial-gradient(ellipse 76% 70% at 18% 16%, rgba(142, 208, 255, 0.38), transparent 64%),
+    radial-gradient(ellipse 68% 64% at 88% 88%, rgba(196, 228, 255, 0.34), transparent 62%),
+    linear-gradient(155deg, #eef6ff 0%, #f8fbff 54%, #f4f7fb 100%);
   border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow: 0 10px 28px rgba(24, 30, 74, 0.055), 0 1px 2px rgba(24, 30, 74, 0.03);
-  border-radius: var(--radius); padding: 20px;
+  box-shadow: 0 24px 56px rgba(32, 68, 122, 0.065);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+}
+.v2d-glass-card {
+  width: 100%; max-width: 410px; border-radius: 18px; padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.96); border: 1px solid rgba(20, 21, 24, 0.05);
+  box-shadow: 0 14px 34px rgba(24, 44, 84, 0.07);
+}
+.v2d-glass-card.is-dark {
+  background: #141722; color: #e6ebf5; border-color: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 22px 46px rgba(12, 16, 32, 0.22);
+}
+.v2d-gc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(20, 21, 24, 0.055); font-size: 13.5px; }
+.v2d-gc-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+.v2d-gc-row:first-child { padding-top: 2px; }
+.v2d-kbd {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 7px;
+  background: #f3f5f9; border: 1px solid rgba(20, 21, 24, 0.07);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; font-weight: 560; color: var(--ink);
+}
+.v2d-float-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 16px; border-radius: 999px; background: #141518; color: #fff;
+  font-size: 12.5px; font-weight: 540; box-shadow: 0 12px 26px rgba(20, 21, 24, 0.18);
 }
 
-.dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-.dl-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
-.dl-card.is-recommended { border-color: rgba(85, 74, 245, 0.34); box-shadow: 0 14px 34px rgba(85, 74, 245, 0.09); }
-.dl-card h3 { font-size: 18px; font-weight: 740; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.dl-card p { font-size: 13.8px; color: var(--ink2); }
-.dl-meta-line { font-size: 12px; color: var(--ink3); display: flex; gap: 10px; flex-wrap: wrap; }
-.dl-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; align-items: center; }
-.dl-notes-card { margin-top: 14px; padding: 14px 18px; }
-.dl-notes-card summary { font-size: 13.5px; font-weight: 640; cursor: pointer; color: var(--ink); }
-.dl-notes-pre { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #141524; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
-.install-guide { margin-top: 22px; }
-.install-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-.install-head h3 { font-size: 18px; font-weight: 740; }
-.install-tip { margin-top: 12px; font-size: 12.8px; color: var(--ink2); padding: 10px 14px; border-radius: 12px; background: rgba(85, 74, 245, 0.055); border: 1px solid rgba(85, 74, 245, 0.14); }
-
-.flow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.flow-num { font-size: 12px; font-weight: 800; color: var(--brand); background: var(--brand-soft); display: inline-block; padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; }
-.flow-step h3 { font-size: 16px; font-weight: 740; margin-bottom: 6px; }
-.flow-step p { font-size: 13.5px; color: var(--ink2); }
-
-/* Clean Clickable Plugin Cards (NO per-card download button!) */
-.plugin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 15px; }
-.plugin-card {
-  display: flex; flex-direction: column; gap: 11px; color: inherit;
-  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.16s ease;
+/* Full-Bleed Sky-Blue 3D-Perspective 5-Card Scenarios Carousel */
+.v2d-carousel-band {
+  padding: 104px 0 96px; overflow: hidden;
+  background: linear-gradient(170deg, #6ec0fa 0%, #a2d6ff 38%, #dceeff 72%, #faf9f6 100%);
 }
-.plugin-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 18px 38px rgba(24, 30, 74, 0.09); border-color: rgba(85, 74, 245, 0.24); }
+.v2d-carousel-band .v2d-sec-head h2 { color: #fff; text-shadow: 0 2px 18px rgba(24, 88, 168, 0.14); }
+.v2d-carousel-band .v2d-sec-head p { color: rgba(255, 255, 255, 0.9); }
+.v2d-carousel-stage {
+  position: relative; max-width: 1180px; margin: 0 auto; height: 430px;
+  display: flex; align-items: center; justify-content: center;
+}
+.v2d-slide {
+  position: absolute; width: min(676px, calc(100% - 40px)); height: 404px;
+  border-radius: 24px; background: #fff; overflow: hidden;
+  box-shadow: 0 28px 66px rgba(24, 68, 130, 0.14);
+  display: grid; grid-template-columns: 1fr 1fr;
+  transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  cursor: pointer; user-select: none;
+}
+.v2d-slide[data-pos="center"] { transform: translate3d(0, 0, 0) scale(1); opacity: 1; z-index: 4; cursor: default; }
+.v2d-slide[data-pos="left"] { transform: translate3d(-56%, 0, 0) scale(0.82); opacity: 0.7; z-index: 2; }
+.v2d-slide[data-pos="right"] { transform: translate3d(56%, 0, 0) scale(0.82); opacity: 0.7; z-index: 2; }
+.v2d-slide[data-pos="hidden"] { transform: translate3d(0, 0, 0) scale(0.68); opacity: 0; z-index: 1; pointer-events: none; }
+.v2d-slide-copy { padding: 38px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+.v2d-slide-copy h3 { font-size: 21px; font-weight: 700; color: var(--ink); margin-bottom: 12px; letter-spacing: -0.015em; }
+.v2d-slide-copy p { font-size: 14.5px; color: var(--ink2); line-height: 1.76; }
+.v2d-morandi-tag {
+  display: inline-flex; align-self: flex-start; padding: 6px 16px; border-radius: 999px;
+  color: #fff; font-size: 13px; font-weight: 560;
+}
+.v2d-slide-art {
+  margin: 12px 12px 12px 0; border-radius: 18px; padding: 24px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+.v2d-slide-badge {
+  align-self: flex-start; padding: 5px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px);
+  color: var(--ink); font-size: 11.5px; font-weight: 600;
+}
+.v2d-slide-ui {
+  border-radius: 16px; padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 32px rgba(20, 36, 68, 0.08);
+  color: var(--ink);
+}
+.v2d-slide-ui strong { display: block; font-size: 14px; font-weight: 660; }
+.v2d-slide-ui span { display: block; margin-top: 4px; font-size: 12px; color: var(--ink2); }
+.v2d-carousel-dots { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; }
+.v2d-cdot {
+  width: 11px; height: 11px; border-radius: 999px; border: 0; padding: 0;
+  background: rgba(20, 21, 24, 0.14); cursor: pointer; position: relative; overflow: hidden;
+  transition: width 0.28s ease;
+}
+.v2d-cdot.active { width: 38px; background: rgba(20, 21, 24, 0.12); }
+.v2d-cdot-bar { position: absolute; inset: 0 auto 0 0; width: 0%; border-radius: 999px; background: var(--brand); }
+.v2d-cdot.active .v2d-cdot-bar { animation: v2dProgress 5s linear forwards; }
+@keyframes v2dProgress { from { width: 0%; } to { width: 100%; } }
+
+/* Floating 2-Row Squircle Ecosystem Gallery */
+.v2d-eco-wrap {
+  position: relative; max-width: 900px; margin: 0 auto; padding: 14px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+.v2d-eco-row { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
+.v2d-eco-row + .v2d-eco-row { margin-top: 20px; }
+.v2d-squircle { display: inline-flex; flex-direction: column; align-items: center; gap: 9px; color: var(--ink2); transition: transform 0.2s ease; }
+.v2d-squircle:hover { transform: translateY(-4px); text-decoration: none; color: var(--ink); }
+.v2d-squircle-box {
+  width: 76px; height: 76px; border-radius: 22px; background: #fff;
+  border: 1px solid rgba(20, 21, 24, 0.045);
+  box-shadow: 0 12px 30px rgba(24, 34, 68, 0.07);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 30px;
+}
+.v2d-squircle-box img { width: 42px; height: 42px; object-fit: contain; }
+.v2d-squircle span { font-size: 12.5px; font-weight: 540; }
+
+/* Ultra-Clean Download CTA + Calm 3-Step Install Band */
+.v2d-dl-band { padding: 84px 0 64px; text-align: center; }
+.v2d-dl-cta-row { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 32px; }
+.v2d-dl-meta-bar {
+  margin-top: 22px; display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+  font-size: 13px; color: var(--ink3);
+}
+.v2d-dl-meta-bar a { color: var(--ink3); }
+.v2d-dl-meta-bar a:hover { color: var(--ink); text-decoration: none; }
+.v2d-install-clean { max-width: 960px; margin: 56px auto 0; text-align: left; }
+.v2d-install-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.v2d-install-bar h3 { font-size: 18px; font-weight: 680; color: var(--ink); }
+.v2d-steps-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.v2d-step-item { padding: 4px 0; }
+.v2d-step-num { font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: 0.04em; margin-bottom: 8px; }
+.v2d-step-item h4 { font-size: 16px; font-weight: 660; color: var(--ink); margin-bottom: 8px; }
+.v2d-step-item p { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+.v2d-notes-drawer { max-width: 720px; margin: 22px auto 0; text-align: left; }
+.v2d-notes-drawer summary { font-size: 13px; color: var(--ink3); cursor: pointer; text-align: center; list-style: none; }
+.v2d-notes-drawer summary:hover { color: var(--ink); }
+.v2d-notes-pre { margin-top: 12px; padding: 16px 18px; border-radius: 16px; background: #141622; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+.v2d-trust-foot { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.8px; color: var(--ink3); line-height: 1.65; }
+
+/* Standard Subpages (Marketplace, Detail, AI Guide, Docs, Blog) */
+.sec { padding: 44px 0; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.sec-head h1, .sec-head h2 { font-size: 28px; font-weight: 740; letter-spacing: -0.025em; }
+.sec-head p { color: var(--ink2); font-size: 14.5px; margin-top: 4px; }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(20, 24, 38, 0.035);
+  border-radius: var(--radius); padding: 22px;
+}
+.plugin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 16px; }
+.plugin-card { display: flex; flex-direction: column; gap: 11px; color: inherit; transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.16s ease; }
+.plugin-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 18px 38px rgba(24, 34, 68, 0.075); border-color: rgba(43, 138, 239, 0.28); }
 .pc-head { display: flex; align-items: center; gap: 12px; }
-.p-icon {
-  flex: none; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center;
-  overflow: hidden; background: #fff; font-weight: 700; color: var(--brand); line-height: 1;
-}
+.p-icon { flex: none; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; font-weight: 700; color: var(--brand); line-height: 1; }
 .p-icon img { object-fit: contain; display: block; }
 .pc-meta { flex: 1; min-width: 0; }
 .pc-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.pc-title-row strong { font-size: 16px; font-weight: 720; color: var(--ink); }
-.badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.06); color: var(--ink2); }
+.pc-title-row strong { font-size: 16px; font-weight: 700; color: var(--ink); }
+.badge { font-size: 11px; font-weight: 580; padding: 2px 9px; border-radius: 999px; background: rgba(20, 21, 24, 0.055); color: var(--ink2); }
 .badge-brand { background: var(--brand-soft); color: var(--brand); }
 .badge-green { background: var(--green-soft); color: var(--green); }
 .pc-sub { font-size: 12px; color: var(--ink3); margin-top: 2px; }
-.pc-desc { font-size: 13.5px; color: var(--ink2); line-height: 1.55; }
-.pc-more { margin-top: auto; font-size: 12.5px; font-weight: 620; color: var(--brand); }
-
-.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-.feat-card h3 { font-size: 15.5px; font-weight: 720; margin-bottom: 6px; }
-.feat-card p { font-size: 13.5px; color: var(--ink2); }
+.pc-desc { font-size: 13.8px; color: var(--ink2); line-height: 1.58; }
+.pc-more { margin-top: auto; font-size: 12.5px; font-weight: 600; color: var(--brand); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(20, 21, 24, 0.05); color: var(--ink2); }
 
 .market-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 14px 0 18px; }
 .cat-bar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.cat-btn { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink2); font-size: 13px; font-weight: 560; cursor: pointer; }
-.cat-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
-.search-input { width: 260px; max-width: 100%; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-size: 13.5px; color: var(--ink); outline: none; }
+.cat-btn { height: 34px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink2); font-size: 13px; font-weight: 540; cursor: pointer; }
+.cat-btn.active { background: #141518; border-color: #141518; color: #fff; }
+.search-input { width: 260px; max-width: 100%; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13.5px; color: var(--ink); outline: none; }
 .search-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
 
-/* Pure AI Handbook (/create/) */
 .ai-hero {
-  border-radius: 26px; padding: 34px 36px; margin-bottom: 18px;
-  background: radial-gradient(ellipse 65% 80% at 90% 10%, rgba(124, 92, 255, 0.3), transparent 60%), linear-gradient(148deg, #131428 0%, #1a1936 100%);
-  color: #f4f5ff; border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 26px; padding: 36px 38px; margin-bottom: 18px;
+  background: radial-gradient(ellipse 75% 80% at 88% 12%, rgba(124, 196, 250, 0.42), transparent 62%), linear-gradient(150deg, #eaf5ff 0%, #f7faff 60%, #ffffff 100%);
+  color: var(--ink); border: 1px solid rgba(43, 138, 239, 0.14);
 }
-.ai-hero h1 { font-size: clamp(24px, 3.6vw, 38px); font-weight: 820; line-height: 1.2; letter-spacing: -0.025em; margin-top: 10px; }
-.ai-hero h1 em { font-style: normal; background: linear-gradient(90deg, #a5b4fc, #67e8f9); -webkit-background-clip: text; color: transparent; }
-.ai-hero p { margin-top: 12px; font-size: 15px; color: rgba(226, 232, 255, 0.82); max-width: 740px; }
-.mode-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(15, 23, 42, 0.055); flex-wrap: wrap; }
-.mode-btn { border: 0; background: transparent; padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink2); cursor: pointer; }
-.mode-btn.active { background: #fff; color: var(--brand); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+.ai-hero h1 { font-size: clamp(24px, 3.4vw, 38px); font-weight: 760; line-height: 1.22; letter-spacing: -0.025em; margin-top: 10px; }
+.ai-hero h1 em { font-style: normal; color: var(--brand); }
+.ai-hero p { margin-top: 12px; font-size: 15.5px; color: var(--ink2); max-width: 740px; }
+.mode-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(20, 21, 24, 0.055); flex-wrap: wrap; }
+.mode-btn { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 580; color: var(--ink2); cursor: pointer; }
+.mode-btn.active { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(20, 21, 24, 0.07); }
 .prompt-box {
-  border-radius: 16px; background: #131424; color: #e2e8f0;
-  padding: 18px 20px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 13px; line-height: 1.65; white-space: pre-wrap; word-break: break-word;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px; background: #141622; color: #e8edf8;
+  padding: 20px 22px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13px; line-height: 1.68; white-space: pre-wrap; word-break: break-word;
 }
 
-/* Docs & Prose */
-.docs-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; padding: 28px 0 48px; }
-.docs-nav { position: sticky; top: 84px; align-self: start; display: flex; flex-direction: column; gap: 14px; }
+.docs-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; padding: 28px 0 56px; }
+.docs-nav { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 14px; }
 .docs-group-title { font-size: 11.5px; font-weight: 700; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; padding-left: 10px; }
 .docs-nav a { display: block; padding: 7px 12px; border-radius: 10px; font-size: 13.5px; color: var(--ink2); font-weight: 540; }
-.docs-nav a:hover { background: rgba(85, 74, 245, 0.07); color: var(--ink); text-decoration: none; }
-.docs-nav a.active { background: var(--brand-soft); color: var(--brand); font-weight: 650; }
-
-.prose { padding: 28px 32px; }
-.prose h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
-.prose h2 { font-size: 19px; font-weight: 740; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-.prose h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
+.docs-nav a:hover { background: rgba(20, 21, 24, 0.045); color: var(--ink); text-decoration: none; }
+.docs-nav a.active { background: var(--brand-soft); color: var(--brand); font-weight: 640; }
+.prose { padding: 30px 34px; }
+.prose h1 { font-size: 28px; font-weight: 760; letter-spacing: -0.02em; margin-bottom: 14px; }
+.prose h2 { font-size: 19px; font-weight: 720; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.prose h3 { font-size: 16px; font-weight: 680; margin: 18px 0 8px; }
 .prose p { margin: 10px 0; color: #2b2e3d; font-size: 15px; }
 .prose ul, .prose ol { margin: 10px 0 14px; padding-left: 22px; color: #2b2e3d; font-size: 14.8px; }
 .prose li { margin: 6px 0; }
 .prose code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.88em; padding: 2px 6px; border-radius: 6px; background: var(--brand-soft); color: var(--brand-deep); }
-.prose pre.code-block { margin: 14px 0; padding: 16px 18px; border-radius: 14px; background: #141524; color: #e2e8f0; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+.prose pre.code-block { margin: 14px 0; padding: 16px 18px; border-radius: 14px; background: #141622; color: #e2e8f0; overflow-x: auto; font-size: 13px; line-height: 1.55; }
 .prose pre.code-block code { background: transparent; color: inherit; padding: 0; }
 .prose blockquote { margin: 14px 0; padding: 12px 16px; border-left: 3px solid var(--brand); background: var(--brand-soft); border-radius: 0 12px 12px 0; }
 .prose blockquote p { margin: 0; color: var(--ink); font-size: 14px; }
 .table-wrap { overflow-x: auto; margin: 14px 0; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
 .prose th, .prose td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
-.prose th { font-weight: 680; color: var(--ink); background: rgba(15, 23, 42, 0.025); }
+.prose th { font-weight: 660; color: var(--ink); background: rgba(20, 21, 24, 0.025); }
 
-.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
-.faq details + details { margin-top: 10px; }
-.faq summary { font-weight: 660; font-size: 14.5px; cursor: pointer; }
-.faq details p { margin-top: 8px; font-size: 14px; color: var(--ink2); }
+.site-footer {
+  margin-top: 32px; padding: 36px 24px 48px; text-align: center;
+  font-size: 12.8px; color: var(--ink3); border-top: 1px solid rgba(20, 21, 24, 0.045);
+}
+.footer-links { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.footer-links a { color: var(--ink3); }
+.footer-links a:hover { color: var(--ink); text-decoration: none; }
+.footer-sep { opacity: 0.4; }
 
-.site-footer { margin-top: 48px; border-top: 1px solid var(--line); padding: 28px 0 42px; font-size: 13px; color: var(--ink3); }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
-.footer-links a { color: var(--ink2); }
-
-@media (max-width: 880px) {
-  .hero-box { padding: 30px 20px; }
-  .hero-grid, .dl-grid, .flow-grid, .docs-layout { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .header-inner { padding: 0 18px; }
+  .v2d-particles { opacity: 0.3; right: -200px; }
+  .v2d-stage-grid, .v2d-feat-row, .v2d-feat-row.is-rev, .v2d-steps-3, .docs-layout { grid-template-columns: 1fr; }
+  .v2d-feat-row.is-rev .v2d-feat-copy { order: 0; }
+  .v2d-slide { grid-template-columns: 1fr; height: auto; min-height: 360px; }
+  .v2d-slide-art { margin: 0 14px 14px; min-height: 150px; }
+  .v2d-slide[data-pos="left"], .v2d-slide[data-pos="right"] { opacity: 0; pointer-events: none; }
   .docs-nav { position: static; }
   .prose { padding: 22px 18px; }
   .search-input { width: 100%; }
-  .ai-hero { padding: 24px 20px; }
 }
 `
 
-function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml, extraScript = '' }) {
+function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml, extraScript = '', isHome = false }) {
   const t = I18N[lang]
   const prefix = `/${lang}`
   const otherPrefix = `/${t.otherLang}`
@@ -797,65 +1012,88 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
 
   const navItems = [
     { key: 'home', href: `${prefix}/`, label: t.navHome },
-    { key: 'download', href: `${prefix}/#download`, label: t.navDownload },
     { key: 'plugins', href: `${prefix}/plugins/`, label: t.navPlugins },
     { key: 'create', href: `${prefix}/create/`, label: t.navCreate },
     { key: 'docs', href: `${prefix}/docs/`, label: t.navDocs },
     { key: 'blog', href: `${prefix}/blog/`, label: t.navBlog },
   ]
+  const pageTitle = isHome
+    ? (lang === 'en' ? `v2d — ${title}` : `v2d 声控台 — ${title}`)
+    : `${title} — ${lang === 'en' ? 'v2d' : 'v2d 声控台'}`
 
   return `<!doctype html>
 <html lang="${t.htmlLang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} — ${esc(t.brand)}</title>
+<title>${esc(pageTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="zh-CN" href="${SITE_ORIGIN}/zh${routeSuffix}">
 <link rel="alternate" hreflang="en" href="${SITE_ORIGIN}/en${routeSuffix}">
 <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/en${routeSuffix}">
-<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${esc(title)} — ${esc(t.brand)}">
+<meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE_ORIGIN}/assets/logo.png">
 <style>${STYLES}</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
+<header class="site-header" id="site-header">
+  <div class="header-inner">
     <a class="brand" href="${prefix}/">
       <img src="/assets/logo.png" alt="${esc(t.brand)}">
-      <span>${esc(t.brand)}</span>
-      <span class="brand-tag">v2d</span>
+      <span>${lang === 'en' ? 'v2d' : 'v2d 声控台'}</span>
     </a>
     <nav class="nav" aria-label="Main Navigation">
       ${navItems.map((n) => `<a href="${n.href}"${activeNav === n.key ? ' class="active"' : ''}>${n.label}</a>`).join('')}
-      <a href="https://github.com/${SITE_REPO}" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="lang-pill" href="${switchHref}" data-set-lang="${t.otherLang}">${t.switchLabel}</a>
+      <a class="lang-link" href="${switchHref}" data-set-lang="${t.otherLang}">${t.switchLabel}</a>
+      <a class="nav-dl-btn" id="nav-dl-btn" href="${prefix}/#download">${lang === 'en' ? 'Download' : '下载客户端'}</a>
     </nav>
   </div>
 </header>
-<main>${bodyHtml}</main>
+<main class="${isHome ? '' : 'subpage-shell'}">${bodyHtml}</main>
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <span>© ${new Date().getFullYear()} ${esc(t.footerRights)}</span>
-    <div class="footer-links">
-      <a href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.footerReleases)}</a>
-      <a href="/registry.json" target="_blank">registry.json</a>
-      <a href="/llms.txt" target="_blank">${esc(t.footerLlms)}</a>
-      <a href="/plugin-spec.md" target="_blank">${esc(t.footerSpec)}</a>
-      <a href="https://github.com/${SITE_REPO}" target="_blank" rel="noopener">${esc(t.footerRepo)}</a>
-    </div>
+  <div class="footer-links">
+    <a href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.footerReleases)}</a>
+    <span class="footer-sep">｜</span>
+    <a href="/registry.json" target="_blank">registry.json</a>
+    <span class="footer-sep">｜</span>
+    <a href="/llms.txt" target="_blank">${esc(t.footerLlms)}</a>
+    <span class="footer-sep">｜</span>
+    <a href="/plugin-spec.md" target="_blank">${esc(t.footerSpec)}</a>
+    <span class="footer-sep">｜</span>
+    <a href="https://github.com/${SITE_REPO}" target="_blank" rel="noopener">${esc(t.footerRepo)}</a>
   </div>
+  <div>© ${new Date().getFullYear()} ${esc(t.footerRights)}</div>
 </footer>
 <script>
+;(() => {
+  const hdr = document.getElementById('site-header')
+  if (hdr) {
+    const syncHeader = () => hdr.classList.toggle('is-scrolled', window.scrollY > 12)
+    syncHeader()
+    window.addEventListener('scroll', syncHeader, { passive: true })
+  }
+})()
 document.querySelectorAll('[data-set-lang]').forEach((a) => {
   a.addEventListener('click', () => {
     try { localStorage.setItem('v2d-lang', a.getAttribute('data-set-lang') || '') } catch {}
   })
 })
+;(() => {
+  const ua = (navigator.userAgent || '') + ' ' + (navigator.platform || '')
+  const navBtn = document.getElementById('nav-dl-btn')
+  if (!navBtn) return
+  const isEn = '${lang}' === 'en'
+  if (/mac/i.test(ua) && !/iphone|ipad/i.test(ua)) {
+    navBtn.textContent = isEn ? 'Download macOS' : '下载 macOS 版'
+  } else if (/win/i.test(ua)) {
+    navBtn.textContent = isEn ? 'Download Windows' : '下载 Windows 版'
+  }
+})()
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', async () => {
     const val = btn.getAttribute('data-copy') || ''
@@ -908,8 +1146,8 @@ function writeLangRedirectStub(relPath, targetSuffix, pageTitle) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(pageTitle)} — v2d</title>
-<link rel="icon" href="/assets/logo.png" type="image/png">
+<title>${esc(pageTitle)}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="zh-CN" href="${SITE_ORIGIN}/zh${targetSuffix}">
 <link rel="alternate" hreflang="en" href="${SITE_ORIGIN}/en${targetSuffix}">
 <script>
@@ -921,13 +1159,26 @@ function writeLangRedirectStub(relPath, targetSuffix, pageTitle) {
   window.location.replace((isZh ? '/zh' : '/en') + '${targetSuffix}')
 })()
 </script>
-<style>body{font-family:-apple-system,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;background:#f5f7fd;color:#12131f}.box{text-align:center}a{color:#554af5;font-weight:620;margin:0 12px;text-decoration:none}</style>
+<style>body{font-family:-apple-system,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;background:#faf9f6;color:#141518}.box{text-align:center}a{color:#2b8aef;font-weight:600;margin:0 12px;text-decoration:none}</style>
 </head>
 <body>
 <div class="box"><p><a href="/zh${targetSuffix}">简体中文</a> · <a href="/en${targetSuffix}">English</a></p></div>
 </body>
 </html>`
   writePage(relPath, html)
+}
+
+function buildRoundedFavicon() {
+  const logoPath = path.join(PUBLIC_DIR, 'assets', 'logo.png')
+  if (!fs.existsSync(logoPath)) return
+  const b64 = fs.readFileSync(logoPath).toString('base64')
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <clipPath id="r"><rect x="0" y="0" width="64" height="64" rx="16" ry="16"/></clipPath>
+  </defs>
+  <image href="data:image/png;base64,${b64}" width="64" height="64" clip-path="url(#r)" preserveAspectRatio="xMidYMid slice"/>
+</svg>\n`
+  fs.writeFileSync(path.join(DIST_DIR, 'favicon.svg'), svg, 'utf8')
 }
 
 function buildMachineSpecs(registry) {
@@ -955,20 +1206,20 @@ After saving \`plugin.json\` to the folder above, click **Plugins → Scan** ins
 - \`iconBg\`: hex background color, e.g. \`"#eef2ff"\`
 - \`detect\`:
   - \`aliases\`: string[]
-  - \`windowPatterns\`: string[] (lowercase substrings matched against desktop window titles)
-  - \`startAppPatterns\`: string[] (Windows StartApps matching keywords)
-  - \`exePaths\`: string[] (supports \`$HOME\`, \`$LOCALAPPDATA\`, \`$APPDATA\`, \`$PROGRAMFILES\`, \`$PROGRAMFILES86\`)
+  - \`windowPatterns\`: string[] (lowercase substrings matched against Windows & macOS desktop windows / app names)
+  - \`startAppPatterns\`: string[] (matches Windows StartApps and macOS \`/Applications/*.app\` names)
+  - \`exePaths\`: string[] (include BOTH Windows paths like \`$LOCALAPPDATA/...\` AND macOS paths like \`/Applications/<App>.app\`)
   - \`cliNames\`: string[]
   - \`sessionDirs\`: string[]
   - \`alwaysShowRunning\`: boolean (set \`true\` for hotkey-driven or CLI apps)
 - \`hook\`: \`{ "schema": "none" | "nested" | "cursor", "configPaths": [], "events": [] }\`
-- \`actions\`: array of mobile deck buttons:
-  - \`id\`, \`label\`, \`hint?\`, \`icon?\` (\`window\`|\`voice\`|\`mic\`|\`check\`|\`stop\`|\`spark\`|\`send\`|\`refresh\`|\`left\`|\`right\`|\`translate\`|\`pen\`|\`command\`), \`kind\` (\`primary\`|\`secondary\`|\`danger\`), \`when\` (\`always\`|\`stopped\`|\`running\`|\`waiting_approval\`|\`running_or_wait\`|\`voice_active\`|\`running_no_voice\`), \`ui?\` (\`"compose"\`), \`autoMic?\` (boolean)
+- \`actions\`: array of mobile deck buttons (100% cross-platform on Windows & macOS):
+  - \`id\`, \`label\`, \`hint?\`, \`hintMac?\` (optional macOS display hint; \`Mod +\` auto-renders as \`Ctrl +\` on Windows and \`⌘ +\` on macOS), \`icon?\` (\`window\`|\`voice\`|\`mic\`|\`check\`|\`stop\`|\`spark\`|\`send\`|\`refresh\`|\`left\`|\`right\`|\`translate\`|\`pen\`|\`command\`), \`kind\` (\`primary\`|\`secondary\`|\`danger\`), \`when\` (\`always\`|\`stopped\`|\`running\`|\`waiting_approval\`|\`running_or_wait\`|\`voice_active\`|\`running_no_voice\`), \`ui?\` (\`"compose"\`), \`autoMic?\` (boolean)
   - \`exec\`:
     - \`{ "type": "focus" }\`
-    - \`{ "type": "hotkey", "chord": "Ctrl + Shift + R" }\`
+    - \`{ "type": "hotkey", "chord": "Mod + Shift + R", "chordMac?": "Option + Cmd + P" }\` (\`Mod\` automatically resolves to \`Ctrl\` on Windows and \`Cmd\` on macOS!)
     - \`{ "type": "send_text", "text": "继续" }\` (omit \`text\` when \`ui: "compose"\`)
-    - \`{ "type": "uia", "target": "approve" | "stop" | "new_chat" | "voice" | "dictate" | "composer" }\`
+    - \`{ "type": "uia", "target": "approve" | "stop" | "new_chat" | "voice" | "dictate" | "composer" }\` (Windows UIA & macOS Accessibility AXUIElement)
     - \`{ "type": "reset" }\`
 
 ## Contributing to the Official Marketplace
@@ -1012,28 +1263,86 @@ function buildLangSite(lang, registry, docs, blog) {
       .map((a) => ({ label: a.label, hint: a.hint || '', kind: a.kind || 'secondary' })),
   }))
 
-  // 1. Home (Product-first + Live GitHub Releases Download + Clean Marketplace)
+  // 1. Home — Warm-Ivory + Atmospheric Sky-Cloud Product Landing
+  const isEn = lang === 'en'
+  const heroPrefix = isEn ? 'Zero cables,\u00A0' : '不必连线，'
+  const heroWords = isEn
+    ? ['speak to control', 'speak to code', 'speak to write', 'speak to present']
+    : ['开口就声控', '开口就编程', '开口就发稿', '开口就演示']
+
+  const scenarios = isEn
+    ? [
+        { tag: 'AI Coding', color: 'rgb(178, 185, 194)', bg: 'linear-gradient(155deg,#e2efff 0%,#eff6ff 55%,#eef2ff 100%)', badge: 'Claude Code · Hook Sync', cardTitle: 'Waiting for Approval', cardSub: 'cargo test --workspace · Tap Allow on phone', title: 'Approve AI Agents from Anywhere', desc: 'Cursor, Claude Code, and Codex pause for approvals while running tasks. Tap once on your phone to approve, reject, or dictate the next prompt.' },
+        { tag: 'Low-Latency Mic', color: 'rgb(210, 189, 206)', bg: 'linear-gradient(155deg,#e5f3ff 0%,#f5f0ff 55%,#fff1f2 100%)', badge: '48 kHz PCM · Direct LAN', cardTitle: 'Whisper-Clear Voice Route', cardSub: 'Phone Mic → VB-Cable / V2DMicrophone', title: 'Speak Quietly, Captured Clearly', desc: 'Direct 48 kHz PCM audio travels strictly over your local Wi-Fi into your computer virtual microphone — zero cloud relays, ultra-low latency.' },
+        { tag: 'Live & Studio', color: 'rgb(187, 194, 162)', bg: 'linear-gradient(155deg,#e8f5ee 0%,#eff8ff 60%,#f5f7fb 100%)', badge: 'OBS Studio · Dual-OS', cardTitle: 'Recording Active · 00:18:42', cardSub: 'Mod + Shift + R · Mute / Stream Ready', title: 'One-Tap OBS & Media Control', desc: 'Start recording, toggle streaming, mute audio, or skip tracks straight from your phone without ever switching away from your main screen.' },
+        { tag: 'Wireless Slides', color: 'rgb(155, 192, 226)', bg: 'linear-gradient(155deg,#e3f1ff 0%,#f0f7ff 55%,#fff7ed 100%)', badge: 'PowerPoint · WPS · Keynote', cardTitle: 'Slide 08 / 24 · Presenting', cardSub: 'Auto F5 (Win) / ⌥⌘P (macOS)', title: 'Walk Around While Presenting', desc: 'One slide deck card works natively across PowerPoint, WPS, and macOS Keynote with automatic OS key mapping.' },
+        { tag: 'AI Built Plugins', color: 'rgb(197, 178, 165)', bg: 'linear-gradient(155deg,#f5efe9 0%,#eef5ff 60%,#f5f7fb 100%)', badge: 'schemaVersion: 2 · llms.txt', cardTitle: 'plugin.json Generated', cardSub: 'Saved directly to local v2d plugins folder', title: 'Add Any Desktop App in Seconds', desc: 'Paste our handbook to Cursor, Claude Code, or Codex — your AI writes a dual-OS plugin directly into v2d’s local plugins folder.' },
+      ]
+    : [
+        { tag: 'AI 编程审批', color: 'rgb(178, 185, 194)', bg: 'linear-gradient(155deg,#e2efff 0%,#eff6ff 55%,#eef2ff 100%)', badge: 'Claude Code · Hook 实时同步', cardTitle: '等待命令审批', cardSub: 'cargo test --workspace · 手机轻点一键放行', title: '离开工位也能随时放行 Agent', desc: 'Cursor、Claude Code、WorkBuddy 跑测试卡在审批时，手机端实时弹出卡片，轻点即可放行、中断或继续口述需求。' },
+        { tag: '局域网无线麦', color: 'rgb(210, 189, 206)', bg: 'linear-gradient(155deg,#e5f3ff 0%,#f5f0ff 55%,#fff1f2 100%)', badge: '48 kHz PCM · 局域网直连', cardTitle: '高清低延迟语音通道', cardSub: '手机麦 → VB-Cable / V2DMicrophone', title: '轻声说话，48 kHz 清晰直达', desc: '手机收音经本地 Wi-Fi 直连进入电脑虚拟麦克风，不经云端中转，低延迟且隐私可控。' },
+        { tag: '录课与直播', color: 'rgb(187, 194, 162)', bg: 'linear-gradient(155deg,#e8f5ee 0%,#eff8ff 60%,#f5f7fb 100%)', badge: 'OBS Studio · 双端适配', cardTitle: '录制进行中 · 00:18:42', cardSub: 'Mod + Shift + R · 推流与静音随时切换', title: '不切窗口，隔空掌控 OBS', desc: '录制、推流、静音切换全部收进手机上的精致按键，全屏演示或录屏时再也不用频繁切窗口找按钮。' },
+        { tag: '无线演示翻页', color: 'rgb(155, 192, 226)', bg: 'linear-gradient(155deg,#e3f1ff 0%,#f0f7ff 55%,#fff7ed 100%)', badge: 'PowerPoint · WPS · Keynote', cardTitle: '第 08 / 24 页 · 放映中', cardSub: '自动映射 F5 (Win) / ⌥⌘P (macOS)', title: '告别翻页笔，手机就是演讲中控', desc: '一套卡片同时兼容 PowerPoint、WPS 与 macOS Keynote，自动适配系统快捷键，走动演讲从容翻页。' },
+        { tag: 'AI 原生插件', color: 'rgb(197, 178, 165)', bg: 'linear-gradient(155deg,#f5efe9 0%,#eef5ff 60%,#f5f7fb 100%)', badge: 'schemaVersion: 2 · llms.txt', cardTitle: '已生成 plugin.json', cardSub: '直接写入本机声控台插件目录，点击扫描即用', title: '想要什么软件，让 AI 现场写', desc: '把官网说明书发给任意 AI Agent，直接往你电脑的插件目录生成双端兼容的 plugin.json，点一下刷新立刻上线。' },
+      ]
+
+  const topEco = registry.plugins.slice(0, 4)
+  const botEco = registry.plugins.slice(4)
+
   const homeBody = `
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-box">
-      <canvas class="hero-aurora" id="hero-aurora"></canvas>
-      <div class="hero-grid">
-        <div>
-          <div class="hero-kicker"><span class="hero-dot"></span>${esc(t.heroKicker(registry.plugins.length))}</div>
-          <h1>${t.heroH1}</h1>
-          <p class="hero-lead">${esc(t.heroLead)}</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#download" id="hero-dl-btn">${esc(t.ctaDownload)}</a>
-            <a class="btn btn-ghost" href="${prefix}/plugins/">${esc(t.ctaPlugins(registry.plugins.length))}</a>
-            <a class="btn btn-ghost" href="${prefix}/create/">${esc(t.ctaCreate)}</a>
+<section class="v2d-hero-band">
+  <canvas class="v2d-particles" id="hero-particles" aria-hidden="true"></canvas>
+  <div class="v2d-hero-inner">
+    <div class="v2d-hero-copy">
+      <h1 class="v2d-hero-h1">
+        <span>${heroPrefix}</span>
+        <span class="v2d-hl-slot" id="v2d-hl-slot" aria-live="polite">
+          <span class="v2d-hl-word">${esc(heroWords[0])}</span>
+        </span>
+      </h1>
+      <p class="v2d-hero-sub">${isEn
+        ? 'Turn your phone into a 48 kHz local Wi-Fi microphone and swipeable desktop control deck — native on Windows & macOS.'
+        : '把手机变成电脑的局域网低延迟无线麦克风与可滑动桌面控制中枢，Windows 与 macOS 双端原生支持。'}</p>
+      <div class="v2d-cta-row">
+        <div class="btn-glow-wrap">
+          <span class="btn-glow-bg" aria-hidden="true"></span>
+          <a class="btn btn-primary btn-lg" href="#download" id="hero-dl-primary">${ICO_WIN}<span>${isEn ? 'Download for Windows' : '下载 Windows 版'}</span></a>
+        </div>
+        <div class="btn-glow-wrap">
+          <span class="btn-glow-bg" aria-hidden="true"></span>
+          <a class="btn btn-lg" href="#download" id="hero-dl-secondary">${ICO_APPLE}<span>${isEn ? 'Download for macOS' : '下载 macOS 版'}</span></a>
+        </div>
+      </div>
+      <div class="v2d-platform-links">
+        <a href="#download">${isEn ? 'WeChat Mini Program ›' : '微信小程序扫码配对 ›'}</a>
+        <a href="${prefix}/plugins/">${isEn ? `Plugin Marketplace (${registry.plugins.length}) ›` : `插件广场 (${registry.plugins.length}) ›`}</a>
+        <a href="${RELEASES_URL}" target="_blank" rel="noopener">${isEn ? 'Release Notes ›' : '版本记录 ›'}</a>
+      </div>
+    </div>
+
+    <div class="v2d-stage-frame">
+      <div class="v2d-stage-grid">
+        <div class="v2d-console-mock">
+          <div class="v2d-cm-head">
+            <span class="v2d-cm-pill"><span class="v2d-cm-dot"></span>${isEn ? 'LAN Audio Active · 48 kHz' : '局域网收音就绪 · 48 kHz'}</span>
+            <span>PCM · Mono</span>
+          </div>
+          <div class="v2d-wave-bars" aria-hidden="true">
+            ${[22,40,62,36,76,52,88,66,94,58,82,46,72,50,34,60,46,28,54,38,24].map((h, i) => `<i style="height:${h}%;animation-delay:${(i * 0.08).toFixed(2)}s"></i>`).join('')}
+          </div>
+          <div class="v2d-cm-route">
+            <span class="v2d-cm-chip">${isEn ? 'Phone Mic' : '手机无线麦'}</span>
+            <span>→</span>
+            <span class="v2d-cm-chip">${isEn ? 'Virtual Mic' : '虚拟麦克风'}</span>
+            <span>→</span>
+            <span class="v2d-cm-chip">${isEn ? 'Desktop & AI' : '桌面软件'}</span>
           </div>
         </div>
 
         <div class="phone-stage" aria-label="Interactive Phone Card Preview">
           <div class="ps-top">
             <div class="ps-title"><span id="ps-name">${esc(stageCards[0]?.name || 'v2d')}</span></div>
-            <span class="ps-pill">● ${esc(stageCards[0]?.status || '')}</span>
+            <span class="ps-pill">${esc(stageCards[0]?.status || '')}</span>
           </div>
           <div class="ps-grid" id="ps-grid"></div>
           <div class="ps-dots" id="ps-dots"></div>
@@ -1044,120 +1353,239 @@ function buildLangSite(lang, registry, docs, blog) {
   </div>
 </section>
 
-<section class="sec" id="download">
+<section class="v2d-sec">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <h2>${esc(t.dlTitle)} <span class="badge badge-brand" id="rel-tag" style="vertical-align:middle;margin-left:6px">Latest</span> <span class="badge" id="rel-date" style="vertical-align:middle;display:none"></span></h2>
-        <p>${esc(t.dlSub)}</p>
-      </div>
-      <a class="btn btn-sm" href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.dlAllReleases)}</a>
+    <div class="v2d-sec-head">
+      <h2>${isEn ? 'Hear Clearly, Control Effortlessly' : '听得清，更能替你控'}</h2>
+      <p>${isEn
+        ? 'Ultra-low-latency local wireless audio paired with a zero-hardcode cross-platform control engine built for Windows and macOS.'
+        : '局域网超低延迟无线麦结合零硬编码双端插件引擎，把日常高频操作收进手机指尖。'}</p>
     </div>
-    <div class="dl-grid">
-      <div class="card dl-card" id="dl-win-card">
-        <h3>🪟 ${esc(t.dlWinTitle)} <span class="badge badge-green" id="dl-win-rec" style="display:none">${lang === 'en' ? 'Your OS' : '当前系统'}</span></h3>
-        <p>${esc(t.dlWinDesc)}</p>
-        <div class="dl-meta-line" id="dl-win-meta"><span>Windows 10 / 11 · x64 Installer</span></div>
-        <div class="dl-actions" id="dl-win-actions">
-          <a class="btn btn-primary btn-sm" href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.dlBtnWin)}</a>
+
+    <div class="v2d-feat-stack">
+      <div class="v2d-feat-row">
+        <div class="v2d-feat-copy">
+          <span class="v2d-pill-tag">${isEn ? 'LAN Wireless Mic' : '无线麦克风'}</span>
+          <h3>${isEn ? '48 kHz Direct Wi-Fi Audio' : '局域网直连，开口即达'}</h3>
+          <p>${isEn
+            ? 'Streams clean PCM voice straight into VB-Cable on Windows or our bundled V2DMicrophone driver on macOS — zero cloud relays, instant response.'
+            : '48 kHz 音频经本地 Wi-Fi 直入 Windows 虚拟声卡或 macOS 内置 V2DMicrophone 驱动，不经云端中转，会议、听写与 AI 语音即插即用。'}</p>
+        </div>
+        <div class="v2d-feat-panel">
+          <div class="v2d-glass-card">
+            <div class="v2d-gc-row"><strong>${isEn ? 'Audio Route' : '声音路由'}</strong><span class="badge badge-green">${isEn ? 'Ready · 48 kHz' : '已就绪 · 48 kHz'}</span></div>
+            <div class="v2d-gc-row"><span>Windows</span><span class="v2d-kbd">CABLE Input → Output</span></div>
+            <div class="v2d-gc-row"><span>macOS</span><span class="v2d-kbd">V2DMicrophone HAL</span></div>
+          </div>
+          <div class="v2d-float-pill">${ICO_MIC}<span>${isEn ? 'LAN Encrypted · Zero Cloud Relay' : '局域网端到端加密 · 零云端录音'}</span></div>
         </div>
       </div>
-      <div class="card dl-card" id="dl-mac-card">
-        <h3>🍎 ${esc(t.dlMacTitle)} <span class="badge badge-green" id="dl-mac-rec" style="display:none">${lang === 'en' ? 'Your OS' : '当前系统'}</span></h3>
-        <p>${esc(t.dlMacDesc)}</p>
-        <div class="dl-meta-line" id="dl-mac-meta"><span>macOS · Apple Silicon DMG</span></div>
-        <div class="dl-actions" id="dl-mac-actions">
-          <a class="btn btn-primary btn-sm" href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.dlBtnMac)}</a>
+
+      <div class="v2d-feat-row is-rev">
+        <div class="v2d-feat-copy">
+          <span class="v2d-pill-tag">${isEn ? 'Windows + macOS' : '双端一等公民'}</span>
+          <h3>${isEn ? 'One Plugin, Native on Both OS' : '一套插件，Win / Mac 原生协同'}</h3>
+          <p>${isEn
+            ? 'Native Windows UIA and macOS Accessibility + CGEvent execution. Semantic Mod shortcuts automatically adapt to Ctrl on Windows and ⌘ on macOS.'
+            : '底层同时打通 Windows UIA 与 macOS Accessibility / CGEvent 原生控制；语义快捷键 Mod 在 Windows 自动触发 Ctrl，在 Mac 自动触发 ⌘。'}</p>
         </div>
+        <div class="v2d-feat-panel">
+          <div class="v2d-glass-card">
+            <div class="v2d-gc-row"><strong>${isEn ? 'Accept Diff' : '接受代码改动'}</strong><span><span class="v2d-kbd">Ctrl+↵</span> / <span class="v2d-kbd">⌘+↵</span></span></div>
+            <div class="v2d-gc-row"><strong>${isEn ? 'Start Slideshow' : '开始演示放映'}</strong><span><span class="v2d-kbd">F5</span> / <span class="v2d-kbd">⌥⌘P</span></span></div>
+            <div class="v2d-gc-row"><strong>${isEn ? 'OBS Record' : 'OBS 录制切换'}</strong><span><span class="v2d-kbd">Ctrl+⇧+R</span> / <span class="v2d-kbd">⌘+⇧+R</span></span></div>
+          </div>
+          <div class="v2d-float-pill">${ICO_CHECK}<span>${isEn ? 'Auto-Adapted OS Keymap & Paths' : '自动适配双端快捷键与应用路径'}</span></div>
+        </div>
+      </div>
+
+      <div class="v2d-feat-row">
+        <div class="v2d-feat-copy">
+          <span class="v2d-pill-tag">${isEn ? 'Open Marketplace' : '开放插件广场'}</span>
+          <h3>${isEn ? 'Install Inside the App in One Click' : '软件内一键安装，手机自动出现'}</h3>
+          <p>${isEn
+            ? 'No manual file downloads required. Browse official and community plugins inside v2d Desktop, click Install, and cards sync live to your phone.'
+            : '客户端默认保持极简，打开「应用插件 → 插件广场」一键安装或卸载，无需更新客户端或小程序，手机端卡片立即同步呈现。'}</p>
+        </div>
+        <div class="v2d-feat-panel">
+          <div class="v2d-glass-card">
+            <div class="v2d-gc-row"><span><strong>ChatGPT</strong> <span class="badge">v1.1.0</span></span><span class="badge badge-green">${isEn ? 'Installed' : '已安装'}</span></div>
+            <div class="v2d-gc-row"><span><strong>Cursor</strong> <span class="badge">v1.1.0</span></span><span class="badge badge-brand">${isEn ? 'Install' : '一键安装'}</span></div>
+            <div class="v2d-gc-row"><span><strong>OBS Studio</strong> <span class="badge">v1.1.0</span></span><span class="badge badge-brand">${isEn ? 'Install' : '一键安装'}</span></div>
+          </div>
+          <div class="v2d-float-pill">${ICO_CHECK}<span>${isEn ? 'Parallel CDN Sync · Instant Load' : '多源并发秒开 · 手机卡片实时同步'}</span></div>
+        </div>
+      </div>
+
+      <div class="v2d-feat-row is-rev">
+        <div class="v2d-feat-copy">
+          <span class="v2d-pill-tag">${isEn ? 'AI-Native Ecosystem' : 'AI 制作插件'}</span>
+          <h3>${isEn ? 'Let Your AI Agent Write Local Plugins' : '不用手写配置，让 AI 替你做插件'}</h3>
+          <p>${isEn
+            ? 'Share our concise llms.txt handbook with Cursor, Claude Code, or Codex. Your AI writes a valid dual-OS plugin.json directly into your local v2d plugins directory.'
+            : '把官网的 AI 说明书复制给 Cursor、Claude Code 或 Codex，AI 自动读取规范并把双端插件直接写入本机插件目录，点击刷新即可使用。'}</p>
+        </div>
+        <div class="v2d-feat-panel">
+          <div class="v2d-glass-card is-dark">
+            <div style="font-size:12px;color:#7dd3fc;margin-bottom:10px">$ agent --spec https://v2d.illli.cc/plugin-spec.md</div>
+            <div style="font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.72;color:#dce4f2">
+              + Dual-OS paths &amp; Mod shortcuts<br>
+              + Saved to dev.v2d.desktop/plugins/&lt;id&gt;/plugin.json<br>
+              + Ready to sync with mobile deck
+            </div>
+          </div>
+          <div class="v2d-float-pill">${ICO_CHECK}<span>${isEn ? 'Click Scan in v2d Desktop — Live' : '桌面端点击扫描即可同步到手机'}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="v2d-carousel-band">
+  <div class="wrap">
+    <div class="v2d-sec-head">
+      <h2>${isEn ? 'Speak Anywhere, Control Anything' : '随时开口，在哪都能控'}</h2>
+      <p>${isEn
+        ? 'From late-night coding and live streaming to conference room decks, v2d adapts to every desk.'
+        : '从 AI 编程审批、直播录课到会议室演讲，覆盖你日常最常用的桌面场景。'}</p>
+    </div>
+  </div>
+  <div class="v2d-carousel-stage" id="v2d-carousel-stage">
+    ${scenarios.map((s, i) => `
+    <div class="v2d-slide" data-idx="${i}" data-pos="${i === 0 ? 'center' : i === 1 ? 'right' : i === scenarios.length - 1 ? 'left' : 'hidden'}">
+      <div class="v2d-slide-copy">
+        <div>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.desc)}</p>
+        </div>
+        <span class="v2d-morandi-tag" style="background:${s.color}">${esc(s.tag)}</span>
+      </div>
+      <div class="v2d-slide-art" style="background:${s.bg}">
+        <span class="v2d-slide-badge">${esc(s.badge)}</span>
+        <div class="v2d-slide-ui">
+          <strong>${esc(s.cardTitle)}</strong>
+          <span>${esc(s.cardSub)}</span>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div class="v2d-carousel-dots" id="v2d-carousel-dots">
+    ${scenarios.map((_, i) => `<button type="button" class="v2d-cdot${i === 0 ? ' active' : ''}" data-slide="${i}" aria-label="Slide ${i + 1}"><span class="v2d-cdot-bar"></span></button>`).join('')}
+  </div>
+</section>
+
+<section class="v2d-sec" style="padding-bottom:36px">
+  <div class="wrap">
+    <div class="v2d-sec-head" style="margin-bottom:40px">
+      <h2>${isEn ? 'Ready for Every App You Love' : '随时唤起，常用软件全打通'}</h2>
+      <p>${isEn
+        ? 'Official plugins support both Windows & macOS out of the box. Install directly inside v2d Desktop — or let AI add any app in seconds.'
+        : '官方插件默认适配 Windows 与 macOS，在软件内一键安装即用；没有收录的软件也可以交给 AI 现场生成。'}</p>
+    </div>
+    <div class="v2d-eco-wrap">
+      <div class="v2d-eco-row">
+        ${topEco.map((p) => `<a class="v2d-squircle" href="${prefix}/plugins/${esc(p.id)}/">
+          <span class="v2d-squircle-box" style="background:${esc(p.iconBg || '#fff')}">${p.icon && p.icon.startsWith('data:') ? `<img src="${esc(p.icon)}" alt="${esc(p.name)}">` : esc(p.icon || p.name.slice(0, 1))}</span>
+          <span>${esc(p.name)}</span>
+        </a>`).join('')}
+      </div>
+      <div class="v2d-eco-row">
+        ${botEco.map((p) => `<a class="v2d-squircle" href="${prefix}/plugins/${esc(p.id)}/">
+          <span class="v2d-squircle-box" style="background:${esc(p.iconBg || '#fff')}">${p.icon && p.icon.startsWith('data:') ? `<img src="${esc(p.icon)}" alt="${esc(p.name)}">` : esc(p.icon || p.name.slice(0, 1))}</span>
+          <span>${esc(p.name)}</span>
+        </a>`).join('')}
+        <a class="v2d-squircle" href="${prefix}/create/">
+          <span class="v2d-squircle-box" style="background:#f4f7fc;font-size:20px;font-weight:600;color:var(--brand)">+</span>
+          <span>${isEn ? 'AI Custom' : 'AI 定制'}</span>
+        </a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <a class="btn btn-sm" href="${prefix}/plugins/">${esc(t.viewAllPlugins)}</a>
+      <a class="btn btn-sm" href="${prefix}/create/" style="margin-left:10px">${esc(t.ctaCreate)} →</a>
+    </div>
+  </div>
+</section>
+
+<section class="v2d-dl-band" id="download">
+  <div class="wrap">
+    <div class="v2d-sec-head" style="margin-bottom:0">
+      <h2>${isEn ? 'Get Started with v2d' : '抢先体验 v2d 声控台'}</h2>
+      <p>${esc(t.dlSub)}</p>
+    </div>
+
+    <div class="v2d-dl-cta-row">
+      <div class="btn-glow-wrap">
+        <span class="btn-glow-bg" aria-hidden="true"></span>
+        <a class="btn btn-primary btn-lg" href="${RELEASES_URL}" target="_blank" rel="noopener" id="dl-btn-win">${ICO_WIN}<span>${isEn ? 'Download for Windows' : '下载 Windows 版'}</span></a>
+      </div>
+      <div class="btn-glow-wrap">
+        <span class="btn-glow-bg" aria-hidden="true"></span>
+        <a class="btn btn-lg" href="${RELEASES_URL}" target="_blank" rel="noopener" id="dl-btn-mac">${ICO_APPLE}<span>${isEn ? 'Download for macOS' : '下载 macOS 版'}</span></a>
       </div>
     </div>
 
-    <details class="card dl-notes-card" id="rel-notes-card" style="display:none">
-      <summary>${esc(t.dlNotesToggle)}</summary>
-      <pre class="dl-notes-pre" id="rel-notes-body"></pre>
+    <div class="v2d-dl-meta-bar">
+      <span id="rel-version-text">${isEn ? 'Latest Release · Windows & macOS' : '官方最新正式版 · Windows / macOS'}</span>
+      <a href="${RELEASES_URL}" target="_blank" rel="noopener" id="rel-sha-link">${isEn ? 'All Releases & SHA-256 ›' : '全部版本与 SHA-256 校验 ›'}</a>
+    </div>
+
+    <details class="v2d-notes-drawer" id="rel-notes-card" style="display:none">
+      <summary>${esc(t.dlNotesToggle)} ▾</summary>
+      <pre class="v2d-notes-pre" id="rel-notes-body"></pre>
     </details>
 
-    <div class="install-guide">
-      <div class="install-head">
+    <div class="v2d-install-clean">
+      <div class="v2d-install-bar">
         <h3>${esc(t.installTitle)}</h3>
         <div class="mode-tabs" role="tablist">
           <button type="button" class="mode-btn active" data-os-tab="win">${esc(t.installWinTab)}</button>
           <button type="button" class="mode-btn" data-os-tab="mac">${esc(t.installMacTab)}</button>
         </div>
       </div>
-      <div class="flow-grid" id="install-panel-win">
-        ${t.installWinSteps.map(([num, h, d]) => `<div class="card flow-step"><span class="flow-num">${num}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+      <div class="v2d-steps-3" id="install-panel-win">
+        ${t.installWinSteps.map(([num, h, d]) => `<div class="v2d-step-item"><div class="v2d-step-num">${num}</div><h4>${esc(h)}</h4><p>${esc(d)}</p></div>`).join('\n')}
       </div>
-      <div class="flow-grid" id="install-panel-mac" style="display:none">
-        ${t.installMacSteps.map(([num, h, d]) => `<div class="card flow-step"><span class="flow-num">${num}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+      <div class="v2d-steps-3" id="install-panel-mac" style="display:none">
+        ${t.installMacSteps.map(([num, h, d]) => `<div class="v2d-step-item"><div class="v2d-step-num">${num}</div><h4>${esc(h)}</h4><p>${esc(d)}</p></div>`).join('\n')}
       </div>
-      <div class="install-tip">💡 ${esc(t.dlAutoUpdateTip)} ${esc(t.installTrustTip)}</div>
+      <p class="v2d-trust-foot">${esc(t.dlAutoUpdateTip)} ${esc(t.installTrustTip)}</p>
     </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2>${esc(t.featuredTitle)}</h2><p>${esc(t.featuredSub)}</p></div>
-      <a class="btn btn-sm" href="${prefix}/plugins/">${esc(t.viewAllPlugins)}</a>
-    </div>
-    <div class="plugin-grid">${registry.plugins.slice(0, 6).map((p) => renderPluginCard(p, lang)).join('\n')}</div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2>${esc(t.flowTitle)}</h2><p>${esc(t.flowSub)}</p></div>
-      <a class="btn btn-primary btn-sm" href="${prefix}/create/">${esc(t.ctaCreate)} →</a>
-    </div>
-    <div class="flow-grid">
-      ${t.flowSteps.map(([num, h, d]) => `<div class="card flow-step"><span class="flow-num">${num}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n')}
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head"><div><h2>${esc(t.whyTitle)}</h2><p>${esc(t.whySub)}</p></div></div>
-    <div class="feat-grid">
-      ${t.whyCards.map(([h, p]) => `<div class="card feat-card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('\n')}
-    </div>
-  </div>
-</section>
-
-${blog.length ? `<section class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2>${esc(t.latestBlog)}</h2><p>${esc(t.latestBlogSub)}</p></div>
-      <a class="btn btn-sm" href="${prefix}/blog/">${esc(t.allBlog)}</a>
-    </div>
-    <div class="feat-grid">
-      ${blog.slice(0, 3).map((post) => `<article class="card feat-card">
-        <div class="pc-sub">${esc(post.date)} · ${esc(post.author)}</div>
-        <h3 style="margin-top:6px"><a href="${prefix}/blog/${esc(post.slug)}/" style="color:var(--ink)">${esc(post.title)}</a></h3>
-        <p style="margin-top:6px">${esc(post.description)}</p>
-      </article>`).join('\n')}
-    </div>
-  </div>
-</section>` : ''}
-
-<section class="sec">
-  <div class="wrap faq">
-    <div class="sec-head"><div><h2>${esc(t.faqTitle)}</h2></div><a class="btn btn-sm" href="${prefix}/docs/faq/">${esc(t.moreDocs)}</a></div>
-    ${t.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
   </div>
 </section>`
 
   const homeScript = `<script>
 (() => {
-  const isEn = ${lang === 'en' ? 'true' : 'false'}
+  const isEn = ${isEn ? 'true' : 'false'}
   const ua = (navigator.userAgent || '') + ' ' + (navigator.platform || '')
   const isMacVisitor = /mac/i.test(ua) && !/iphone|ipad/i.test(ua)
-  const isWinVisitor = /win/i.test(ua)
 
-  // Highlight visitor's OS & switch installation steps automatically
+  // 1. Staggered Character Blur-Fade Headline Rotation
+  const words = ${JSON.stringify(heroWords)}
+  const slot = document.getElementById('v2d-hl-slot')
+  let wIdx = 0
+  function renderWord(text, enter) {
+    return '<span class="v2d-hl-word">' + [...text].map((ch, i) =>
+      \`<span class="v2d-hl-char\${enter ? ' is-enter' : ''}" style="transition-delay:\${i * 34}ms">\${ch === ' ' ? '&nbsp;' : ch}</span>\`
+    ).join('') + '</span>'
+  }
+  if (slot && words.length > 1) {
+    slot.innerHTML = renderWord(words[0], false)
+    setInterval(() => {
+      slot.querySelectorAll('.v2d-hl-char').forEach((el) => el.classList.add('is-exit'))
+      setTimeout(() => {
+        wIdx = (wIdx + 1) % words.length
+        slot.innerHTML = renderWord(words[wIdx], true)
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            slot.querySelectorAll('.v2d-hl-char').forEach((el) => el.classList.remove('is-enter'))
+          })
+        })
+      }, 380)
+    }, 3400)
+  }
+
+  // 2. OS-Aware Install Tabs & Live GitHub Releases Download Sync
   function setOsTab(os) {
     document.querySelectorAll('[data-os-tab]').forEach((b) => {
       b.classList.toggle('active', b.getAttribute('data-os-tab') === os)
@@ -1170,79 +1598,57 @@ ${blog.length ? `<section class="sec">
   document.querySelectorAll('[data-os-tab]').forEach((b) => {
     b.addEventListener('click', () => setOsTab(b.getAttribute('data-os-tab')))
   })
-  if (isMacVisitor) {
-    setOsTab('mac')
-    document.getElementById('dl-mac-card')?.classList.add('is-recommended')
-    const r = document.getElementById('dl-mac-rec'); if (r) r.style.display = ''
-  } else if (isWinVisitor) {
-    setOsTab('win')
-    document.getElementById('dl-win-card')?.classList.add('is-recommended')
-    const r = document.getElementById('dl-win-rec'); if (r) r.style.display = ''
-  }
+  if (isMacVisitor) setOsTab('mac')
 
-  function fmtSize(bytes) {
-    if (!bytes || bytes <= 0) return ''
-    return (bytes / 1048576).toFixed(1) + ' MB'
-  }
-
-  // Live fetch latest public release from illli-studio/v2d/releases
+  const fmtSize = (b) => (b && b > 0 ? (b / 1048576).toFixed(1) + ' MB' : '')
   fetch('${RELEASES_API}')
     .then((r) => (r.ok ? r.json() : null))
     .then((rel) => {
       if (!rel || !rel.tag_name) return
       const tag = rel.tag_name
-      const tagEl = document.getElementById('rel-tag')
-      if (tagEl) tagEl.textContent = tag
-      if (rel.published_at) {
-        const dEl = document.getElementById('rel-date')
-        if (dEl) { dEl.textContent = String(rel.published_at).slice(0, 10); dEl.style.display = '' }
-      }
+      const dateStr = rel.published_at ? ' · ' + String(rel.published_at).slice(0, 10) : ''
+      const vText = document.getElementById('rel-version-text')
+      if (vText) vText.textContent = (isEn ? 'Latest ' : '最新版本 ') + tag + dateStr
       if (rel.body && String(rel.body).trim()) {
         const nc = document.getElementById('rel-notes-card')
         const nb = document.getElementById('rel-notes-body')
         if (nc && nb) { nb.textContent = String(rel.body).trim(); nc.style.display = '' }
       }
-
       const assets = Array.isArray(rel.assets) ? rel.assets : []
       const winSetup = assets.find((a) => /setup.*\\.exe$/i.test(a.name)) || assets.find((a) => /\\.exe$/i.test(a.name))
       const macDmg = assets.find((a) => /\\.dmg$/i.test(a.name))
-      const shaAsset = assets.find((a) => /SHA256SUMS/i.test(a.name))
 
-      const winBox = document.getElementById('dl-win-actions')
-      const winMeta = document.getElementById('dl-win-meta')
-      if (winBox && winSetup) {
+      const winBtn = document.getElementById('dl-btn-win')
+      const macBtn = document.getElementById('dl-btn-mac')
+      if (winBtn && winSetup) {
+        winBtn.href = winSetup.browser_download_url
+        winBtn.removeAttribute('target')
         const sz = fmtSize(winSetup.size)
-        if (winMeta) winMeta.innerHTML = \`<span>\${winSetup.name}</span>\${sz ? '<span>· ' + sz + '</span>' : ''}\`
-        winBox.innerHTML = \`<a class="btn btn-primary btn-sm" href="\${winSetup.browser_download_url}">\${isEn ? 'Download Windows Installer' : '立即下载 Windows 安装版'} (\${tag})</a>\`
-        if (shaAsset) winBox.innerHTML += \`<a class="btn btn-sm" href="\${shaAsset.browser_download_url}" target="_blank" rel="noopener">SHA-256</a>\`
+        winBtn.querySelector('span').textContent = (isEn ? 'Download Windows' : '下载 Windows 版') + (sz ? \` (\${sz})\` : '')
       }
-
-      const macBox = document.getElementById('dl-mac-actions')
-      const macMeta = document.getElementById('dl-mac-meta')
-      if (macBox && macDmg) {
+      if (macBtn && macDmg) {
+        macBtn.href = macDmg.browser_download_url
+        macBtn.removeAttribute('target')
         const sz = fmtSize(macDmg.size)
-        if (macMeta) macMeta.innerHTML = \`<span>\${macDmg.name}</span>\${sz ? '<span>· ' + sz + '</span>' : ''}\`
-        macBox.innerHTML = \`<a class="btn btn-primary btn-sm" href="\${macDmg.browser_download_url}">\${isEn ? 'Download macOS Installer' : '立即下载 macOS 安装镜像'} (\${tag})</a>\`
-        if (shaAsset) macBox.innerHTML += \`<a class="btn btn-sm" href="\${shaAsset.browser_download_url}" target="_blank" rel="noopener">SHA-256</a>\`
+        macBtn.querySelector('span').textContent = (isEn ? 'Download macOS' : '下载 macOS 版') + (sz ? \` (\${sz})\` : '')
       }
 
-      // Upgrade Hero primary CTA to direct 1-click download for visitor's OS
-      const heroBtn = document.getElementById('hero-dl-btn')
-      if (heroBtn) {
-        if (isMacVisitor && macDmg) {
-          heroBtn.href = macDmg.browser_download_url
-          heroBtn.textContent = isEn ? \`Download for macOS (\${tag})\` : \`立即下载 macOS 版 (\${tag})\`
-        } else if (isWinVisitor && winSetup) {
-          heroBtn.href = winSetup.browser_download_url
-          heroBtn.textContent = isEn ? \`Download for Windows (\${tag})\` : \`立即下载 Windows 版 (\${tag})\`
-        } else {
-          heroBtn.textContent = isEn ? \`Download Desktop (\${tag})\` : \`下载桌面客户端 (\${tag})\`
-        }
+      const pBtn = document.getElementById('hero-dl-primary')
+      const sBtn = document.getElementById('hero-dl-secondary')
+      const navBtn = document.getElementById('nav-dl-btn')
+      if (isMacVisitor && macDmg) {
+        if (pBtn) { pBtn.href = macDmg.browser_download_url; pBtn.innerHTML = '${ICO_APPLE}<span>' + (isEn ? \`Download macOS (\${tag})\` : \`下载 macOS 版 (\${tag})\`) + '</span>' }
+        if (sBtn && winSetup) { sBtn.href = winSetup.browser_download_url; sBtn.innerHTML = '${ICO_WIN}<span>' + (isEn ? 'Download Windows' : '下载 Windows 版') + '</span>' }
+        if (navBtn) navBtn.href = macDmg.browser_download_url
+      } else {
+        if (pBtn && winSetup) { pBtn.href = winSetup.browser_download_url; pBtn.querySelector('span').textContent = isEn ? \`Download Windows (\${tag})\` : \`下载 Windows 版 (\${tag})\` }
+        if (sBtn && macDmg) { sBtn.href = macDmg.browser_download_url }
+        if (navBtn && winSetup) navBtn.href = winSetup.browser_download_url
       }
     })
     .catch(() => {})
 
-  // Interactive Hero Phone Card Deck
+  // 3. Interactive Phone Card Deck inside Hero Showcase
   const cards = ${JSON.stringify(stageCards)}
   const grid = document.getElementById('ps-grid')
   const dots = document.getElementById('ps-dots')
@@ -1262,35 +1668,78 @@ ${blog.length ? `<section class="sec">
     setInterval(() => renderCard(idx + 1), 4600)
   }
 
-  // Subtle Obsidian-Aurora Silk Waves
-  const canvas = document.getElementById('hero-aurora')
+  // 4. 3D-Perspective 5-Card Scenarios Carousel
+  const slides = [...document.querySelectorAll('#v2d-carousel-stage .v2d-slide')]
+  const cdots = [...document.querySelectorAll('#v2d-carousel-dots .v2d-cdot')]
+  let cur = 0
+  let cTimer = null
+  function goSlide(next) {
+    const n = slides.length
+    if (!n) return
+    cur = ((next % n) + n) % n
+    slides.forEach((el, i) => {
+      const diff = (i - cur + n) % n
+      const pos = diff === 0 ? 'center' : diff === 1 ? 'right' : diff === n - 1 ? 'left' : 'hidden'
+      el.setAttribute('data-pos', pos)
+    })
+    cdots.forEach((b, i) => {
+      b.classList.remove('active')
+      if (i === cur) { void b.offsetWidth; b.classList.add('active') }
+    })
+    clearInterval(cTimer)
+    cTimer = setInterval(() => goSlide(cur + 1), 5000)
+  }
+  slides.forEach((el, i) => el.addEventListener('click', () => { if (i !== cur) goSlide(i) }))
+  cdots.forEach((b, i) => b.addEventListener('click', () => goSlide(i)))
+  if (slides.length) cTimer = setInterval(() => goSlide(cur + 1), 5000)
+
+  // 5. Original v2d 3D Luminous Acoustic Soundwave Particle Ribbon
+  const canvas = document.getElementById('hero-particles')
   if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const ctx = canvas.getContext('2d')
-  let w = 0, h = 0, phase = 0
-  function resize() {
-    const r = canvas.getBoundingClientRect()
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    w = r.width; h = r.height
-    canvas.width = Math.max(1, w * dpr); canvas.height = Math.max(1, h * dpr)
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  const W = 820, H = 560
+  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  canvas.width = W * dpr; canvas.height = H * dpr
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+  const pts = []
+  const ribbons = 6
+  const perRibbon = 110
+  for (let r = 0; r < ribbons; r++) {
+    for (let i = 0; i < perRibbon; i++) {
+      const u = i / (perRibbon - 1)
+      const spread = (Math.random() - 0.5) * 44
+      const env = Math.sin(u * Math.PI)
+      let color = 'rgba(56, 189, 248, 0.55)'
+      if (r === 1 || r === 2) color = 'rgba(43, 138, 239, 0.52)'
+      else if (r === 3 || r === 4) color = 'rgba(129, 140, 248, 0.46)'
+      else if (r === 5) color = 'rgba(244, 132, 95, 0.42)'
+      pts.push({
+        u, r, env, spread,
+        size: 1.1 + Math.random() * 2.1,
+        jitter: Math.random() * Math.PI * 2,
+        color,
+      })
+    }
   }
-  resize(); window.addEventListener('resize', resize)
+  let mx = 0, my = 0, t = 0
+  window.addEventListener('mousemove', (e) => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 20
+    my = (e.clientY / window.innerHeight - 0.5) * 16
+  }, { passive: true })
   function draw() {
-    ctx.clearRect(0, 0, w, h)
-    phase += 0.012
-    const waves = [
-      { amp: 26, freq: 0.0042, y: h * 0.72, color: 'rgba(129, 140, 248, 0.22)', lw: 1.6 },
-      { amp: 20, freq: 0.0056, y: h * 0.76, color: 'rgba(167, 139, 250, 0.18)', lw: 1.4 },
-      { amp: 16, freq: 0.0034, y: h * 0.80, color: 'rgba(56, 189, 248, 0.16)', lw: 1.2 },
-    ]
-    for (let k = 0; k < waves.length; k++) {
-      const v = waves[k]
+    ctx.clearRect(0, 0, W, H)
+    t += 0.016
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i]
+      const x = 90 + p.u * (W - 140) + Math.sin(t + p.jitter) * 4 + mx * (p.size * 0.28)
+      const wave1 = Math.sin(p.u * 7.5 - t * 1.4 + p.r * 0.7) * 62 * p.env
+      const wave2 = Math.cos(p.u * 4.2 + t * 0.9 + p.r * 1.1) * 34 * p.env
+      const y = H * 0.48 + wave1 + wave2 + p.spread * p.env + (p.r - 2.5) * 14 + my * (p.size * 0.25)
       ctx.beginPath()
-      for (let x = 0; x <= w; x += 12) {
-        const y = v.y + Math.sin(x * v.freq + phase + k * 1.4) * v.amp * Math.sin((x / w) * Math.PI)
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y)
-      }
-      ctx.strokeStyle = v.color; ctx.lineWidth = v.lw; ctx.stroke()
+      ctx.arc(x, y, p.size, 0, Math.PI * 2)
+      ctx.fillStyle = p.color
+      ctx.fill()
     }
     requestAnimationFrame(draw)
   }
@@ -1299,7 +1748,7 @@ ${blog.length ? `<section class="sec">
 </script>`
 
   writePage(`${lang}/index.html`, pageShell({
-    lang, title: t.homeTitle, description: t.homeDesc, activeNav: 'home', routeSuffix: '/', bodyHtml: homeBody, extraScript: homeScript,
+    lang, title: t.homeTitle, description: t.homeDesc, activeNav: 'home', routeSuffix: '/', bodyHtml: homeBody, extraScript: homeScript, isHome: true,
   }))
 
   // 2. Marketplace Index (Clean, no per-card download buttons!)
@@ -1422,10 +1871,10 @@ ${blog.length ? `<section class="sec">
 1. Read the official plugin specification at:
    ${SITE_ORIGIN}/plugin-spec.md
    (Overview: ${SITE_ORIGIN}/llms.txt)
-2. Design a clean schemaVersion: 2 plugin JSON with:
+2. Design a clean dual-OS (Windows + macOS) schemaVersion: 2 plugin JSON with:
    - An appropriate Emoji icon (e.g. "📝", "🎬", "🎵") and soft iconBg
-   - Accurate detect.windowPatterns & exePaths for "<App Name>"
-   - 4 to 6 genuinely useful mobile remote buttons (focus, hotkey, send_text, or ui: "compose")
+   - Accurate detect.windowPatterns & exePaths for BOTH Windows and macOS (/Applications/<App>.app)
+   - 4 to 6 genuinely useful mobile remote buttons (use "Mod +" so hotkeys work as Ctrl on Windows and Cmd on macOS, or add "chordMac" / "hintMac" when shortcuts differ)
 3. Save the file directly into my local v2d plugins directory:
    - Windows: %APPDATA%\\dev.v2d.desktop\\plugins\\<id>\\plugin.json
    - macOS: ~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json
@@ -1435,10 +1884,10 @@ ${blog.length ? `<section class="sec">
 1. 先读取官方插件规范：
    ${SITE_ORIGIN}/plugin-spec.md
    （索引概览：${SITE_ORIGIN}/llms.txt）
-2. 按 schemaVersion: 2 生成一份干净的 plugin.json：
+2. 按 schemaVersion: 2 生成一份兼容 Windows 与 macOS 双端的干净 plugin.json：
    - 图标直接选一个贴切的 Emoji（如 "📝"、"🎬"、"🎵"）配柔和 iconBg
-   - 写准该软件的 detect.windowPatterns 与常见 exePaths
-   - 设计 4~6 个高频好用的手机控制按键（支持 focus、hotkey、send_text、ui: "compose"）
+   - 写准该软件的 detect.windowPatterns 及双端 exePaths（含 /Applications/<App>.app）
+   - 设计 4~6 个高频好用的手机控制按键（快捷键优先用 "Mod +"，Windows 自动映射 Ctrl、Mac 自动映射 ⌘，有差异可加 "chordMac" / "hintMac"）
 3. 直接把文件写入本机声控台插件目录：
    - Windows：%APPDATA%\\dev.v2d.desktop\\plugins\\<id>\\plugin.json
    - macOS：~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json
@@ -1657,6 +2106,7 @@ function buildCloudflareMeta(registry, docsZh, docsEn, blogZh, blogEn) {
 
 ensureCleanDir(DIST_DIR)
 copyDirRecursive(PUBLIC_DIR, DIST_DIR)
+buildRoundedFavicon()
 const registry = buildPlugins()
 const docsZh = loadMarkdownCollection(path.join(ROOT, 'content', 'docs'), '/zh', false)
 const docsEn = loadMarkdownCollection(path.join(ROOT, 'content', 'docs-en'), '/en', false)

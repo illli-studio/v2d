@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "claude-code",
   "name": "Claude Code",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "v2d-official",
   "category": "ai",
   "tags": [
@@ -10,7 +10,7 @@
     "终端代理",
     "Hooks"
   ],
-  "description": "自动识别 claude CLI、~/.claude/settings.json Hooks、终端审批放行与项目会话日志",
+  "description": "Windows & macOS 自动识别 claude CLI、~/.claude/settings.json Hooks 与终端审批放行",
   "homepage": "https://claude.ai/code",
   "iconBg": "#fff7f0",
   "detect": {
@@ -22,15 +22,24 @@
       "claude",
       "windowsterminal",
       "terminal",
+      "iterm",
+      "warp",
+      "ghostty",
+      "wezterm",
       "powershell",
       "cmd"
     ],
     "startAppPatterns": [
       "claude",
-      "terminal"
+      "terminal",
+      "iterm",
+      "warp"
     ],
     "exePaths": [
-      "$HOME/.local/bin/claude.exe"
+      "$HOME/.local/bin/claude.exe",
+      "$HOME/.local/bin/claude",
+      "/opt/homebrew/bin/claude",
+      "/usr/local/bin/claude"
     ],
     "cliNames": [
       "claude"

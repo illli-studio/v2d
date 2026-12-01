@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/illli-studio/v2d",
-  "generatedAt": "2026-12-01T08:17:05.001Z",
+  "generatedAt": "2026-12-01T08:57:51.728Z",
   "categories": [
     {
       "id": "all",
@@ -33,7 +33,7 @@
     {
       "id": "chatgpt",
       "name": "ChatGPT",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "v2d-official",
       "category": "ai",
       "tags": [
@@ -46,7 +46,7 @@
         "Voice",
         "Desktop"
       ],
-      "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：自动识别窗口、实时语音对话、听写、审批放行与文字指令",
+      "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：Windows 与 macOS 自动识别窗口、实时语音对话、听写与审批放行",
       "descriptionEn": "OpenAI ChatGPT / Codex desktop & CLI: auto window detection, live voice mode, dictation, approval controls & text commands.",
       "homepage": "https://chatgpt.com",
       "iconBg": "#ffffff",
@@ -68,7 +68,7 @@
         "schemaVersion": 2,
         "id": "chatgpt",
         "name": "ChatGPT",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "author": "v2d-official",
         "category": "ai",
         "tags": [
@@ -76,7 +76,7 @@
           "语音对话",
           "桌面助手"
         ],
-        "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：自动识别窗口、实时语音对话、听写、审批放行与文字指令",
+        "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：Windows 与 macOS 自动识别窗口、实时语音对话、听写与审批放行",
         "homepage": "https://chatgpt.com",
         "iconBg": "#ffffff",
         "detect": {
@@ -94,7 +94,9 @@
             "chatgpt"
           ],
           "exePaths": [
-            "$LOCALAPPDATA/Programs/OpenAI/Codex/bin/codex.exe"
+            "$LOCALAPPDATA/Programs/OpenAI/Codex/bin/codex.exe",
+            "/Applications/ChatGPT.app",
+            "/Applications/Codex.app"
           ],
           "cliNames": [
             "codex"
@@ -284,7 +286,7 @@
     {
       "id": "claude-code",
       "name": "Claude Code",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "v2d-official",
       "category": "ai",
       "tags": [
@@ -297,7 +299,7 @@
         "CLI Agent",
         "Hooks"
       ],
-      "description": "自动识别 claude CLI、~/.claude/settings.json Hooks、终端审批放行与项目会话日志",
+      "description": "Windows & macOS 自动识别 claude CLI、~/.claude/settings.json Hooks 与终端审批放行",
       "descriptionEn": "Auto-detects claude CLI, ~/.claude/settings.json Hooks, terminal approval controls & live session logs.",
       "homepage": "https://claude.ai/code",
       "iconBg": "#fff7f0",
@@ -319,7 +321,7 @@
         "schemaVersion": 2,
         "id": "claude-code",
         "name": "Claude Code",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "author": "v2d-official",
         "category": "ai",
         "tags": [
@@ -327,7 +329,7 @@
           "终端代理",
           "Hooks"
         ],
-        "description": "自动识别 claude CLI、~/.claude/settings.json Hooks、终端审批放行与项目会话日志",
+        "description": "Windows & macOS 自动识别 claude CLI、~/.claude/settings.json Hooks 与终端审批放行",
         "homepage": "https://claude.ai/code",
         "iconBg": "#fff7f0",
         "detect": {
@@ -339,15 +341,24 @@
             "claude",
             "windowsterminal",
             "terminal",
+            "iterm",
+            "warp",
+            "ghostty",
+            "wezterm",
             "powershell",
             "cmd"
           ],
           "startAppPatterns": [
             "claude",
-            "terminal"
+            "terminal",
+            "iterm",
+            "warp"
           ],
           "exePaths": [
-            "$HOME/.local/bin/claude.exe"
+            "$HOME/.local/bin/claude.exe",
+            "$HOME/.local/bin/claude",
+            "/opt/homebrew/bin/claude",
+            "/usr/local/bin/claude"
           ],
           "cliNames": [
             "claude"
@@ -487,7 +498,7 @@
     {
       "id": "cursor",
       "name": "Cursor",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "v2d-official",
       "category": "ai",
       "tags": [
@@ -500,7 +511,7 @@
         "IDE",
         "Code Review"
       ],
-      "description": "自动定位 Cursor 窗口与安装路径，适配 ~/.cursor/hooks.json 协议与改动一键接受/拒绝",
+      "description": "Windows & macOS 自动定位 Cursor 窗口与路径，适配 ~/.cursor/hooks.json 与改动一键接受/拒绝",
       "descriptionEn": "Auto-detects Cursor IDE window & ~/.cursor/hooks.json with one-tap accept/reject diff controls.",
       "homepage": "https://cursor.com",
       "iconBg": "#111116",
@@ -522,7 +533,7 @@
         "schemaVersion": 2,
         "id": "cursor",
         "name": "Cursor",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "author": "v2d-official",
         "category": "ai",
         "tags": [
@@ -530,7 +541,7 @@
           "IDE",
           "代码审查"
         ],
-        "description": "自动定位 Cursor 窗口与安装路径，适配 ~/.cursor/hooks.json 协议与改动一键接受/拒绝",
+        "description": "Windows & macOS 自动定位 Cursor 窗口与路径，适配 ~/.cursor/hooks.json 与改动一键接受/拒绝",
         "homepage": "https://cursor.com",
         "iconBg": "#111116",
         "detect": {
@@ -545,7 +556,8 @@
             "cursor"
           ],
           "exePaths": [
-            "$LOCALAPPDATA/Programs/cursor/Cursor.exe"
+            "$LOCALAPPDATA/Programs/cursor/Cursor.exe",
+            "/Applications/Cursor.app"
           ],
           "cliNames": [
             "cursor"
@@ -593,25 +605,25 @@
           {
             "id": "accept",
             "label": "接受改动",
-            "hint": "Ctrl + Enter",
+            "hint": "Mod + Enter",
             "icon": "check",
             "kind": "primary",
             "when": "running_or_wait",
             "exec": {
               "type": "hotkey",
-              "chord": "Ctrl + Enter"
+              "chord": "Mod + Enter"
             }
           },
           {
             "id": "reject",
             "label": "拒绝改动",
-            "hint": "Ctrl + Backspace",
+            "hint": "Mod + Backspace",
             "icon": "stop",
             "kind": "danger",
             "when": "running_or_wait",
             "exec": {
               "type": "hotkey",
-              "chord": "Ctrl + Backspace"
+              "chord": "Mod + Backspace"
             }
           },
           {
@@ -628,13 +640,13 @@
           {
             "id": "agent",
             "label": "打开对话",
-            "hint": "Ctrl + L",
+            "hint": "Mod + L",
             "icon": "spark",
             "kind": "secondary",
             "when": "running_or_wait",
             "exec": {
               "type": "hotkey",
-              "chord": "Ctrl + L"
+              "chord": "Mod + L"
             }
           },
           {
@@ -683,7 +695,7 @@
     {
       "id": "music-remote",
       "name": "音乐遥控",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "illli-studio",
       "category": "media",
       "tags": [
@@ -696,8 +708,8 @@
         "Playback",
         "Media"
       ],
-      "description": "隔空控制 Spotify、网易云音乐、QQ 音乐播放暂停、切歌与音量微调",
-      "descriptionEn": "Remote play/pause, skip tracks, and switch windows for Spotify and desktop music apps.",
+      "description": "Windows & macOS 隔空控制 Spotify、Apple Music、网易云音乐、QQ 音乐播放与切歌",
+      "descriptionEn": "Remote play/pause and skip tracks for Spotify, Apple Music & desktop players on Windows & macOS.",
       "homepage": "https://v2d.illli.cc",
       "iconBg": "#ecfdf5",
       "icon": "🎵",
@@ -716,7 +728,7 @@
         "schemaVersion": 2,
         "id": "music-remote",
         "name": "音乐遥控",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "author": "illli-studio",
         "category": "media",
         "tags": [
@@ -729,8 +741,8 @@
           "Playback",
           "Media"
         ],
-        "description": "隔空控制 Spotify、网易云音乐、QQ 音乐播放暂停、切歌与音量微调",
-        "descriptionEn": "Remote play/pause, skip tracks, and switch windows for Spotify and desktop music apps.",
+        "description": "Windows & macOS 隔空控制 Spotify、Apple Music、网易云音乐、QQ 音乐播放与切歌",
+        "descriptionEn": "Remote play/pause and skip tracks for Spotify, Apple Music & desktop players on Windows & macOS.",
         "homepage": "https://v2d.illli.cc",
         "icon": "🎵",
         "iconBg": "#ecfdf5",
@@ -738,13 +750,27 @@
           "aliases": [
             "spotify",
             "cloudmusic",
-            "qqmusic"
+            "qqmusic",
+            "applemusic"
           ],
           "windowPatterns": [
             "spotify",
             "cloudmusic",
             "qqmusic",
+            "neteasemusic",
             "music"
+          ],
+          "startAppPatterns": [
+            "spotify",
+            "music",
+            "netease",
+            "qqmusic"
+          ],
+          "exePaths": [
+            "/Applications/Spotify.app",
+            "/Applications/NeteaseMusic.app",
+            "/Applications/QQMusic.app",
+            "/System/Applications/Music.app"
           ],
           "alwaysShowRunning": true
         },
@@ -769,25 +795,25 @@
           {
             "id": "next",
             "label": "下一首",
-            "hint": "Ctrl + Right",
+            "hint": "Mod + Right",
             "icon": "right",
             "kind": "secondary",
             "when": "always",
             "exec": {
               "type": "hotkey",
-              "chord": "Ctrl + Right"
+              "chord": "Mod + Right"
             }
           },
           {
             "id": "prev",
             "label": "上一首",
-            "hint": "Ctrl + Left",
+            "hint": "Mod + Left",
             "icon": "left",
             "kind": "secondary",
             "when": "always",
             "exec": {
               "type": "hotkey",
-              "chord": "Ctrl + Left"
+              "chord": "Mod + Left"
             }
           },
           {
@@ -806,7 +832,7 @@
     {
       "id": "obs-studio",
       "name": "OBS Studio",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "illli-studio",
       "category": "media",
       "tags": [
@@ -819,8 +845,8 @@
         "Recording",
         "Media"
       ],
-      "description": "手机一键控制 OBS 开始/停止录制、推流与全局静音，录课直播更从容",
-      "descriptionEn": "Control OBS recording, streaming, and mic mute straight from your phone.",
+      "description": "Windows & macOS 手机一键控制 OBS 开始/停止录制、推流与全局静音，录课直播更从容",
+      "descriptionEn": "Control OBS recording, streaming, and mic mute on Windows & macOS straight from your phone.",
       "homepage": "https://obsproject.com",
       "iconBg": "#eef2ff",
       "icon": "🎬",
@@ -840,7 +866,7 @@
         "schemaVersion": 2,
         "id": "obs-studio",
         "name": "OBS Studio",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "author": "illli-studio",
         "category": "media",
         "tags": [
@@ -853,8 +879,8 @@
           "Recording",
           "Media"
         ],
-        "description": "手机一键控制 OBS 开始/停止录制、推流与全局静音，录课直播更从容",
-        "descriptionEn": "Control OBS recording, streaming, and mic mute straight from your phone.",
+        "description": "Windows & macOS 手机一键控制 OBS 开始/停止录制、推流与全局静音，录课直播更从容",
+        "descriptionEn": "Control OBS recording, streaming, and mic mute on Windows & macOS straight from your phone.",
         "homepage": "https://obsproject.com",
         "icon": "🎬",
         "iconBg": "#eef2ff",
@@ -867,10 +893,12 @@
             "obs"
           ],
           "startAppPatterns": [
-            "obs studio"
+            "obs studio",
+            "obs"
           ],
           "exePaths": [
-            "$PROGRAMFILES/obs-studio/bin/64bit/obs64.exe"
+            "$PROGRAMFILES/obs-studio/bin/64bit/obs64.exe",
+            "/Applications/OBS.app"
           ]
         },
         "hook": {
@@ -904,37 +932,37 @@
           {
             "id": "record",
             "label": "开始 / 停止录制",
-            "hint": "Ctrl + Shift + R",
+            "hint": "Mod + Shift + R",
             "icon": "mic",
             "kind": "secondary",
             "when": "running",
             "exec": {
               "type": "hotkey",
-              "chord": "Ctrl + Shift + R"
+              "chord": "Mod + Shift + R"
             }
           },
           {
             "id": "stream",
             "label": "开始 / 停止推流",
-            "hint": "Ctrl + Shift + S",
+            "hint": "Mod + Shift + S",
             "icon": "voice",
             "kind": "secondary",
             "when": "running",
             "exec": {
               "type": "hotkey",
-              "chord": "Ctrl + Shift + S"
+              "chord": "Mod + Shift + S"
             }
           },
           {
             "id": "mute",
             "label": "静音切换",
-            "hint": "Ctrl + Shift + M",
+            "hint": "Mod + Shift + M",
             "icon": "stop",
             "kind": "secondary",
             "when": "running",
             "exec": {
               "type": "hotkey",
-              "chord": "Ctrl + Shift + M"
+              "chord": "Mod + Shift + M"
             }
           }
         ]
@@ -943,7 +971,7 @@
     {
       "id": "powerpoint",
       "name": "PPT 演示遥控",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "illli-studio",
       "category": "office",
       "tags": [
@@ -956,8 +984,8 @@
         "Presenter",
         "Office"
       ],
-      "description": "手机秒变无线演讲翻页笔，兼容 PowerPoint / WPS / Keynote 一键放映与翻页",
-      "descriptionEn": "Turn your phone into a wireless slide presenter for PowerPoint, WPS, and Keynote.",
+      "description": "Windows & macOS 无线演讲翻页笔，兼容 PowerPoint / WPS / Keynote 一键放映与翻页",
+      "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and Keynote on both Windows & macOS.",
       "homepage": "https://v2d.illli.cc",
       "iconBg": "#fff7ed",
       "icon": "📊",
@@ -976,7 +1004,7 @@
         "schemaVersion": 2,
         "id": "powerpoint",
         "name": "PPT 演示遥控",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "author": "illli-studio",
         "category": "office",
         "tags": [
@@ -989,8 +1017,8 @@
           "Presenter",
           "Office"
         ],
-        "description": "手机秒变无线演讲翻页笔，兼容 PowerPoint / WPS / Keynote 一键放映与翻页",
-        "descriptionEn": "Turn your phone into a wireless slide presenter for PowerPoint, WPS, and Keynote.",
+        "description": "Windows & macOS 无线演讲翻页笔，兼容 PowerPoint / WPS / Keynote 一键放映与翻页",
+        "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and Keynote on both Windows & macOS.",
         "homepage": "https://v2d.illli.cc",
         "icon": "📊",
         "iconBg": "#fff7ed",
@@ -1005,6 +1033,16 @@
             "wps",
             "keynote"
           ],
+          "startAppPatterns": [
+            "powerpoint",
+            "wps",
+            "keynote"
+          ],
+          "exePaths": [
+            "/Applications/Keynote.app",
+            "/Applications/Microsoft PowerPoint.app",
+            "/Applications/wpsoffice.app"
+          ],
           "alwaysShowRunning": true
         },
         "hook": {
@@ -1017,12 +1055,14 @@
             "id": "start",
             "label": "开始放映",
             "hint": "F5",
+            "hintMac": "⌥ + ⌘ + P",
             "icon": "window",
             "kind": "primary",
             "when": "always",
             "exec": {
               "type": "hotkey",
-              "chord": "F5"
+              "chord": "F5",
+              "chordMac": "Option + Cmd + P"
             }
           },
           {
@@ -1067,7 +1107,7 @@
     {
       "id": "workbuddy",
       "name": "WorkBuddy",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "v2d-official",
       "category": "ai",
       "tags": [
@@ -1080,7 +1120,7 @@
         "Coding",
         "Hooks"
       ],
-      "description": "自动适配 ~/.workbuddy 与 ~/.codebuddy 配置目录、窗口状态、审批放行与会话日志",
+      "description": "Windows & macOS 自动适配 ~/.workbuddy / ~/.codebuddy 目录、窗口状态与审批放行",
       "descriptionEn": "Auto-detects ~/.workbuddy & ~/.codebuddy workspaces, window focus, approval controls & session activity.",
       "homepage": "https://copilot.tencent.com",
       "iconBg": "#ffffff",
@@ -1102,7 +1142,7 @@
         "schemaVersion": 2,
         "id": "workbuddy",
         "name": "WorkBuddy",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "author": "v2d-official",
         "category": "ai",
         "tags": [
@@ -1110,7 +1150,7 @@
           "编程助手",
           "审批联动"
         ],
-        "description": "自动适配 ~/.workbuddy 与 ~/.codebuddy 配置目录、窗口状态、审批放行与会话日志",
+        "description": "Windows & macOS 自动适配 ~/.workbuddy / ~/.codebuddy 目录、窗口状态与审批放行",
         "homepage": "https://copilot.tencent.com",
         "iconBg": "#ffffff",
         "detect": {
@@ -1129,7 +1169,10 @@
           "exePaths": [
             "$LOCALAPPDATA/Programs/WorkBuddy/WorkBuddy.exe",
             "$LOCALAPPDATA/Programs/CodeBuddy CN/CodeBuddy CN.exe",
-            "$LOCALAPPDATA/workbuddy-ai/WorkBuddy.exe"
+            "$LOCALAPPDATA/workbuddy-ai/WorkBuddy.exe",
+            "/Applications/WorkBuddy.app",
+            "/Applications/CodeBuddy.app",
+            "/Applications/CodeBuddy CN.app"
           ],
           "cliNames": [
             "workbuddy",

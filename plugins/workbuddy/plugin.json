@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "workbuddy",
   "name": "WorkBuddy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "v2d-official",
   "category": "ai",
   "tags": [
@@ -10,7 +10,7 @@
     "编程助手",
     "审批联动"
   ],
-  "description": "自动适配 ~/.workbuddy 与 ~/.codebuddy 配置目录、窗口状态、审批放行与会话日志",
+  "description": "Windows & macOS 自动适配 ~/.workbuddy / ~/.codebuddy 目录、窗口状态与审批放行",
   "homepage": "https://copilot.tencent.com",
   "iconBg": "#ffffff",
   "detect": {
@@ -29,7 +29,10 @@
     "exePaths": [
       "$LOCALAPPDATA/Programs/WorkBuddy/WorkBuddy.exe",
       "$LOCALAPPDATA/Programs/CodeBuddy CN/CodeBuddy CN.exe",
-      "$LOCALAPPDATA/workbuddy-ai/WorkBuddy.exe"
+      "$LOCALAPPDATA/workbuddy-ai/WorkBuddy.exe",
+      "/Applications/WorkBuddy.app",
+      "/Applications/CodeBuddy.app",
+      "/Applications/CodeBuddy CN.app"
     ],
     "cliNames": [
       "workbuddy",

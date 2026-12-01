@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "powerpoint",
   "name": "PPT 演示遥控",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "illli-studio",
   "category": "office",
   "tags": [
@@ -15,8 +15,8 @@
     "Presenter",
     "Office"
   ],
-  "description": "手机秒变无线演讲翻页笔，兼容 PowerPoint / WPS / Keynote 一键放映与翻页",
-  "descriptionEn": "Turn your phone into a wireless slide presenter for PowerPoint, WPS, and Keynote.",
+  "description": "Windows & macOS 无线演讲翻页笔，兼容 PowerPoint / WPS / Keynote 一键放映与翻页",
+  "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and Keynote on both Windows & macOS.",
   "homepage": "https://v2d.illli.cc",
   "icon": "📊",
   "iconBg": "#fff7ed",
@@ -31,6 +31,16 @@
       "wps",
       "keynote"
     ],
+    "startAppPatterns": [
+      "powerpoint",
+      "wps",
+      "keynote"
+    ],
+    "exePaths": [
+      "/Applications/Keynote.app",
+      "/Applications/Microsoft PowerPoint.app",
+      "/Applications/wpsoffice.app"
+    ],
     "alwaysShowRunning": true
   },
   "hook": {
@@ -43,12 +53,14 @@
       "id": "start",
       "label": "开始放映",
       "hint": "F5",
+      "hintMac": "⌥ + ⌘ + P",
       "icon": "window",
       "kind": "primary",
       "when": "always",
       "exec": {
         "type": "hotkey",
-        "chord": "F5"
+        "chord": "F5",
+        "chordMac": "Option + Cmd + P"
       }
     },
     {

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "chatgpt",
   "name": "ChatGPT",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "v2d-official",
   "category": "ai",
   "tags": [
@@ -10,7 +10,7 @@
     "语音对话",
     "桌面助手"
   ],
-  "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：自动识别窗口、实时语音对话、听写、审批放行与文字指令",
+  "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：Windows 与 macOS 自动识别窗口、实时语音对话、听写与审批放行",
   "homepage": "https://chatgpt.com",
   "iconBg": "#ffffff",
   "detect": {
@@ -28,7 +28,9 @@
       "chatgpt"
     ],
     "exePaths": [
-      "$LOCALAPPDATA/Programs/OpenAI/Codex/bin/codex.exe"
+      "$LOCALAPPDATA/Programs/OpenAI/Codex/bin/codex.exe",
+      "/Applications/ChatGPT.app",
+      "/Applications/Codex.app"
     ],
     "cliNames": [
       "codex"
