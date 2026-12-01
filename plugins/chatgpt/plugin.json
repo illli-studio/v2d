@@ -5,22 +5,46 @@
   "version": "1.0.0",
   "author": "v2d-official",
   "category": "ai",
-  "tags": ["AI", "语音对话", "桌面助手"],
+  "tags": [
+    "AI",
+    "语音对话",
+    "桌面助手"
+  ],
   "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：自动识别窗口、实时语音对话、听写、审批放行与文字指令",
   "homepage": "https://chatgpt.com",
   "iconBg": "#ffffff",
   "detect": {
-    "aliases": ["codex", "openai-codex", "openai"],
-    "windowPatterns": ["chatgpt", "codex"],
-    "startAppPatterns": ["openai.codex", "chatgpt"],
-    "exePaths": ["$LOCALAPPDATA/Programs/OpenAI/Codex/bin/codex.exe"],
-    "cliNames": ["codex"],
-    "sessionDirs": ["$CODEX_HOME/sessions", "$HOME/.codex/sessions"],
+    "aliases": [
+      "codex",
+      "openai-codex",
+      "openai"
+    ],
+    "windowPatterns": [
+      "chatgpt",
+      "codex"
+    ],
+    "startAppPatterns": [
+      "openai.codex",
+      "chatgpt"
+    ],
+    "exePaths": [
+      "$LOCALAPPDATA/Programs/OpenAI/Codex/bin/codex.exe"
+    ],
+    "cliNames": [
+      "codex"
+    ],
+    "sessionDirs": [
+      "$CODEX_HOME/sessions",
+      "$HOME/.codex/sessions"
+    ],
     "voiceProbe": "gpt"
   },
   "hook": {
     "schema": "nested",
-    "configPaths": ["$CODEX_HOME/hooks.json", "$HOME/.codex/hooks.json"],
+    "configPaths": [
+      "$CODEX_HOME/hooks.json",
+      "$HOME/.codex/hooks.json"
+    ],
     "events": [
       "SessionStart",
       "UserPromptSubmit",
@@ -39,7 +63,9 @@
       "icon": "window",
       "kind": "primary",
       "when": "stopped",
-      "exec": { "type": "focus" }
+      "exec": {
+        "type": "focus"
+      }
     },
     {
       "id": "reset",
@@ -47,7 +73,9 @@
       "icon": "refresh",
       "kind": "secondary",
       "when": "stopped",
-      "exec": { "type": "reset" }
+      "exec": {
+        "type": "reset"
+      }
     },
     {
       "id": "approve",
@@ -56,7 +84,10 @@
       "icon": "check",
       "kind": "primary",
       "when": "waiting_approval",
-      "exec": { "type": "uia", "target": "approve" }
+      "exec": {
+        "type": "uia",
+        "target": "approve"
+      }
     },
     {
       "id": "stop",
@@ -65,7 +96,10 @@
       "icon": "stop",
       "kind": "danger",
       "when": "waiting_approval",
-      "exec": { "type": "uia", "target": "stop" }
+      "exec": {
+        "type": "uia",
+        "target": "stop"
+      }
     },
     {
       "id": "focus",
@@ -74,7 +108,9 @@
       "icon": "window",
       "kind": "secondary",
       "when": "waiting_approval",
-      "exec": { "type": "focus" }
+      "exec": {
+        "type": "focus"
+      }
     },
     {
       "id": "voice_end",
@@ -83,7 +119,10 @@
       "icon": "voice",
       "kind": "danger",
       "when": "voice_active",
-      "exec": { "type": "uia", "target": "voice" }
+      "exec": {
+        "type": "uia",
+        "target": "voice"
+      }
     },
     {
       "id": "voice",
@@ -92,7 +131,10 @@
       "icon": "voice",
       "kind": "primary",
       "when": "running_no_voice",
-      "exec": { "type": "uia", "target": "voice" }
+      "exec": {
+        "type": "uia",
+        "target": "voice"
+      }
     },
     {
       "id": "dictate",
@@ -102,7 +144,10 @@
       "kind": "secondary",
       "when": "running",
       "autoMic": true,
-      "exec": { "type": "uia", "target": "dictate" }
+      "exec": {
+        "type": "uia",
+        "target": "dictate"
+      }
     },
     {
       "id": "focus_running",
@@ -111,7 +156,9 @@
       "icon": "window",
       "kind": "secondary",
       "when": "running",
-      "exec": { "type": "focus" }
+      "exec": {
+        "type": "focus"
+      }
     },
     {
       "id": "approve_running",
@@ -119,7 +166,10 @@
       "icon": "check",
       "kind": "secondary",
       "when": "running",
-      "exec": { "type": "uia", "target": "approve" }
+      "exec": {
+        "type": "uia",
+        "target": "approve"
+      }
     },
     {
       "id": "stop_running",
@@ -127,7 +177,10 @@
       "icon": "stop",
       "kind": "secondary",
       "when": "running",
-      "exec": { "type": "uia", "target": "stop" }
+      "exec": {
+        "type": "uia",
+        "target": "stop"
+      }
     },
     {
       "id": "new_chat",
@@ -136,7 +189,10 @@
       "icon": "spark",
       "kind": "secondary",
       "when": "running",
-      "exec": { "type": "uia", "target": "new_chat" }
+      "exec": {
+        "type": "uia",
+        "target": "new_chat"
+      }
     },
     {
       "id": "compose",
@@ -145,7 +201,15 @@
       "kind": "secondary",
       "when": "always",
       "ui": "compose",
-      "exec": { "type": "send_text" }
+      "exec": {
+        "type": "send_text"
+      }
     }
+  ],
+  "descriptionEn": "OpenAI ChatGPT / Codex desktop & CLI: auto window detection, live voice mode, dictation, approval controls & text commands.",
+  "tagsEn": [
+    "AI",
+    "Voice",
+    "Desktop"
   ]
 }

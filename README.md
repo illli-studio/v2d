@@ -1,50 +1,79 @@
-# 声控台 (v2d) 官网 · 插件广场 · 文档与博客
+<p align="center">
+  <img src="public/assets/logo.png" width="88" alt="v2d logo" />
+</p>
 
-本仓库托管 **声控台（v2d）** 的官方网站、开放插件广场数据源、开发文档与官方博客。
-纯静态前端、零构建依赖、数据全部保存在 GitHub，支持 **Cloudflare Pages** 零配置一键上线。
+<h1 align="center">v2d — Wireless Voice Deck & Open Plugin Marketplace</h1>
 
-- **桌面端与小程序源码仓库**：[ITELMN/v2d](https://github.com/ITELMN/v2d)
-- **插件广场索引 API**：`registry.json`（构建同时输出至 `dist/registry.json`）
-- **单文件插件包**：`plugins/dist/<id>.v2dplugin`（构建同时输出至 `dist/downloads/<id>.v2dplugin`）
+<p align="center">
+  English · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-## 目录结构
+<p align="center">
+  <a href="https://v2d.illli.cc"><img src="https://img.shields.io/badge/Website-v2d.illli.cc-554AF5?style=flat-square" alt="Website" /></a>
+  <a href="https://v2d.illli.cc/en/plugins/"><img src="https://img.shields.io/badge/Marketplace-Browse%20Plugins-167C2C?style=flat-square" alt="Marketplace" /></a>
+  <a href="https://v2d.illli.cc/en/create/"><img src="https://img.shields.io/badge/Studio-Build%20a%20Plugin-141522?style=flat-square" alt="Visual Studio" /></a>
+  <a href="https://github.com/illli-studio/v2d/actions"><img src="https://img.shields.io/github/actions/workflow/status/illli-studio/v2d/validate-plugins.yml?style=flat-square&label=CI" alt="CI" /></a>
+</p>
+
+<p align="center">
+  Turn your phone into a low-latency local Wi-Fi microphone and swipeable desktop remote.<br />
+  Zero hardcoded integrations — browse, install, build, and share declarative plugins openly.
+</p>
+
+---
+
+## Highlights
+
+- **Open Plugin Marketplace** — Browse plugins right inside v2d Desktop or at [v2d.illli.cc/en/plugins](https://v2d.illli.cc/en/plugins/). One click to install; cards sync immediately to your phone with zero client rebuilds.
+- **Portable `.v2dplugin` Files** — Each plugin bundles its icon, window matching rules, hooks, and buttons into a single JSON file you can import or share offline.
+- **Emoji or Image Icons** — Don't have an SVG? Pick any Emoji (like `🎬`, `🎵`, `📊`) or upload a PNG/SVG in [Visual Plugin Studio](https://v2d.illli.cc/en/create/) — ready in 30 seconds.
+- **Declarative & Transparent** — Pure `schemaVersion: 2` JSON with universal desktop primitives (`focus`, `hotkey`, `send_text`, `compose`, `uia`, `reset`). No arbitrary executable scripts.
+- **Bilingual Website & Edge Delivery** — Auto-detects English & Chinese (`v2d.illli.cc/en/` & `v2d.illli.cc/zh/`), zero-dependency build, deployed globally on Cloudflare Pages.
+
+---
+
+## Official Plugins
+
+| Plugin | Category | Hook Sync | Download |
+| --- | --- | :---: | --- |
+| **ChatGPT** | AI Assistants | Yes | [chatgpt.v2dplugin](https://v2d.illli.cc/downloads/chatgpt.v2dplugin) |
+| **WorkBuddy** | AI Assistants | Yes | [workbuddy.v2dplugin](https://v2d.illli.cc/downloads/workbuddy.v2dplugin) |
+| **Claude Code** | AI Assistants | Yes | [claude-code.v2dplugin](https://v2d.illli.cc/downloads/claude-code.v2dplugin) |
+| **Cursor** | AI Assistants | Yes | [cursor.v2dplugin](https://v2d.illli.cc/downloads/cursor.v2dplugin) |
+
+Live Marketplace Index API:
 
 ```text
-.
-├── plugins/                     # 官方与社区插件真源（每个插件一个目录）
-│   ├── chatgpt/                 # plugin.json + icon.svg
-│   ├── workbuddy/
-│   ├── claude-code/
-│   ├── cursor/
-│   └── dist/*.v2dplugin         # 自动生成的单文件插件包
-├── content/
-│   ├── docs/                    # Markdown 文档中心
-│   └── blog/                    # Markdown 官方博客
-├── public/assets/               # 品牌 Logo 等静态资源
-├── scripts/build.mjs            # 零依赖静态站 + 插件广场索引构建器
-├── registry.json                # 根目录广场索引（供 GitHub CDN / 桌面端直连）
-└── dist/                        # Cloudflare Pages 输出目录（由 npm run build 生成）
+https://v2d.illli.cc/registry.json
 ```
 
-## Cloudflare Pages 上线步骤（1 分钟完成）
+---
 
-1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**。
-2. 选择本仓库 `illli-studio/v2d`，配置如下：
-   - **Production branch**：`main`
-   - **Build command**：`npm run build`
-   - **Build output directory**：`dist`
-   - **Node version**：`20`（默认即可，零第三方 npm 依赖，1 秒构建完成）
-3. 点击 **Save and Deploy**！部署完成后可绑定你自己的自定义域名（例如 `v2d.illli.studio`）。
-4. 你的插件广场 API 地址即为 `https://<你的域名>/registry.json`（自带 `Access-Control-Allow-Origin: *` 跨域头，桌面端「广场源」可直接填入）。
+## Build & Submit a Plugin in 30 Seconds
 
-## 本地开发与校验
+1. Open [Visual Plugin Studio](https://v2d.illli.cc/en/create/), pick a template or Emoji icon, and add your shortcut buttons.
+2. Click **Download `.v2dplugin`** and import it into v2d Desktop (**Plugins → Import**) to test on your phone.
+3. Publish to the official marketplace via:
+   - **Pull Request**: Add `plugins/<id>/plugin.json` (+ optional `icon.svg`), run `npm run build`, and open a PR.
+   - **No Git?**: Paste your JSON into the [Plugin Submission Form](https://github.com/illli-studio/v2d/issues/new?template=plugin-submission.yml).
+
+---
+
+## Local Build & Cloudflare Pages
+
+Zero npm dependencies required (Node.js 18+):
 
 ```bash
 npm run build
 ```
 
-会在本地生成最新的 `registry.json`、`plugins/dist/*.v2dplugin` 以及完整的 `dist/` 静态站。
+Cloudflare Pages settings:
+- **Build command**: `npm run build`
+- **Build output directory**: `dist`
+- **Custom domain**: `v2d.illli.cc`
 
-## 贡献插件 / 文档
+---
 
-欢迎提交 PR 贡献任意软件插件或改进文档，详情请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 或使用网站内置的 **可视化插件制作器 (`/create/`)**。
+## License
+
+MIT © [illli-studio](https://github.com/illli-studio)

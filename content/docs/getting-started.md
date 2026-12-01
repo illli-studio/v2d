@@ -11,7 +11,7 @@ category: 入门指南
 
 ## 第一步：启动桌面端并配置虚拟麦克风
 
-1. 从 [GitHub Releases](https://github.com/ITELMN/v2d/releases) 下载并打开桌面端 `声控台`。
+1. 从 [官方下载页](https://github.com/illli-studio/v2d/releases) 下载并打开桌面端 `声控台`。
 2. **Windows 用户**：安装一次免费驱动 [VB-Audio Virtual Cable](https://vb-audio.com/Cable/)，在声控台首页「写入设备」选择 `CABLE Input`，在微信、会议软件或 AI 语音里将麦克风选为 `CABLE Output`。
 3. **macOS 用户**：点击首页「配置虚拟麦」按钮按引导完成 BlackHole 安装与默认输入切换。
 

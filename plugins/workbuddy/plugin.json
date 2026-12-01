@@ -5,20 +5,36 @@
   "version": "1.0.0",
   "author": "v2d-official",
   "category": "ai",
-  "tags": ["AI", "编程助手", "审批联动"],
+  "tags": [
+    "AI",
+    "编程助手",
+    "审批联动"
+  ],
   "description": "自动适配 ~/.workbuddy 与 ~/.codebuddy 配置目录、窗口状态、审批放行与会话日志",
   "homepage": "https://copilot.tencent.com",
   "iconBg": "#ffffff",
   "detect": {
-    "aliases": ["codebuddy", "codebuddy-code"],
-    "windowPatterns": ["workbuddy", "codebuddy"],
-    "startAppPatterns": ["workbuddy", "codebuddy"],
+    "aliases": [
+      "codebuddy",
+      "codebuddy-code"
+    ],
+    "windowPatterns": [
+      "workbuddy",
+      "codebuddy"
+    ],
+    "startAppPatterns": [
+      "workbuddy",
+      "codebuddy"
+    ],
     "exePaths": [
       "$LOCALAPPDATA/Programs/WorkBuddy/WorkBuddy.exe",
       "$LOCALAPPDATA/Programs/CodeBuddy CN/CodeBuddy CN.exe",
       "$LOCALAPPDATA/workbuddy-ai/WorkBuddy.exe"
     ],
-    "cliNames": ["workbuddy", "codebuddy"],
+    "cliNames": [
+      "workbuddy",
+      "codebuddy"
+    ],
     "sessionDirs": [
       "$HOME/.workbuddy/sessions",
       "$HOME/.workbuddy-ai/sessions",
@@ -52,7 +68,9 @@
       "icon": "window",
       "kind": "primary",
       "when": "stopped",
-      "exec": { "type": "focus" }
+      "exec": {
+        "type": "focus"
+      }
     },
     {
       "id": "reset",
@@ -60,7 +78,9 @@
       "icon": "refresh",
       "kind": "secondary",
       "when": "stopped",
-      "exec": { "type": "reset" }
+      "exec": {
+        "type": "reset"
+      }
     },
     {
       "id": "approve_wait",
@@ -69,7 +89,10 @@
       "icon": "check",
       "kind": "primary",
       "when": "waiting_approval",
-      "exec": { "type": "uia", "target": "approve" }
+      "exec": {
+        "type": "uia",
+        "target": "approve"
+      }
     },
     {
       "id": "stop_wait",
@@ -78,7 +101,10 @@
       "icon": "stop",
       "kind": "danger",
       "when": "waiting_approval",
-      "exec": { "type": "uia", "target": "stop" }
+      "exec": {
+        "type": "uia",
+        "target": "stop"
+      }
     },
     {
       "id": "focus_wait",
@@ -86,7 +112,9 @@
       "icon": "window",
       "kind": "secondary",
       "when": "waiting_approval",
-      "exec": { "type": "focus" }
+      "exec": {
+        "type": "focus"
+      }
     },
     {
       "id": "focus",
@@ -95,7 +123,9 @@
       "icon": "window",
       "kind": "primary",
       "when": "running",
-      "exec": { "type": "focus" }
+      "exec": {
+        "type": "focus"
+      }
     },
     {
       "id": "approve",
@@ -103,7 +133,10 @@
       "icon": "check",
       "kind": "secondary",
       "when": "running",
-      "exec": { "type": "uia", "target": "approve" }
+      "exec": {
+        "type": "uia",
+        "target": "approve"
+      }
     },
     {
       "id": "stop",
@@ -111,7 +144,10 @@
       "icon": "stop",
       "kind": "secondary",
       "when": "running",
-      "exec": { "type": "uia", "target": "stop" }
+      "exec": {
+        "type": "uia",
+        "target": "stop"
+      }
     },
     {
       "id": "new_chat",
@@ -119,7 +155,10 @@
       "icon": "spark",
       "kind": "secondary",
       "when": "running",
-      "exec": { "type": "uia", "target": "new_chat" }
+      "exec": {
+        "type": "uia",
+        "target": "new_chat"
+      }
     },
     {
       "id": "continue_run",
@@ -127,7 +166,10 @@
       "icon": "send",
       "kind": "secondary",
       "when": "running",
-      "exec": { "type": "send_text", "text": "继续" }
+      "exec": {
+        "type": "send_text",
+        "text": "继续"
+      }
     },
     {
       "id": "voice_input",
@@ -137,7 +179,10 @@
       "kind": "secondary",
       "when": "running",
       "autoMic": true,
-      "exec": { "type": "uia", "target": "composer" }
+      "exec": {
+        "type": "uia",
+        "target": "composer"
+      }
     },
     {
       "id": "compose",
@@ -146,7 +191,15 @@
       "kind": "secondary",
       "when": "always",
       "ui": "compose",
-      "exec": { "type": "send_text" }
+      "exec": {
+        "type": "send_text"
+      }
     }
+  ],
+  "descriptionEn": "Auto-detects ~/.workbuddy & ~/.codebuddy workspaces, window focus, approval controls & session activity.",
+  "tagsEn": [
+    "AI",
+    "Coding",
+    "Hooks"
   ]
 }

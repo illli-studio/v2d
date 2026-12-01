@@ -5,22 +5,46 @@
   "version": "1.0.0",
   "author": "v2d-official",
   "category": "ai",
-  "tags": ["AI", "终端代理", "Hooks"],
+  "tags": [
+    "AI",
+    "终端代理",
+    "Hooks"
+  ],
   "description": "自动识别 claude CLI、~/.claude/settings.json Hooks、终端审批放行与项目会话日志",
   "homepage": "https://claude.ai/code",
   "iconBg": "#fff7f0",
   "detect": {
-    "aliases": ["claude", "claudecode"],
-    "windowPatterns": ["claude", "windowsterminal", "terminal", "powershell", "cmd"],
-    "startAppPatterns": ["claude", "terminal"],
-    "exePaths": ["$HOME/.local/bin/claude.exe"],
-    "cliNames": ["claude"],
-    "sessionDirs": ["$HOME/.claude/projects"],
+    "aliases": [
+      "claude",
+      "claudecode"
+    ],
+    "windowPatterns": [
+      "claude",
+      "windowsterminal",
+      "terminal",
+      "powershell",
+      "cmd"
+    ],
+    "startAppPatterns": [
+      "claude",
+      "terminal"
+    ],
+    "exePaths": [
+      "$HOME/.local/bin/claude.exe"
+    ],
+    "cliNames": [
+      "claude"
+    ],
+    "sessionDirs": [
+      "$HOME/.claude/projects"
+    ],
     "alwaysShowRunning": true
   },
   "hook": {
     "schema": "nested",
-    "configPaths": ["$HOME/.claude/settings.json"],
+    "configPaths": [
+      "$HOME/.claude/settings.json"
+    ],
     "events": [
       "SessionStart",
       "UserPromptSubmit",
@@ -39,7 +63,10 @@
       "icon": "check",
       "kind": "primary",
       "when": "waiting_approval",
-      "exec": { "type": "hotkey", "chord": "Enter" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Enter"
+      }
     },
     {
       "id": "stop_wait",
@@ -48,7 +75,10 @@
       "icon": "stop",
       "kind": "danger",
       "when": "waiting_approval",
-      "exec": { "type": "hotkey", "chord": "Esc" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Esc"
+      }
     },
     {
       "id": "focus",
@@ -57,7 +87,9 @@
       "icon": "window",
       "kind": "primary",
       "when": "running",
-      "exec": { "type": "focus" }
+      "exec": {
+        "type": "focus"
+      }
     },
     {
       "id": "approve",
@@ -65,7 +97,10 @@
       "icon": "check",
       "kind": "secondary",
       "when": "running",
-      "exec": { "type": "hotkey", "chord": "Enter" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Enter"
+      }
     },
     {
       "id": "stop",
@@ -73,7 +108,10 @@
       "icon": "stop",
       "kind": "secondary",
       "when": "running",
-      "exec": { "type": "hotkey", "chord": "Esc" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Esc"
+      }
     },
     {
       "id": "interrupt",
@@ -81,7 +119,10 @@
       "icon": "stop",
       "kind": "secondary",
       "when": "always",
-      "exec": { "type": "hotkey", "chord": "Ctrl + C" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + C"
+      }
     },
     {
       "id": "continue_run",
@@ -89,7 +130,10 @@
       "icon": "send",
       "kind": "secondary",
       "when": "always",
-      "exec": { "type": "send_text", "text": "继续" }
+      "exec": {
+        "type": "send_text",
+        "text": "继续"
+      }
     },
     {
       "id": "run_test",
@@ -97,7 +141,10 @@
       "icon": "command",
       "kind": "secondary",
       "when": "always",
-      "exec": { "type": "send_text", "text": "请运行测试并修复发现的问题" }
+      "exec": {
+        "type": "send_text",
+        "text": "请运行测试并修复发现的问题"
+      }
     },
     {
       "id": "compose",
@@ -106,7 +153,15 @@
       "kind": "secondary",
       "when": "always",
       "ui": "compose",
-      "exec": { "type": "send_text" }
+      "exec": {
+        "type": "send_text"
+      }
     }
+  ],
+  "descriptionEn": "Auto-detects claude CLI, ~/.claude/settings.json Hooks, terminal approval controls & live session logs.",
+  "tagsEn": [
+    "AI",
+    "CLI Agent",
+    "Hooks"
   ]
 }

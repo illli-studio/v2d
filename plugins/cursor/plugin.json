@@ -5,21 +5,40 @@
   "version": "1.0.0",
   "author": "v2d-official",
   "category": "ai",
-  "tags": ["AI", "IDE", "代码审查"],
+  "tags": [
+    "AI",
+    "IDE",
+    "代码审查"
+  ],
   "description": "自动定位 Cursor 窗口与安装路径，适配 ~/.cursor/hooks.json 协议与改动一键接受/拒绝",
   "homepage": "https://cursor.com",
   "iconBg": "#111116",
   "detect": {
-    "aliases": ["anysphere"],
-    "windowPatterns": ["cursor"],
-    "startAppPatterns": ["anysphere.cursor", "cursor"],
-    "exePaths": ["$LOCALAPPDATA/Programs/cursor/Cursor.exe"],
-    "cliNames": ["cursor"],
-    "sessionDirs": ["$HOME/.cursor/projects"]
+    "aliases": [
+      "anysphere"
+    ],
+    "windowPatterns": [
+      "cursor"
+    ],
+    "startAppPatterns": [
+      "anysphere.cursor",
+      "cursor"
+    ],
+    "exePaths": [
+      "$LOCALAPPDATA/Programs/cursor/Cursor.exe"
+    ],
+    "cliNames": [
+      "cursor"
+    ],
+    "sessionDirs": [
+      "$HOME/.cursor/projects"
+    ]
   },
   "hook": {
     "schema": "cursor",
-    "configPaths": ["$HOME/.cursor/hooks.json"],
+    "configPaths": [
+      "$HOME/.cursor/hooks.json"
+    ],
     "events": [
       "sessionStart",
       "beforeSubmitPrompt",
@@ -37,7 +56,9 @@
       "icon": "window",
       "kind": "primary",
       "when": "stopped",
-      "exec": { "type": "focus" }
+      "exec": {
+        "type": "focus"
+      }
     },
     {
       "id": "reset",
@@ -45,7 +66,9 @@
       "icon": "refresh",
       "kind": "secondary",
       "when": "stopped",
-      "exec": { "type": "reset" }
+      "exec": {
+        "type": "reset"
+      }
     },
     {
       "id": "accept",
@@ -54,7 +77,10 @@
       "icon": "check",
       "kind": "primary",
       "when": "running_or_wait",
-      "exec": { "type": "hotkey", "chord": "Ctrl + Enter" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + Enter"
+      }
     },
     {
       "id": "reject",
@@ -63,7 +89,10 @@
       "icon": "stop",
       "kind": "danger",
       "when": "running_or_wait",
-      "exec": { "type": "hotkey", "chord": "Ctrl + Backspace" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + Backspace"
+      }
     },
     {
       "id": "focus",
@@ -72,7 +101,9 @@
       "icon": "window",
       "kind": "secondary",
       "when": "running_or_wait",
-      "exec": { "type": "focus" }
+      "exec": {
+        "type": "focus"
+      }
     },
     {
       "id": "agent",
@@ -81,7 +112,10 @@
       "icon": "spark",
       "kind": "secondary",
       "when": "running_or_wait",
-      "exec": { "type": "hotkey", "chord": "Ctrl + L" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + L"
+      }
     },
     {
       "id": "stop",
@@ -89,7 +123,10 @@
       "icon": "stop",
       "kind": "secondary",
       "when": "running_or_wait",
-      "exec": { "type": "uia", "target": "stop" }
+      "exec": {
+        "type": "uia",
+        "target": "stop"
+      }
     },
     {
       "id": "continue_run",
@@ -97,7 +134,10 @@
       "icon": "send",
       "kind": "secondary",
       "when": "running_or_wait",
-      "exec": { "type": "send_text", "text": "继续" }
+      "exec": {
+        "type": "send_text",
+        "text": "继续"
+      }
     },
     {
       "id": "compose",
@@ -106,7 +146,15 @@
       "kind": "secondary",
       "when": "always",
       "ui": "compose",
-      "exec": { "type": "send_text" }
+      "exec": {
+        "type": "send_text"
+      }
     }
+  ],
+  "descriptionEn": "Auto-detects Cursor IDE window & ~/.cursor/hooks.json with one-tap accept/reject diff controls.",
+  "tagsEn": [
+    "AI",
+    "IDE",
+    "Code Review"
   ]
 }
