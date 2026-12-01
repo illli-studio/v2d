@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "id": "obs-studio",
+  "name": "OBS Studio",
+  "version": "1.0.0",
+  "author": "illli-studio",
+  "category": "media",
+  "tags": [
+    "直播",
+    "录屏",
+    "媒体"
+  ],
+  "tagsEn": [
+    "Streaming",
+    "Recording",
+    "Media"
+  ],
+  "description": "手机一键控制 OBS 开始/停止录制、推流与全局静音，录课直播更从容",
+  "descriptionEn": "Control OBS recording, streaming, and mic mute straight from your phone.",
+  "homepage": "https://obsproject.com",
+  "icon": "🎬",
+  "iconBg": "#eef2ff",
+  "detect": {
+    "aliases": [
+      "obs",
+      "obs64"
+    ],
+    "windowPatterns": [
+      "obs"
+    ],
+    "startAppPatterns": [
+      "obs studio"
+    ],
+    "exePaths": [
+      "$PROGRAMFILES/obs-studio/bin/64bit/obs64.exe"
+    ]
+  },
+  "hook": {
+    "schema": "none",
+    "configPaths": [],
+    "events": []
+  },
+  "actions": [
+    {
+      "id": "launch",
+      "label": "启动 OBS",
+      "hint": "打开并置顶",
+      "icon": "window",
+      "kind": "primary",
+      "when": "stopped",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "focus",
+      "label": "切到 OBS",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "running",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "record",
+      "label": "开始 / 停止录制",
+      "hint": "Ctrl + Shift + R",
+      "icon": "mic",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + Shift + R"
+      }
+    },
+    {
+      "id": "stream",
+      "label": "开始 / 停止推流",
+      "hint": "Ctrl + Shift + S",
+      "icon": "voice",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + Shift + S"
+      }
+    },
+    {
+      "id": "mute",
+      "label": "静音切换",
+      "hint": "Ctrl + Shift + M",
+      "icon": "stop",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + Shift + M"
+      }
+    }
+  ]
+}

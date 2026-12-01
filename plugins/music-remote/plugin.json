@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "id": "music-remote",
+  "name": "音乐遥控",
+  "version": "1.0.0",
+  "author": "illli-studio",
+  "category": "media",
+  "tags": ["音乐", "播放控制", "切歌"],
+  "tagsEn": ["Music", "Playback", "Media"],
+  "description": "隔空控制 Spotify、网易云音乐、QQ 音乐播放暂停、切歌与音量微调",
+  "descriptionEn": "Remote play/pause, skip tracks, and switch windows for Spotify and desktop music apps.",
+  "homepage": "https://v2d.illli.cc",
+  "icon": "🎵",
+  "iconBg": "#ecfdf5",
+  "detect": {
+    "aliases": ["spotify", "cloudmusic", "qqmusic"],
+    "windowPatterns": ["spotify", "cloudmusic", "qqmusic", "music"],
+    "alwaysShowRunning": true
+  },
+  "hook": {
+    "schema": "none",
+    "configPaths": [],
+    "events": []
+  },
+  "actions": [
+    {
+      "id": "play_pause",
+      "label": "播放 / 暂停",
+      "hint": "Space",
+      "icon": "voice",
+      "kind": "primary",
+      "when": "always",
+      "exec": { "type": "hotkey", "chord": "Space" }
+    },
+    {
+      "id": "next",
+      "label": "下一首",
+      "hint": "Ctrl + Right",
+      "icon": "right",
+      "kind": "secondary",
+      "when": "always",
+      "exec": { "type": "hotkey", "chord": "Ctrl + Right" }
+    },
+    {
+      "id": "prev",
+      "label": "上一首",
+      "hint": "Ctrl + Left",
+      "icon": "left",
+      "kind": "secondary",
+      "when": "always",
+      "exec": { "type": "hotkey", "chord": "Ctrl + Left" }
+    },
+    {
+      "id": "focus",
+      "label": "切到音乐窗口",
+      "icon": "window",
+      "kind": "secondary",
+      "when": "always",
+      "exec": { "type": "focus" }
+    }
+  ]
+}

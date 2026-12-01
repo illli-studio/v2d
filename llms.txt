@@ -1,0 +1,25 @@
+# v2d (声控台) — Open Plugin Ecosystem
+
+> Turn your phone into a low-latency LAN wireless microphone and swipeable desktop control deck.
+> All plugins are pure declarative JSON (schemaVersion: 2) hosted openly at https://v2d.illli.cc.
+
+## Key Endpoints for AI Agents
+- Full Plugin Specification: https://v2d.illli.cc/plugin-spec.md
+- Live Marketplace Registry JSON: https://v2d.illli.cc/registry.json
+- AI Builder & Validator Page: https://v2d.illli.cc/create/
+- GitHub Repository (PRs welcome): https://github.com/illli-studio/v2d
+
+## Current Official Plugins (7)
+- ChatGPT (chatgpt): OpenAI ChatGPT / Codex desktop & CLI: auto window detection, live voice mode, dictation, approval controls & text commands. -> https://v2d.illli.cc/downloads/chatgpt.v2dplugin
+- Claude Code (claude-code): Auto-detects claude CLI, ~/.claude/settings.json Hooks, terminal approval controls & live session logs. -> https://v2d.illli.cc/downloads/claude-code.v2dplugin
+- Cursor (cursor): Auto-detects Cursor IDE window & ~/.cursor/hooks.json with one-tap accept/reject diff controls. -> https://v2d.illli.cc/downloads/cursor.v2dplugin
+- 音乐遥控 (music-remote): Remote play/pause, skip tracks, and switch windows for Spotify and desktop music apps. -> https://v2d.illli.cc/downloads/music-remote.v2dplugin
+- OBS Studio (obs-studio): Control OBS recording, streaming, and mic mute straight from your phone. -> https://v2d.illli.cc/downloads/obs-studio.v2dplugin
+- PPT 演示遥控 (powerpoint): Turn your phone into a wireless slide presenter for PowerPoint, WPS, and Keynote. -> https://v2d.illli.cc/downloads/powerpoint.v2dplugin
+- WorkBuddy (workbuddy): Auto-detects ~/.workbuddy & ~/.codebuddy workspaces, window focus, approval controls & session activity. -> https://v2d.illli.cc/downloads/workbuddy.v2dplugin
+
+## Quick Instructions for AI Agents
+When asked to create a v2d plugin for any desktop application:
+1. Fetch https://v2d.illli.cc/plugin-spec.md for the complete schemaVersion 2 specification.
+2. Output a valid JSON object (usable directly as `<id>.v2dplugin`) with an appropriate Emoji `icon`, accurate `detect.windowPatterns`, and 3-6 useful `actions`.
+3. If the user asks to submit a PR, add `plugins/<id>/plugin.json` in https://github.com/illli-studio/v2d and run `npm run build`.

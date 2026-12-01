@@ -14,12 +14,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Build registry and bilingual static site
+      - name: Build registry, llms.txt and bilingual static site
         run: npm run build
       - name: Verify outputs
         run: |
           test -f dist/index.html
+          test -f dist/create/index.html
+          test -f dist/plugins/index.html
           test -f dist/registry.json
+          test -f dist/llms.txt
+          test -f dist/plugin-spec.md
           test -f dist/_headers
           test -f dist/en/index.html
           test -f dist/en/plugins/index.html
@@ -32,4 +36,4 @@ jobs:
           test -f dist/zh/docs/index.html
           test -f dist/zh/blog/index.html
           test -f registry.json
-          echo "All bilingual pages and plugin manifests verified!"
+          echo "All bilingual pages, llms.txt, and plugin manifests verified!"
