@@ -1108,8 +1108,8 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
     { key: 'blog', href: `${prefix}/blog/`, label: t.navBlog },
   ]
   const pageTitle = isHome
-    ? (lang === 'en' ? `v2d — ${title}` : `v2d 声控台 — ${title}`)
-    : `${title} — ${lang === 'en' ? 'v2d' : 'v2d 声控台'}`
+    ? (lang === 'en' ? `v2d — ${title}` : `声控台 · v2d — ${title}`)
+    : `${title} — ${lang === 'en' ? 'v2d' : '声控台 · v2d'}`
 
   return `<!doctype html>
 <html lang="${t.htmlLang}">
@@ -1135,7 +1135,7 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
   <div class="header-inner">
     <a class="brand" href="${prefix}/">
       <img src="/assets/logo.png" alt="${esc(t.brand)}">
-      <span>${lang === 'en' ? 'v2d' : 'v2d 声控台'}</span>
+      <span>${lang === 'en' ? 'v2d' : '声控台 · v2d'}</span>
     </a>
     <nav class="nav" aria-label="Main Navigation">
       ${navItems.map((n) => `<a href="${n.href}"${activeNav === n.key ? ' class="active"' : ''}>${n.label}</a>`).join('')}
@@ -1606,7 +1606,7 @@ function buildLangSite(lang, registry, docs, blog) {
 <section class="v2d-dl-band" id="download">
   <div class="wrap">
     <div class="v2d-sec-head" style="margin-bottom:0">
-      <h2>${isEn ? 'Get Started with v2d' : '抢先体验 v2d 声控台'}</h2>
+      <h2>${isEn ? 'Get Started with v2d' : '抢先体验 声控台 · v2d'}</h2>
       <p>${esc(t.dlSub)}</p>
     </div>
 
@@ -2368,7 +2368,7 @@ const docsEn = loadMarkdownCollection(path.join(ROOT, 'content', 'docs-en'), '/e
 const blogZh = loadMarkdownCollection(path.join(ROOT, 'content', 'blog'), '/zh', true)
 const blogEn = loadMarkdownCollection(path.join(ROOT, 'content', 'blog-en'), '/en', true)
 
-writeLangRedirectStub('index.html', '/', 'v2d — 声控台')
+writeLangRedirectStub('index.html', '/', '声控台 · v2d')
 writeLangRedirectStub('plugins/index.html', '/plugins/', 'Plugin Marketplace')
 writeLangRedirectStub('create/index.html', '/create/', 'AI Plugin Guide')
 writeLangRedirectStub('docs/index.html', '/docs/', 'Documentation')
