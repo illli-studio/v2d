@@ -13,6 +13,8 @@ const DIST_DIR = path.join(ROOT, 'dist')
 const SITE_REPO = 'illli-studio/v2d'
 const BRANCH = 'main'
 const SITE_ORIGIN = (process.env.SITE_URL || 'https://v2d.illli.cc').replace(/\/+$/, '')
+const RELEASES_URL = `https://github.com/${SITE_REPO}/releases`
+const RELEASES_API = `https://api.github.com/repos/${SITE_REPO}/releases/latest`
 
 const CATEGORIES = [
   { id: 'all', zh: '全部', en: 'All' },
@@ -27,206 +29,210 @@ const I18N = {
     htmlLang: 'zh-CN',
     brand: '声控台',
     navHome: '首页',
+    navDownload: '下载',
     navPlugins: '插件广场',
-    navCreate: 'AI 制作插件',
+    navCreate: 'AI 做插件',
     navDocs: '文档',
     navBlog: '博客',
     switchLabel: 'EN',
     otherLang: 'en',
-    homeTitle: '局域网无线麦克风与开放插件广场',
-    homeDesc: '声控台 (v2d) 官方网站与开放插件广场：低延迟局域网无线麦克风、微信小程序声控卡片，支持 AI Agent 一键制作插件。',
-    heroKicker: (n) => `开放插件生态 · 已收录 ${n} 款插件`,
+    homeTitle: '局域网无线麦克风与桌面声控中枢',
+    homeDesc: '声控台 (v2d) 官网：Windows / macOS 客户端下载、低延迟局域网无线麦克风、微信小程序声控卡片与开放插件广场。',
+    heroKicker: (n) => `Windows · macOS · 微信小程序 · ${n} 款开放插件`,
     heroH1: '把手机变成电脑的<br><em>局域网声控中枢</em>',
-    heroLead: '超低延迟局域网无线麦克风 + 微信小程序可滑动控制卡片。客户端零硬编码，所有插件均托管于官网广场，支持一键安装或直接让你的 AI Agent 自动生成。',
-    ctaPlugins: (n) => `逛插件广场 (${n})`,
-    ctaCreate: '让 AI 制作插件',
-    ctaDocs: '快速上手',
-    copyUrl: '复制广场源',
-    copied: '已复制!',
-    stageHint: '点击圆点体验手机卡片交互',
+    heroLead: '超低延迟局域网无线麦克风 + 微信小程序可滑动控制卡片。客户端零硬编码，打开软件内的「插件广场」一键安装所需应用，也可以直接让你的 AI Agent 在本地生成新插件。',
+    ctaDownload: '下载桌面客户端',
+    ctaPlugins: (n) => `浏览插件 (${n})`,
+    ctaCreate: 'AI 制作插件说明',
     stageMic: '轻触说话 · 局域网直连 48 kHz',
-    featuredTitle: '精选插件',
-    featuredSub: '声控台桌面端直接同步本广场列表，点击一键安装，零重启自动同步至微信小程序。',
+    dlTitle: '下载声控台客户端',
+    dlSub: '安装包由官方 Release 自动构建发布，支持 Windows 与 macOS；手机端直接在微信搜索/打开小程序扫码配对。',
+    dlWinTitle: 'Windows 客户端',
+    dlWinDesc: '支持 Windows 10 / 11（64 位），提供标准安装版与绿色免安装单文件版。',
+    dlMacTitle: 'macOS 客户端',
+    dlMacDesc: '支持 Apple Silicon Mac，安装包内置虚拟麦克风驱动，引导式一键配置。',
+    dlBtnWin: '前往下载 Windows 版',
+    dlBtnMac: '前往下载 macOS 版',
+    dlAllReleases: '查看所有历史版本 →',
+    featuredTitle: '插件广场精选',
+    featuredSub: '无需在网页手动下载文件 —— 打开声控台桌面端「应用插件 → 插件广场」即可一键安装并自动同步至微信小程序。',
     viewAllPlugins: '查看全部插件 →',
-    flowTitle: '人类不用手写代码，让 AI 替你做插件',
-    flowSub: '任何桌面软件都能在 10 秒内接入声控台，全程交给 Cursor / Claude Code / ChatGPT 完成。',
+    flowTitle: '不用手写代码，让 AI Agent 直接在本地做好插件',
+    flowSub: '复制官网说明书里的提示词发给 Cursor / Claude Code / Codex，AI 会自动把插件保存到你电脑的插件目录，点一下扫描即可生效。',
     flowSteps: [
-      ['01', '复制提示词给 AI', '打开「AI 制作插件」页，输入软件名并一键复制完整提示词（附带 llms.txt 规范）。'],
-      ['02', 'AI 生成 .v2dplugin', 'AI 自动查明该软件快捷键、窗口名与 Emoji 图标，直接输出合规 JSON 或提 PR。'],
-      ['03', '导入或上架广场', '粘贴校验即可下载 .v2dplugin 立即自用；合并 PR 后全球用户一键安装。'],
+      ['01', '复制提示词给 AI', '打开「AI 做插件」说明书，一键复制完整提示词（附带官方 llms.txt 规范与本机插件目录）。'],
+      ['02', 'AI 自动生成并落盘', 'AI 为你选好 Emoji 图标、窗口识别与快捷键，直接写入本机插件目录，点「扫描本机」即刻出现。'],
+      ['03', '顺手提 PR 共享生态', '好用就让 AI 顺手提个 PR 到 illli-studio/v2d，审核合并后全球用户都能在客户端一键安装。'],
     ],
-    whyTitle: '架构透明、极致纯净',
-    whySub: '没有臃肿内置，没有黑盒脚本，专为现代桌面与 AI 工作流打磨。',
+    whyTitle: '为现代桌面与 AI 工作流设计',
+    whySub: '局域网直连隐私安全、零硬编码开放生态、纯声明式透明可控。',
     whyCards: [
-      ['默认全空、按需安装', '桌面端本体不写死任何软件，只在你需要时从官网广场一键安装对应插件。'],
-      ['Emoji 或 SVG 图标皆可', '社区贡献无需美工成本，选一个 Emoji 图标或传一张 SVG/PNG 就能呈现精致质感。'],
-      ['纯声明式、绝对安全', '插件仅包含 JSON 规则（切窗、快捷键、发文字、Hook），不含任何可执行二进制或脚本。'],
-      ['Cloudflare 全球分发', '数据托管于 GitHub，经 Cloudflare 边缘网络提供毫秒级 registry.json 与单文件下载。'],
+      ['局域网低延迟直连', '音频与控制指令全部在本地 Wi-Fi 直连传输，无云端录音中转，稳定低延迟。'],
+      ['软件内一键安装插件', '客户端默认保持极简，按需从「插件广场」一键安装或卸载，装完自动同步到微信小程序。'],
+      ['Emoji 或 SVG 图标皆可', '制作插件无需找设计师画图标，一个 Emoji（如 🎬、📊、🎵）就能呈现精致卡片质感。'],
+      ['纯声明式、透明安全', '插件仅为 schemaVersion 2 JSON 规则，不含任何黑盒脚本，详情页可随时查阅全部按键。'],
     ],
     latestBlog: '最新文章',
-    latestBlogSub: '生态架构解读、实战指南与更新动态。',
+    latestBlogSub: '产品介绍、开放生态架构与插件实践。',
     allBlog: '全部文章 →',
     faqTitle: '常见问题',
-    moreDocs: '阅读完整文档 →',
+    moreDocs: '查看完整文档 →',
     faqs: [
-      ['桌面客户端怎么拉取官网的插件？', '声控台桌面端已内置 v2d.illli.cc/registry.json 广场源（并自动备选全球 CDN），打开「应用插件」即可直接搜索与一键安装。'],
-      ['我不会写 JSON，怎么给常用软件做插件？', '不需要自己写！进入「AI 制作插件」页面，把我们准备好的提示词复制发给 ChatGPT / Claude / Cursor，AI 会直接吐出可下载的 .v2dplugin。'],
-      ['安装新插件后需要更新微信小程序吗？', '不需要。微信小程序完全采用服务器驱动 UI（SDUI），桌面端安装或开启新插件后，手机端立刻自动出现对应卡片。'],
+      ['如何在电脑上安装这里看到的插件？', '不需要在网页逐个下载！直接打开声控台桌面客户端，进入左侧「应用插件 → 插件广场」，点击「安装」即可自动启用并同步到手机。'],
+      ['想给还没收录的软件做插件怎么办？', '不用自己动手写 JSON。打开「AI 做插件」说明书，把提示词复制给 Cursor / Claude Code / ChatGPT，AI 会直接帮你在本机插件目录生成好插件。'],
+      ['安装新插件后需要更新微信小程序吗？', '不需要。微信小程序完全由协议动态渲染，桌面端安装或开关任何插件后，手机端会自动更新对应卡片。'],
     ],
     pluginsTitle: '插件广场',
-    pluginsSub: (n) => `共收录 <strong>${n}</strong> 款开源声明式插件 · 桌面端一键安装，或下载 <code>.v2dplugin</code> 单文件离线导入。`,
-    btnNewPlugin: '让 AI 制作插件',
-    btnContribute: '投稿指南',
+    pluginsSub: (n) => `已收录 <strong>${n}</strong> 款声明式插件 · 在声控台桌面端「应用插件 → 插件广场」即可一键搜索安装，无需手动下载。`,
+    btnNewPlugin: 'AI 制作插件说明',
+    btnContribute: '如何贡献插件',
     searchPh: '搜索插件名称、标签或功能…',
-    noMatch: '还没有这款软件的插件？ ',
-    makeOne: '复制提示词让 AI 10 秒帮你做一个 →',
-    cardDetail: '详情',
-    cardDownload: '下载 .v2dplugin',
+    noMatch: '还没有收录这款软件？ ',
+    makeOne: '复制说明让 AI 帮你做一个 →',
+    cardView: '查看按键与详情 →',
     backPlugins: '← 返回插件广场',
-    copyInstallUrl: '复制单文件链接',
     officialSite: '软件官网 ↗',
-    hookBadge: 'Hook 实时联动',
+    hookBadge: '支持 Hook 状态同步',
+    detailInstallBanner: (name) => `打开声控台桌面端 →「应用插件」→「插件广场」，搜索 <strong>${name}</strong> 点「安装」即可自动同步到手机。`,
     detailActionsTitle: (n) => `手机端按键一览（${n} 个）`,
     thLabel: '按键名称',
     thId: '动作 ID',
     thWhen: '显示时机',
-    thExec: '底层能力',
-    detailInstallTitle: '如何安装',
-    detailInstall1: (name) => `<strong>桌面端一键安装（推荐）</strong>：打开声控台 →「应用插件」→「插件广场」，找到 <strong>${name}</strong> 点「安装」。`,
-    detailInstall2: '<strong>离线单文件导入</strong>：点击上方「下载 .v2dplugin」，在桌面端点「导入插件」选中即可。',
-    viewSource: '展开完整 plugin.json 源码',
+    thExec: '执行能力',
+    viewSource: '查看 plugin.json 源码 / 获取单文件',
+    dlRawLink: '下载单文件 .v2dplugin',
     docsTitle: '文档中心',
     blogTitle: '官方博客',
-    blogSub: '开放生态架构、AI 自动化技巧与版本日志。',
+    blogSub: '产品动态、开放生态设计与使用技巧。',
     backBlog: '← 返回博客列表',
     footerRights: 'illli-studio · 声控台 v2d · MIT License',
+    footerReleases: '版本下载',
     footerLlms: 'llms.txt',
     footerSpec: '插件规范',
     footerRepo: 'GitHub',
-    // AI-native /create/ page
-    createTitle: '让 AI Agent 帮你制作插件',
-    createDesc: '无需人工填表或手写 JSON：一键复制 AI 提示词与 llms.txt 规范，让 Cursor / Claude Code / ChatGPT 自动生成 .v2dplugin 或提交 PR。',
-    createBadge: 'AI-Native 工作流 · 零手工编写',
-    createH1: '人类不用动手，<br>让你的 <em>AI Agent</em> 来写插件',
-    createLead: '把下面这份自包含提示词复制发给 <strong>Cursor、Claude Code、ChatGPT、Codex 或任意 AI 助手</strong>，它会自动读取 <code>v2d.illli.cc/llms.txt</code> 规范，几秒钟为你生成可直接导入的 <code>.v2dplugin</code> 文件，甚至直接帮你提 PR 上架官网广场。',
-    appInputLabel: '你想为哪款软件做插件？（可选，输入后提示词自动替换）',
-    appInputPh: '例如：Notion、剪映、VS Code、Figma、网易云音乐…',
-    modeSelf: '模式 A · 生成 .v2dplugin 立即导入自用',
-    modePr: '模式 B · 让 AI Coding Agent 直接提 PR 上架广场',
-    btnCopyPrompt: '一键复制给 AI',
-    specLinksTitle: '给 AI Agent 直接读取的机器文档',
-    pasteTitle: 'AI 生成好了？粘贴 JSON 一键校验 & 导出 .v2dplugin',
-    pasteSub: '把 ChatGPT / Claude 回复的 JSON 粘贴到左侧，自动校验格式、预览手机卡片并一键导出可直接导入桌面端的单文件。',
-    pastePh: '在此粘贴 AI 生成的 plugin.json 内容…',
-    btnExportPkg: '下载 .v2dplugin',
-    btnSubmitIssue: '去 GitHub 投稿 ↗',
-    pvWaiting: '等待粘贴 JSON…',
-    pvOk: '校验通过 · 可直接导入桌面端',
-    pvErr: 'JSON 格式或必填字段有误',
-    specRefTitle: '核心规范速览（schemaVersion: 2）',
-    specRefSub: 'AI 与开发者均可直接查阅完整规范文档 plugin-spec.md。',
+    // Pure AI-Agent Handbook (/create/)
+    createTitle: 'AI 制作与贡献插件说明书',
+    createDesc: '把这份说明书与提示词发给 Cursor / Claude Code / Codex / ChatGPT，让 AI 自动为你制作声控台插件、保存到本机插件目录并提交 PR 贡献到插件广场。',
+    createBadge: 'AI Agent 说明书 · 复制即用',
+    createH1: '让你的 <em>AI Agent</em> 替你制作插件',
+    createLead: '这里不是填表工具，而是一份写给 AI 的极简说明书。把下面这段提示词发给 <strong>Cursor、Claude Code、Codex、Antigravity 或任意 AI 助手</strong>，它会自动读取官方规范，直接把新插件写到你电脑的声控台插件目录，或顺手帮你提 PR 贡献到官网广场。',
+    modeLocal: '方式一 · 让 AI 直接保存到本机插件目录（立刻可用）',
+    modePr: '方式二 · 让 AI 提交 PR 贡献到官网插件广场',
+    btnCopyPrompt: '复制提示词给 AI',
+    specLinksTitle: '给 AI 直接读取的规范地址',
+    localDirTitle: '本地插件存放目录（AI 可直接写入）',
+    localDirSub: 'AI 将生成的 <code>plugin.json</code> 保存到以下目录后，在桌面端点击「应用插件 → 扫描本机」即可立即加载并同步到微信小程序：',
+    contribTitle: '如何贡献插件到官网广场',
+    contribSteps: [
+      '<strong>让 AI 自动提 PR（推荐）</strong>：切到上方「方式二」复制提示词给 Cursor / Claude Code / Codex，AI 会自动在 <code>illli-studio/v2d</code> 仓库的 <code>plugins/&lt;id&gt;/</code> 下新建 <code>plugin.json</code>、运行 <code>npm run build</code> 校验并提交 Pull Request。',
+      '<strong>通过 GitHub Issue 表单投稿</strong>：不方便提 PR 时，直接打开 <a href="https://github.com/illli-studio/v2d/issues/new?template=plugin-submission.yml" target="_blank" rel="noopener">插件投稿表单 ↗</a>，把 AI 生成的 JSON 粘贴进去即可，维护者审核合并后全网上线。',
+    ],
+    specRefTitle: 'schemaVersion: 2 核心字段速查',
+    specRefSub: '完整机器可读规范见 <a href="/plugin-spec.md" target="_blank">plugin-spec.md ↗</a>（供 AI Agent 直接抓取）。',
   },
   en: {
     htmlLang: 'en',
     brand: 'v2d',
     navHome: 'Home',
-    navPlugins: 'Marketplace',
-    navCreate: 'AI Builder',
+    navDownload: 'Download',
+    navPlugins: 'Plugins',
+    navCreate: 'AI Plugin Guide',
     navDocs: 'Docs',
     navBlog: 'Blog',
     switchLabel: '中文',
     otherLang: 'zh',
-    homeTitle: 'LAN Wireless Voice Deck & Open Plugin Marketplace',
-    homeDesc: 'v2d official website & open plugin marketplace: ultra-low-latency LAN wireless mic, swipeable mobile cards, and AI-Agent-native plugin creation.',
-    heroKicker: (n) => `Open Plugin Ecosystem · ${n} Plugins Ready`,
+    homeTitle: 'LAN Wireless Microphone & Desktop Voice Deck',
+    homeDesc: 'v2d official home: Windows & macOS downloads, ultra-low-latency LAN wireless mic, swipeable mobile cards, and open plugin marketplace.',
+    heroKicker: (n) => `Windows · macOS · WeChat Mini Program · ${n} Open Plugins`,
     heroH1: 'Turn Your Phone Into a<br><em>LAN Voice Control Deck</em>',
-    heroLead: 'Ultra-low-latency local Wi-Fi microphone + swipeable mobile deck. Zero hardcoded apps — install from this open marketplace or let your AI Agent build new plugins in seconds.',
-    ctaPlugins: (n) => `Browse Marketplace (${n})`,
-    ctaCreate: 'Let AI Build a Plugin',
-    ctaDocs: 'Quick Start',
-    copyUrl: 'Copy Registry',
-    copied: 'Copied!',
-    stageHint: 'Click dots to preview swipeable mobile cards',
+    heroLead: 'Ultra-low-latency local Wi-Fi microphone + swipeable mobile control deck. Zero hardcoded apps — install plugins directly inside v2d Desktop, or let your AI Agent write local plugins for you.',
+    ctaDownload: 'Download Desktop App',
+    ctaPlugins: (n) => `Browse Plugins (${n})`,
+    ctaCreate: 'AI Plugin Guide',
     stageMic: 'Tap to Talk · Direct LAN 48 kHz',
-    featuredTitle: 'Featured Plugins',
-    featuredSub: 'v2d Desktop fetches this exact catalog live — one click to install and sync instantly to mobile.',
+    dlTitle: 'Download v2d Desktop',
+    dlSub: 'Official releases built automatically for Windows and macOS. Pair your phone via QR code from the Mini Program.',
+    dlWinTitle: 'Windows Desktop',
+    dlWinDesc: 'Windows 10 / 11 (x64) — available as both a standard installer and a portable single-file executable.',
+    dlMacTitle: 'macOS Desktop',
+    dlMacDesc: 'Apple Silicon Mac — includes the bundled virtual microphone driver with guided one-click setup.',
+    dlBtnWin: 'Download for Windows',
+    dlBtnMac: 'Download for macOS',
+    dlAllReleases: 'View all releases →',
+    featuredTitle: 'Plugin Marketplace',
+    featuredSub: 'No manual file downloads needed — open v2d Desktop → Plugins → Marketplace to install in one click and sync live to mobile.',
     viewAllPlugins: 'Browse All Plugins →',
-    flowTitle: 'Humans Don’t Write Configs — Let Your AI Do It',
-    flowSub: 'Support any desktop software in 10 seconds using Cursor, Claude Code, ChatGPT, or Codex.',
+    flowTitle: 'Skip Manual Configs — Let Your AI Agent Write Local Plugins',
+    flowSub: 'Copy our concise AI prompt into Cursor, Claude Code, or Codex. Your AI writes the plugin straight into v2d’s local folder — click Scan and it’s live.',
     flowSteps: [
-      ['01', 'Copy Prompt to Your AI', 'Open the AI Builder page, enter any app name, and copy our ready-to-paste prompt with llms.txt.'],
-      ['02', 'AI Generates .v2dplugin', 'Your AI reads the schema, picks an Emoji icon & hotkeys, and outputs valid JSON or opens a PR.'],
-      ['03', 'Import or Publish Live', 'Paste to validate & download .v2dplugin immediately — or merge a PR to publish globally.'],
+      ['01', 'Copy Prompt to Your AI', 'Open the AI Plugin Guide and copy one prompt referencing llms.txt and v2d’s local plugin directory.'],
+      ['02', 'AI Saves Directly to Disk', 'Your AI picks an Emoji icon, window rules & hotkeys and writes plugin.json straight into v2d’s plugins folder.'],
+      ['03', 'Share via GitHub PR', 'Love your plugin? Ask your AI to open a PR to illli-studio/v2d so everyone can one-click install it.'],
     ],
-    whyTitle: 'Clean, Transparent, Edge-Delivered',
-    whySub: 'Zero bloat, zero opaque scripts, crafted for modern desktop and AI workflows.',
+    whyTitle: 'Built for Modern Desktop & AI Workflows',
+    whySub: 'Private LAN streaming, zero hardcoded bloat, pure declarative transparency.',
     whyCards: [
-      ['Empty by Default', 'Zero hardcoded apps inside the desktop binary. Install only what you actually use.'],
-      ['Emoji or SVG Icons', 'No design tools required — use a crisp Emoji icon or drop in any SVG/PNG.'],
-      ['Pure Declarative JSON', 'Only safe declarative primitives (focus, hotkey, send_text, hooks). No arbitrary executables.'],
-      ['Global Cloudflare Edge', 'Stored in GitHub, served worldwide on Cloudflare Pages with CORS-ready registry.json.'],
+      ['Direct LAN Low Latency', 'Audio and remote actions stay 100% on your local Wi-Fi — zero cloud audio relay.'],
+      ['One-Click In-App Install', 'Desktop stays clean by default; install or remove any plugin inside the app and sync to phone instantly.'],
+      ['Emoji or SVG Icons', 'No vector design needed — pick any Emoji (🎬, 📊, 🎵) or SVG icon for crisp cards.'],
+      ['Pure Declarative & Safe', 'Only transparent schemaVersion 2 JSON primitives — zero hidden scripts or executables.'],
     ],
     latestBlog: 'Latest Articles',
-    latestBlogSub: 'Architecture deep dives, AI tips, and ecosystem updates.',
+    latestBlogSub: 'Product notes, open ecosystem architecture, and guides.',
     allBlog: 'All Posts →',
     faqTitle: 'Frequently Asked Questions',
     moreDocs: 'Read All Docs →',
     faqs: [
-      ['How does v2d Desktop fetch plugins from this site?', 'v2d Desktop connects directly to v2d.illli.cc/registry.json (with automatic global CDN fallback) — open Plugins to search and install in one click.'],
-      ['Do I have to hand-write JSON to add a new app?', 'No! Open the AI Builder page, copy the prompt into ChatGPT, Claude, or Cursor, and your AI will generate a ready-to-import .v2dplugin for you.'],
-      ['Do new plugins require updating the mobile app?', 'Never. Mobile cards are 100% protocol-driven (SDUI) and render automatically the moment you enable a plugin on desktop.'],
+      ['How do I install plugins shown on this site?', 'No need to download files manually — open v2d Desktop → Plugins → Marketplace and click Install. It syncs to your phone right away.'],
+      ['How do I add support for an app not listed yet?', 'You don’t need to hand-write JSON. Copy the prompt from our AI Plugin Guide into Cursor, Claude Code, or Codex, and let your AI save the plugin straight to your local v2d folder.'],
+      ['Do new plugins require updating the mobile app?', 'Never. Mobile cards are 100% protocol-driven (SDUI) and render automatically once enabled on desktop.'],
     ],
     pluginsTitle: 'Plugin Marketplace',
-    pluginsSub: (n) => `<strong>${n}</strong> open declarative plugins · One-click install in v2d Desktop or download portable <code>.v2dplugin</code> bundles.`,
-    btnNewPlugin: 'Let AI Build a Plugin',
-    btnContribute: 'Contribute Guide',
+    pluginsSub: (n) => `<strong>${n}</strong> open declarative plugins · Install directly inside v2d Desktop (Plugins → Marketplace) with one click.`,
+    btnNewPlugin: 'AI Plugin Guide',
+    btnContribute: 'How to Contribute',
     searchPh: 'Search plugins by name, tag, or feature…',
     noMatch: 'Missing your favorite app? ',
-    makeOne: 'Copy a prompt and let your AI build it in 10s →',
-    cardDetail: 'Details',
-    cardDownload: 'Download .v2dplugin',
+    makeOne: 'Copy the AI guide and let your agent build it →',
+    cardView: 'Inspect buttons & details →',
     backPlugins: '← Back to Marketplace',
-    copyInstallUrl: 'Copy Bundle URL',
     officialSite: 'Website ↗',
     hookBadge: 'Hook Live Sync',
+    detailInstallBanner: (name) => `Open v2d Desktop → Plugins → Marketplace, search <strong>${name}</strong> and click Install to sync straight to your phone.`,
     detailActionsTitle: (n) => `Mobile Deck Buttons (${n})`,
     thLabel: 'Button',
     thId: 'Action ID',
     thWhen: 'Condition',
     thExec: 'Primitive',
-    detailInstallTitle: 'How to Install',
-    detailInstall1: (name) => `<strong>One-Click in Desktop (Recommended)</strong>: Open v2d Desktop → Plugins → Marketplace, find <strong>${name}</strong> and click Install.`,
-    detailInstall2: '<strong>Offline Import</strong>: Click Download .v2dplugin above, then click Import Plugin in v2d Desktop.',
-    viewSource: 'View full plugin.json source',
+    viewSource: 'View plugin.json source / offline file',
+    dlRawLink: 'Download .v2dplugin',
     docsTitle: 'Documentation',
     blogTitle: 'Blog',
-    blogSub: 'Open ecosystem architecture, AI workflows, and release notes.',
+    blogSub: 'Product releases, open ecosystem design, and AI workflow guides.',
     backBlog: '← Back to Blog',
     footerRights: 'illli-studio · v2d · MIT License',
+    footerReleases: 'Releases',
     footerLlms: 'llms.txt',
     footerSpec: 'Plugin Spec',
     footerRepo: 'GitHub',
-    createTitle: 'Let Your AI Agent Build a Plugin',
-    createDesc: 'Stop filling out manual forms: copy one AI-native prompt + llms.txt spec and let Cursor, Claude Code, or ChatGPT build a .v2dplugin or PR for you.',
-    createBadge: 'AI-Native Workflow · Zero Manual Forms',
-    createH1: 'Skip Manual Forms —<br>Let Your <em>AI Agent</em> Build It',
-    createLead: 'Copy the self-contained prompt below into <strong>Cursor, Claude Code, ChatGPT, Codex, or any AI agent</strong>. It reads <code>v2d.illli.cc/llms.txt</code> and generates a validated <code>.v2dplugin</code> file (or opens a GitHub PR) in seconds.',
-    appInputLabel: 'Which app do you want to control? (Optional — updates the prompt live)',
-    appInputPh: 'e.g., Notion, CapCut, VS Code, Figma, Spotify…',
-    modeSelf: 'Mode A · Generate .v2dplugin for Instant Import',
-    modePr: 'Mode B · Let Coding Agent Open a Marketplace PR',
+    createTitle: 'AI Agent Plugin Guide & Contribution Spec',
+    createDesc: 'Copy this concise prompt & llms.txt spec to Cursor, Claude Code, Codex, or ChatGPT so your AI builds a v2d plugin locally or submits a PR.',
+    createBadge: 'AI Agent Handbook · Copy & Go',
+    createH1: 'Let Your <em>AI Agent</em><br>Build Plugins Locally',
+    createLead: 'This isn’t a manual form — it’s a clean spec sheet designed for AI Agents. Copy the prompt below into <strong>Cursor, Claude Code, Codex, or any AI assistant</strong> so it writes the plugin straight into your local v2d plugins folder or opens a marketplace PR.',
+    modeLocal: 'Option 1 · Save Directly to Local v2d Plugins Folder',
+    modePr: 'Option 2 · Open a PR to Publish on the Marketplace',
     btnCopyPrompt: 'Copy Prompt for AI',
-    specLinksTitle: 'Machine-Readable Specs for AI Agents',
-    pasteTitle: 'Got JSON from Your AI? Paste to Validate & Export .v2dplugin',
-    pasteSub: 'Paste the JSON output from ChatGPT / Claude below to validate it, preview the phone card live, and download a ready-to-import .v2dplugin file.',
-    pastePh: 'Paste the plugin.json generated by your AI here…',
-    btnExportPkg: 'Download .v2dplugin',
-    btnSubmitIssue: 'Submit on GitHub ↗',
-    pvWaiting: 'Waiting for JSON…',
-    pvOk: 'Valid schema · Ready to import',
-    pvErr: 'Invalid JSON or missing required fields',
-    specRefTitle: 'Quick Schema Reference (schemaVersion: 2)',
-    specRefSub: 'Full machine-readable specification available at plugin-spec.md.',
+    specLinksTitle: 'Machine-Readable Endpoints for AI Agents',
+    localDirTitle: 'Local Plugin Directory (AI Can Write Here Directly)',
+    localDirSub: 'Once your AI saves <code>plugin.json</code> into the folder below, click <strong>Plugins → Scan</strong> in v2d Desktop to load and sync it immediately:',
+    contribTitle: 'How to Contribute to the Official Marketplace',
+    contribSteps: [
+      '<strong>Let Your Coding Agent Open a PR (Recommended)</strong>: Switch to Option 2 above and paste the prompt into Cursor / Claude Code / Codex. It creates <code>plugins/&lt;id&gt;/plugin.json</code> in <code>illli-studio/v2d</code>, runs <code>npm run build</code>, and opens a PR.',
+      '<strong>Submit via GitHub Issue Form</strong>: Prefer not to use Git? Open the <a href="https://github.com/illli-studio/v2d/issues/new?template=plugin-submission.yml" target="_blank" rel="noopener">Plugin Submission Form ↗</a> and paste the JSON generated by your AI.',
+    ],
+    specRefTitle: 'schemaVersion: 2 Quick Reference',
+    specRefSub: 'Full machine-readable specification: <a href="/plugin-spec.md" target="_blank">plugin-spec.md ↗</a>.',
   },
 }
 
@@ -270,9 +276,7 @@ function loadIconValue(dir, manifest) {
     if (t.startsWith('<svg')) {
       return 'data:image/svg+xml;base64,' + Buffer.from(t, 'utf8').toString('base64')
     }
-    if ([...t].length <= 8 && !t.includes('<') && !t.includes('>')) {
-      return t
-    }
+    if ([...t].length <= 8 && !t.includes('<') && !t.includes('>')) return t
   }
   const svgPath = path.join(dir, 'icon.svg')
   if (fs.existsSync(svgPath)) {
@@ -538,7 +542,6 @@ a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-/* Sticky Glass Header */
 .site-header {
   position: sticky; top: 0; z-index: 40;
   background: rgba(248, 249, 255, 0.82);
@@ -559,12 +562,11 @@ a:hover { text-decoration: underline; }
   font-size: 12.5px !important; font-weight: 660 !important; padding: 5px 12px !important; margin-left: 6px;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   height: 42px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line);
   background: var(--card); color: var(--ink); font-size: 14px; font-weight: 620; cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.14s ease, box-shadow 0.16s ease;
 }
 .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(18, 22, 52, 0.08); }
 .btn-primary {
@@ -574,7 +576,7 @@ a:hover { text-decoration: underline; }
 .btn-primary:hover { box-shadow: 0 14px 30px rgba(85, 74, 245, 0.38); }
 .btn-sm { height: 34px; padding: 0 13px; border-radius: 10px; font-size: 13px; }
 
-/* Flagship Obsidian-Aurora Hero */
+/* Hero */
 .hero { padding: 36px 0 28px; }
 .hero-box {
   position: relative; overflow: hidden; border-radius: 30px; padding: 48px 46px;
@@ -582,17 +584,11 @@ a:hover { text-decoration: underline; }
     radial-gradient(ellipse 72% 72% at 86% 12%, rgba(124, 92, 255, 0.36), transparent 60%),
     radial-gradient(ellipse 60% 60% at 12% 100%, rgba(56, 189, 248, 0.22), transparent 60%),
     linear-gradient(150deg, #101122 0%, #171732 54%, #0c0d1a 100%);
-  color: #f4f5ff;
-  box-shadow: 0 32px 76px rgba(14, 16, 40, 0.26);
+  color: #f4f5ff; box-shadow: 0 32px 76px rgba(14, 16, 40, 0.26);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.hero-aurora {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.72;
-}
-.hero-grid {
-  position: relative; z-index: 2;
-  display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 36px; align-items: center;
-}
+.hero-aurora { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.72; }
+.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 36px; align-items: center; }
 .hero-kicker {
   display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px;
   background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.14);
@@ -601,40 +597,25 @@ a:hover { text-decoration: underline; }
 .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
 .hero h1 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 820; line-height: 1.16; letter-spacing: -0.03em; }
 .hero h1 em { font-style: normal; background: linear-gradient(92deg, #a5b4fc, #c4b5fd 52%, #67e8f9); -webkit-background-clip: text; color: transparent; }
-.hero-lead { margin-top: 16px; font-size: 15.5px; color: rgba(226, 232, 255, 0.78); max-width: 540px; line-height: 1.68; }
+.hero-lead { margin-top: 16px; font-size: 15.5px; color: rgba(226, 232, 255, 0.8); max-width: 540px; line-height: 1.68; }
 .hero-actions { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; margin-top: 26px; }
 .hero .btn-ghost { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.16); color: #fff; }
-.registry-copy-bar {
-  margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; max-width: 100%;
-  padding: 7px 9px 7px 14px; border-radius: 13px;
-  background: rgba(7, 9, 20, 0.65); border: 1px solid rgba(255, 255, 255, 0.12);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.2px; color: #cbd5f5;
-}
-.registry-copy-bar code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.copy-pill {
-  flex: none; border: 0; border-radius: 8px; padding: 6px 12px; min-width: 92px;
-  background: var(--brand); color: #fff; font-size: 12px; font-weight: 620; cursor: pointer;
-}
 
-/* Interactive Phone Mockup in Hero */
+/* Interactive Phone Card Preview */
 .phone-stage {
   background: linear-gradient(180deg, rgba(248, 249, 255, 0.96), rgba(238, 241, 253, 0.94));
   color: var(--ink); border-radius: 30px; padding: 18px 18px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.82); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.36);
 }
 .ps-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .ps-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 760; }
 .ps-pill { font-size: 11px; font-weight: 620; color: var(--green); background: var(--green-soft); padding: 3px 10px; border-radius: 999px; }
 .ps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; min-height: 162px; }
 .ps-tile {
-  border-radius: 17px; padding: 13px 13px 11px;
-  background: rgba(255, 255, 255, 0.92); border: 1px solid #fff;
-  box-shadow: 0 6px 16px rgba(24, 30, 74, 0.06);
+  border-radius: 17px; padding: 13px 13px 11px; background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #fff; box-shadow: 0 6px 16px rgba(24, 30, 74, 0.06);
   display: flex; flex-direction: column; justify-content: space-between; min-height: 76px;
-  transition: transform 0.14s ease;
 }
-.ps-tile:hover { transform: scale(0.98); }
 .ps-tile.primary { background: linear-gradient(148deg, #272446, #151424); color: #fff; border-color: rgba(255,255,255,0.12); }
 .ps-tile.danger { background: #fff1f1; color: #c8231b; border-color: rgba(255,59,48,0.2); }
 .ps-tile strong { font-size: 13px; font-weight: 660; }
@@ -645,7 +626,7 @@ a:hover { text-decoration: underline; }
 .ps-foot { margin-top: 10px; text-align: center; font-size: 11px; color: var(--ink3); }
 
 /* Sections & Cards */
-.sec { padding: 34px 0; }
+.sec { padding: 32px 0; }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
 .sec-head h1, .sec-head h2 { font-size: 26px; font-weight: 780; letter-spacing: -0.025em; }
 .sec-head p { color: var(--ink2); font-size: 14.5px; margin-top: 4px; }
@@ -657,17 +638,24 @@ a:hover { text-decoration: underline; }
   border-radius: var(--radius); padding: 20px;
 }
 
-/* Flow 3-step strip */
+.dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.dl-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.dl-card h3 { font-size: 18px; font-weight: 740; display: flex; align-items: center; gap: 8px; }
+.dl-card p { font-size: 13.8px; color: var(--ink2); }
+.dl-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+
 .flow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.flow-step { position: relative; }
-.flow-num { font-size: 12px; font-weight: 800; color: var(--brand); background: var(--brand-soft); display: inline-block; padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.flow-num { font-size: 12px; font-weight: 800; color: var(--brand); background: var(--brand-soft); display: inline-block; padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; }
 .flow-step h3 { font-size: 16px; font-weight: 740; margin-bottom: 6px; }
 .flow-step p { font-size: 13.5px; color: var(--ink2); }
 
-/* Plugin Cards */
+/* Clean Clickable Plugin Cards (NO per-card download button!) */
 .plugin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 15px; }
-.plugin-card { display: flex; flex-direction: column; gap: 12px; transition: transform 0.16s ease, box-shadow 0.18s ease; }
-.plugin-card:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(24, 30, 74, 0.09); }
+.plugin-card {
+  display: flex; flex-direction: column; gap: 11px; color: inherit;
+  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.16s ease;
+}
+.plugin-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 18px 38px rgba(24, 30, 74, 0.09); border-color: rgba(85, 74, 245, 0.24); }
 .pc-head { display: flex; align-items: center; gap: 12px; }
 .p-icon {
   flex: none; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center;
@@ -676,75 +664,43 @@ a:hover { text-decoration: underline; }
 .p-icon img { object-fit: contain; display: block; }
 .pc-meta { flex: 1; min-width: 0; }
 .pc-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.pc-title-row a { font-size: 16px; font-weight: 720; color: var(--ink); }
-.pc-title-row a:hover { color: var(--brand); text-decoration: none; }
+.pc-title-row strong { font-size: 16px; font-weight: 720; color: var(--ink); }
 .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.06); color: var(--ink2); }
 .badge-brand { background: var(--brand-soft); color: var(--brand); }
 .badge-green { background: var(--green-soft); color: var(--green); }
-.badge-err { background: rgba(255, 59, 48, 0.12); color: #c8231b; }
 .pc-sub { font-size: 12px; color: var(--ink3); margin-top: 2px; }
 .pc-desc { font-size: 13.5px; color: var(--ink2); line-height: 1.55; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-size: 11.5px; color: var(--ink2); background: rgba(15, 23, 42, 0.045); padding: 3px 9px; border-radius: 7px; }
-.pc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); }
+.pc-more { margin-top: auto; font-size: 12.5px; font-weight: 620; color: var(--brand); }
 
 .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
 .feat-card h3 { font-size: 15.5px; font-weight: 720; margin-bottom: 6px; }
 .feat-card p { font-size: 13.5px; color: var(--ink2); }
 
-/* Marketplace Single-Row Filter Bar */
 .market-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 14px 0 18px; }
 .cat-bar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.cat-btn {
-  height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line);
-  background: var(--card); color: var(--ink2); font-size: 13px; font-weight: 560; cursor: pointer;
-}
+.cat-btn { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink2); font-size: 13px; font-weight: 560; cursor: pointer; }
 .cat-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
-.search-input {
-  width: 260px; max-width: 100%; height: 36px; padding: 0 14px; border-radius: 10px;
-  border: 1px solid var(--line); background: var(--card); font-size: 13.5px; color: var(--ink); outline: none;
-}
+.search-input { width: 260px; max-width: 100%; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-size: 13.5px; color: var(--ink); outline: none; }
 .search-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
 
-/* AI-Native Create Page */
+/* Pure AI Handbook (/create/) */
 .ai-hero {
-  border-radius: 26px; padding: 34px 36px; margin-bottom: 20px;
-  background:
-    radial-gradient(ellipse 65% 80% at 90% 10%, rgba(124, 92, 255, 0.3), transparent 60%),
-    linear-gradient(148deg, #131428 0%, #1a1936 100%);
+  border-radius: 26px; padding: 34px 36px; margin-bottom: 18px;
+  background: radial-gradient(ellipse 65% 80% at 90% 10%, rgba(124, 92, 255, 0.3), transparent 60%), linear-gradient(148deg, #131428 0%, #1a1936 100%);
   color: #f4f5ff; border: 1px solid rgba(255,255,255,0.1);
 }
 .ai-hero h1 { font-size: clamp(24px, 3.6vw, 38px); font-weight: 820; line-height: 1.2; letter-spacing: -0.025em; margin-top: 10px; }
 .ai-hero h1 em { font-style: normal; background: linear-gradient(90deg, #a5b4fc, #67e8f9); -webkit-background-clip: text; color: transparent; }
-.ai-hero p { margin-top: 12px; font-size: 15px; color: rgba(226, 232, 255, 0.8); max-width: 720px; }
-.ai-hero code { background: rgba(255,255,255,0.12); color: #d8d5ff; padding: 2px 7px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 0.9em; }
-
-.prompt-shell { display: flex; flex-direction: column; gap: 14px; }
-.app-quick-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.app-quick-row input {
-  flex: 1; min-width: 220px; height: 40px; padding: 0 14px; border-radius: 11px;
-  border: 1px solid var(--line); background: #fff; font-size: 14px; color: var(--ink); outline: none;
-}
-.app-quick-row input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.ai-hero p { margin-top: 12px; font-size: 15px; color: rgba(226, 232, 255, 0.82); max-width: 740px; }
 .mode-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(15, 23, 42, 0.055); flex-wrap: wrap; }
-.mode-btn {
-  border: 0; background: transparent; padding: 7px 14px; border-radius: 9px;
-  font-size: 13px; font-weight: 600; color: var(--ink2); cursor: pointer;
-}
+.mode-btn { border: 0; background: transparent; padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--ink2); cursor: pointer; }
 .mode-btn.active { background: #fff; color: var(--brand); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
 .prompt-box {
-  position: relative; border-radius: 16px; background: #131424; color: #e2e8f0;
+  border-radius: 16px; background: #131424; color: #e2e8f0;
   padding: 18px 20px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 13px; line-height: 1.62; white-space: pre-wrap; word-break: break-word;
+  font-size: 13px; line-height: 1.65; white-space: pre-wrap; word-break: break-word;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
-.validate-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 16px; align-items: start; margin-top: 14px; }
-.paste-area {
-  width: 100%; min-height: 220px; padding: 14px; border-radius: 14px;
-  border: 1px solid var(--line); background: #f8f9fe; color: var(--ink);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; line-height: 1.55; resize: vertical; outline: none;
-}
-.paste-area:focus { border-color: var(--brand); background: #fff; }
 
 /* Docs & Prose */
 .docs-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; padding: 28px 0 48px; }
@@ -754,13 +710,13 @@ a:hover { text-decoration: underline; }
 .docs-nav a:hover { background: rgba(85, 74, 245, 0.07); color: var(--ink); text-decoration: none; }
 .docs-nav a.active { background: var(--brand-soft); color: var(--brand); font-weight: 650; }
 
-.prose { padding: 30px 34px; }
+.prose { padding: 28px 32px; }
 .prose h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
-.prose h2 { font-size: 19px; font-weight: 740; margin: 28px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-.prose h3 { font-size: 16px; font-weight: 700; margin: 20px 0 8px; }
+.prose h2 { font-size: 19px; font-weight: 740; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.prose h3 { font-size: 16px; font-weight: 700; margin: 18px 0 8px; }
 .prose p { margin: 10px 0; color: #2b2e3d; font-size: 15px; }
 .prose ul, .prose ol { margin: 10px 0 14px; padding-left: 22px; color: #2b2e3d; font-size: 14.8px; }
-.prose li { margin: 5px 0; }
+.prose li { margin: 6px 0; }
 .prose code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.88em; padding: 2px 6px; border-radius: 6px; background: var(--brand-soft); color: var(--brand-deep); }
 .prose pre.code-block { margin: 14px 0; padding: 16px 18px; border-radius: 14px; background: #141524; color: #e2e8f0; overflow-x: auto; font-size: 13px; line-height: 1.55; }
 .prose pre.code-block code { background: transparent; color: inherit; padding: 0; }
@@ -783,7 +739,7 @@ a:hover { text-decoration: underline; }
 
 @media (max-width: 880px) {
   .hero-box { padding: 30px 20px; }
-  .hero-grid, .flow-grid, .docs-layout, .validate-grid { grid-template-columns: 1fr; }
+  .hero-grid, .dl-grid, .flow-grid, .docs-layout { grid-template-columns: 1fr; }
   .docs-nav { position: static; }
   .prose { padding: 22px 18px; }
   .search-input { width: 100%; }
@@ -800,6 +756,7 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
 
   const navItems = [
     { key: 'home', href: `${prefix}/`, label: t.navHome },
+    { key: 'download', href: `${prefix}/#download`, label: t.navDownload },
     { key: 'plugins', href: `${prefix}/plugins/`, label: t.navPlugins },
     { key: 'create', href: `${prefix}/create/`, label: t.navCreate },
     { key: 'docs', href: `${prefix}/docs/`, label: t.navDocs },
@@ -844,6 +801,7 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
   <div class="wrap footer-inner">
     <span>© ${new Date().getFullYear()} ${esc(t.footerRights)}</span>
     <div class="footer-links">
+      <a href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.footerReleases)}</a>
       <a href="/registry.json" target="_blank">registry.json</a>
       <a href="/llms.txt" target="_blank">${esc(t.footerLlms)}</a>
       <a href="/plugin-spec.md" target="_blank">${esc(t.footerSpec)}</a>
@@ -879,25 +837,22 @@ function renderPluginCard(p, lang) {
   const catLabel = catObj ? catObj[lang] : p.category
   const desc = lang === 'en' ? p.descriptionEn || p.description : p.description
   const tags = lang === 'en' ? p.tagsEn || p.tags : p.tags
-  return `<article class="card plugin-card" data-cat="${esc(p.category)}" data-search="${esc(
+  return `<a class="card plugin-card" href="${prefix}/plugins/${esc(p.id)}/" data-cat="${esc(p.category)}" data-search="${esc(
     `${p.name} ${p.id} ${desc} ${(tags || []).join(' ')} ${p.author}`.toLowerCase()
   )}">
   <div class="pc-head">
     ${renderIconHtml(p.icon, p.iconBg, p.name, 44)}
     <div class="pc-meta">
       <div class="pc-title-row">
-        <a href="${prefix}/plugins/${esc(p.id)}/">${esc(p.name)}</a>
+        <strong>${esc(p.name)}</strong>
         <span class="badge">v${esc(p.version)}</span>
       </div>
       <div class="pc-sub">${esc(p.author)} · ${esc(catLabel)}</div>
     </div>
   </div>
   <p class="pc-desc">${esc(desc)}</p>
-  <div class="pc-foot">
-    <a class="btn btn-sm" href="${prefix}/plugins/${esc(p.id)}/">${esc(t.cardDetail)}</a>
-    <a class="btn btn-primary btn-sm" href="/downloads/${esc(p.id)}.v2dplugin" download="${esc(p.id)}.v2dplugin">${esc(t.cardDownload)}</a>
-  </div>
-</article>`
+  <span class="pc-more">${esc(t.cardView)}</span>
+</a>`
 }
 
 function writePage(relPath, html) {
@@ -928,9 +883,7 @@ function writeLangRedirectStub(relPath, targetSuffix, pageTitle) {
 <style>body{font-family:-apple-system,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;background:#f5f7fd;color:#12131f}.box{text-align:center}a{color:#554af5;font-weight:620;margin:0 12px;text-decoration:none}</style>
 </head>
 <body>
-<div class="box">
-  <p><a href="/zh${targetSuffix}">简体中文</a> · <a href="/en${targetSuffix}">English</a></p>
-</div>
+<div class="box"><p><a href="/zh${targetSuffix}">简体中文</a> · <a href="/en${targetSuffix}">English</a></p></div>
 </body>
 </html>`
   writePage(relPath, html)
@@ -941,43 +894,35 @@ function buildMachineSpecs(registry) {
 
 Official Site: ${SITE_ORIGIN}
 Marketplace Registry: ${SITE_ORIGIN}/registry.json
-Repository: https://github.com/${SITE_REPO}
+Public Repository & Releases: https://github.com/${SITE_REPO}
 
-## Overview
-A v2d plugin is a single self-contained JSON file (\`<id>.v2dplugin\` or \`plugins/<id>/plugin.json\`).
-No executable scripts or binary code are allowed. The desktop client executes declarative primitives safely and syncs cards to the WeChat Mini Program automatically.
+## Local Plugin Directories (AI Agents Can Write Directly Here!)
+- **Windows**: \`%APPDATA%\\dev.v2d.desktop\\plugins\\<id>\\plugin.json\`
+- **macOS**: \`~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json\`
+
+After saving \`plugin.json\` to the folder above, click **Plugins → Scan** inside v2d Desktop (or restart) to load and sync the card to mobile immediately.
 
 ## Required Fields
 - \`schemaVersion\`: \`2\`
-- \`id\`: lowercase slug matching \`/^[a-z0-9][a-z0-9-_]{0,48}$/\` (must match folder name when submitting a PR to \`plugins/<id>/\`)
+- \`id\`: lowercase slug matching \`/^[a-z0-9][a-z0-9-_]{0,48}$/\`
 - \`name\`: display name shown in desktop & mobile
 - \`version\`: semver string, e.g. \`"1.0.0"\`
-- \`author\`: GitHub handle or studio name
-- \`category\`: one of \`"ai"\`, \`"media"\`, \`"office"\`, \`"tools"\`
-- \`description\`: concise Chinese description (and optional \`descriptionEn\` for English)
-- \`icon\`: Emoji string (e.g. \`"🎬"\`, \`"📊"\`, \`"🎵"\`) OR \`data:image/svg+xml;base64,...\` / \`data:image/png;base64,...\` OR inline \`<svg ...>\` (optional; falls back to initial letter)
-- \`iconBg\`: hex background color for the icon tile, e.g. \`"#eef2ff"\` or \`"#ffffff"\`
+- \`author\`: GitHub handle
+- \`category\`: \`"ai"\` | \`"media"\` | \`"office"\` | \`"tools"\`
+- \`description\`: concise Chinese description (plus optional \`descriptionEn\` for English)
+- \`icon\`: Emoji string (e.g. \`"🎬"\`, \`"📊"\`, \`"🎵"\`) OR \`data:image/svg+xml;base64,...\` OR inline \`<svg ...>\` (or place \`icon.svg\` next to \`plugin.json\`)
+- \`iconBg\`: hex background color, e.g. \`"#eef2ff"\`
 - \`detect\`:
   - \`aliases\`: string[]
-  - \`windowPatterns\`: string[] (lowercase substrings matched against desktop window/process titles)
+  - \`windowPatterns\`: string[] (lowercase substrings matched against desktop window titles)
   - \`startAppPatterns\`: string[] (Windows StartApps matching keywords)
   - \`exePaths\`: string[] (supports \`$HOME\`, \`$LOCALAPPDATA\`, \`$APPDATA\`, \`$PROGRAMFILES\`, \`$PROGRAMFILES86\`)
   - \`cliNames\`: string[]
   - \`sessionDirs\`: string[]
-  - \`alwaysShowRunning\`: boolean (set \`true\` for hotkey-driven or CLI tools that should always show action buttons)
-- \`hook\`:
-  - \`schema\`: \`"none"\` | \`"nested"\` | \`"cursor"\`
-  - \`configPaths\`: string[]
-  - \`events\`: string[]
-- \`actions\`: non-empty array of button definitions:
-  - \`id\`: unique slug within plugin
-  - \`label\`: short button text (recommended <= 6 Chinese chars or <= 16 English chars)
-  - \`hint\`: optional short subtitle (e.g. \`"Ctrl + Shift + R"\`)
-  - \`icon\`: one of \`"window"\`, \`"voice"\`, \`"mic"\`, \`"check"\`, \`"stop"\`, \`"spark"\`, \`"send"\`, \`"refresh"\`, \`"left"\`, \`"right"\`, \`"translate"\`, \`"pen"\`, \`"command"\`
-  - \`kind\`: \`"primary"\` | \`"secondary"\` | \`"danger"\`
-  - \`when\`: \`"always"\` | \`"stopped"\` | \`"running"\` | \`"waiting_approval"\` | \`"running_or_wait"\` | \`"voice_active"\` | \`"running_no_voice"\`
-  - \`ui\`: optional \`"compose"\` (tells mobile app to open keyboard-docked text input sheet and send user text)
-  - \`autoMic\`: optional boolean (auto-starts phone mic when tapped)
+  - \`alwaysShowRunning\`: boolean (set \`true\` for hotkey-driven or CLI apps)
+- \`hook\`: \`{ "schema": "none" | "nested" | "cursor", "configPaths": [], "events": [] }\`
+- \`actions\`: array of mobile deck buttons:
+  - \`id\`, \`label\`, \`hint?\`, \`icon?\` (\`window\`|\`voice\`|\`mic\`|\`check\`|\`stop\`|\`spark\`|\`send\`|\`refresh\`|\`left\`|\`right\`|\`translate\`|\`pen\`|\`command\`), \`kind\` (\`primary\`|\`secondary\`|\`danger\`), \`when\` (\`always\`|\`stopped\`|\`running\`|\`waiting_approval\`|\`running_or_wait\`|\`voice_active\`|\`running_no_voice\`), \`ui?\` (\`"compose"\`), \`autoMic?\` (boolean)
   - \`exec\`:
     - \`{ "type": "focus" }\`
     - \`{ "type": "hotkey", "chord": "Ctrl + Shift + R" }\`
@@ -985,62 +930,26 @@ No executable scripts or binary code are allowed. The desktop client executes de
     - \`{ "type": "uia", "target": "approve" | "stop" | "new_chat" | "voice" | "dictate" | "composer" }\`
     - \`{ "type": "reset" }\`
 
-## Example Minimal Plugin
-\`\`\`json
-{
-  "schemaVersion": 2,
-  "id": "notion",
-  "name": "Notion",
-  "version": "1.0.0",
-  "author": "your-github-id",
-  "category": "office",
-  "tags": ["笔记", "文档"],
-  "tagsEn": ["Notes", "Docs"],
-  "description": "手机快捷新建 Notion 页面、全局搜索与语音速记",
-  "descriptionEn": "Quickly open Notion search, create pages, and dictate notes from your phone.",
-  "icon": "📝",
-  "iconBg": "#f5f5f7",
-  "detect": {
-    "windowPatterns": ["notion"],
-    "exePaths": ["$LOCALAPPDATA/Programs/Notion/Notion.exe"],
-    "alwaysShowRunning": true
-  },
-  "hook": { "schema": "none", "configPaths": [], "events": [] },
-  "actions": [
-    { "id": "focus", "label": "切到 Notion", "icon": "window", "kind": "primary", "when": "always", "exec": { "type": "focus" } },
-    { "id": "search", "label": "快速搜索", "hint": "Ctrl + K", "icon": "command", "kind": "secondary", "when": "always", "exec": { "type": "hotkey", "chord": "Ctrl + K" } },
-    { "id": "new_page", "label": "新建页面", "hint": "Ctrl + N", "icon": "pen", "kind": "secondary", "when": "always", "exec": { "type": "hotkey", "chord": "Ctrl + N" } },
-    { "id": "compose", "label": "发文字速记", "icon": "send", "kind": "secondary", "when": "always", "ui": "compose", "exec": { "type": "send_text" } }
-  ]
-}
-\`\`\`
-
-## Publishing a Plugin via Pull Request
+## Contributing to the Official Marketplace
 1. Fork https://github.com/${SITE_REPO}
-2. Create \`plugins/<id>/plugin.json\` (and optional \`plugins/<id>/icon.svg\`)
-3. Run \`npm run build\` (Node.js 18+, zero dependencies) to validate schema and update \`registry.json\` + \`plugins/dist/<id>.v2dplugin\`
-4. Open a PR to \`main\`.
+2. Add \`plugins/<id>/plugin.json\` (and optional \`icon.svg\`)
+3. Run \`npm run build\` (Node.js 18+, zero dependencies)
+4. Open a Pull Request to \`main\`.
 `
 
-  const llmsTxt = `# v2d (声控台) — Open Plugin Ecosystem
+  const llmsTxt = `# v2d (声控台) — LAN Wireless Voice Deck & Open Plugin Marketplace
 
-> Turn your phone into a low-latency LAN wireless microphone and swipeable desktop control deck.
-> All plugins are pure declarative JSON (schemaVersion: 2) hosted openly at ${SITE_ORIGIN}.
+> Official website: ${SITE_ORIGIN}
+> Public Releases & Plugin Repo: https://github.com/${SITE_REPO}
 
-## Key Endpoints for AI Agents
-- Full Plugin Specification: ${SITE_ORIGIN}/plugin-spec.md
-- Live Marketplace Registry JSON: ${SITE_ORIGIN}/registry.json
-- AI Builder & Validator Page: ${SITE_ORIGIN}/create/
-- GitHub Repository (PRs welcome): https://github.com/${SITE_REPO}
+## For AI Agents Building Plugins
+- Complete Spec: ${SITE_ORIGIN}/plugin-spec.md
+- Live Marketplace JSON: ${SITE_ORIGIN}/registry.json
+- Windows Local Plugin Path: %APPDATA%\\dev.v2d.desktop\\plugins\\<id>\\plugin.json
+- macOS Local Plugin Path: ~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json
 
-## Current Official Plugins (${registry.plugins.length})
-${registry.plugins.map((p) => `- ${p.name} (${p.id}): ${p.descriptionEn || p.description} -> ${p.downloadUrl}`).join('\n')}
-
-## Quick Instructions for AI Agents
-When asked to create a v2d plugin for any desktop application:
-1. Fetch ${SITE_ORIGIN}/plugin-spec.md for the complete schemaVersion 2 specification.
-2. Output a valid JSON object (usable directly as \`<id>.v2dplugin\`) with an appropriate Emoji \`icon\`, accurate \`detect.windowPatterns\`, and 3-6 useful \`actions\`.
-3. If the user asks to submit a PR, add \`plugins/<id>/plugin.json\` in https://github.com/${SITE_REPO} and run \`npm run build\`.
+## Official Plugins (${registry.plugins.length})
+${registry.plugins.map((p) => `- ${p.name} (${p.id}): ${p.descriptionEn || p.description}`).join('\n')}
 `
 
   fs.writeFileSync(path.join(DIST_DIR, 'plugin-spec.md'), pluginSpec, 'utf8')
@@ -1052,13 +961,9 @@ When asked to create a v2d plugin for any desktop application:
 function buildLangSite(lang, registry, docs, blog) {
   const t = I18N[lang]
   const prefix = `/${lang}`
-  const registryUrl = `${SITE_ORIGIN}/registry.json`
 
-  // Preview cards for interactive hero phone stage
   const stageCards = registry.plugins.slice(0, 4).map((p) => ({
     name: p.name,
-    icon: p.icon,
-    iconBg: p.iconBg,
     status: lang === 'en' ? 'Ready' : '运行中',
     actions: (p.manifest.actions || [])
       .filter((a) => a.when !== 'stopped' && a.when !== 'waiting_approval' && a.when !== 'voice_active')
@@ -1066,7 +971,7 @@ function buildLangSite(lang, registry, docs, blog) {
       .map((a) => ({ label: a.label, hint: a.hint || '', kind: a.kind || 'secondary' })),
   }))
 
-  // 1. Home
+  // 1. Home (Product-first + Live GitHub Releases Download + Clean Marketplace)
   const homeBody = `
 <section class="hero">
   <div class="wrap">
@@ -1078,13 +983,9 @@ function buildLangSite(lang, registry, docs, blog) {
           <h1>${t.heroH1}</h1>
           <p class="hero-lead">${esc(t.heroLead)}</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="${prefix}/plugins/">${esc(t.ctaPlugins(registry.plugins.length))}</a>
+            <a class="btn btn-primary" href="#download" id="hero-dl-btn">${esc(t.ctaDownload)}</a>
+            <a class="btn btn-ghost" href="${prefix}/plugins/">${esc(t.ctaPlugins(registry.plugins.length))}</a>
             <a class="btn btn-ghost" href="${prefix}/create/">${esc(t.ctaCreate)}</a>
-            <a class="btn btn-ghost" href="${prefix}/docs/getting-started/">${esc(t.ctaDocs)}</a>
-          </div>
-          <div class="registry-copy-bar">
-            <code>${esc(registryUrl)}</code>
-            <button class="copy-pill" type="button" data-copy="${esc(registryUrl)}">${esc(t.copyUrl)}</button>
           </div>
         </div>
 
@@ -1102,14 +1003,30 @@ function buildLangSite(lang, registry, docs, blog) {
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="download">
   <div class="wrap">
     <div class="sec-head">
-      <div><h2>${esc(t.flowTitle)}</h2><p>${esc(t.flowSub)}</p></div>
-      <a class="btn btn-primary btn-sm" href="${prefix}/create/">${esc(t.ctaCreate)} →</a>
+      <div>
+        <h2>${esc(t.dlTitle)} <span class="badge badge-brand" id="rel-tag" style="vertical-align:middle;margin-left:6px">Latest</span></h2>
+        <p>${esc(t.dlSub)}</p>
+      </div>
+      <a class="btn btn-sm" href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.dlAllReleases)}</a>
     </div>
-    <div class="flow-grid">
-      ${t.flowSteps.map(([num, h, d]) => `<div class="card flow-step"><span class="flow-num">${num}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+    <div class="dl-grid">
+      <div class="card dl-card">
+        <h3>🪟 ${esc(t.dlWinTitle)}</h3>
+        <p>${esc(t.dlWinDesc)}</p>
+        <div class="dl-actions" id="dl-win-actions">
+          <a class="btn btn-primary btn-sm" href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.dlBtnWin)}</a>
+        </div>
+      </div>
+      <div class="card dl-card">
+        <h3>🍎 ${esc(t.dlMacTitle)}</h3>
+        <p>${esc(t.dlMacDesc)}</p>
+        <div class="dl-actions" id="dl-mac-actions">
+          <a class="btn btn-primary btn-sm" href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.dlBtnMac)}</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1121,6 +1038,18 @@ function buildLangSite(lang, registry, docs, blog) {
       <a class="btn btn-sm" href="${prefix}/plugins/">${esc(t.viewAllPlugins)}</a>
     </div>
     <div class="plugin-grid">${registry.plugins.slice(0, 6).map((p) => renderPluginCard(p, lang)).join('\n')}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>${esc(t.flowTitle)}</h2><p>${esc(t.flowSub)}</p></div>
+      <a class="btn btn-primary btn-sm" href="${prefix}/create/">${esc(t.ctaCreate)} →</a>
+    </div>
+    <div class="flow-grid">
+      ${t.flowSteps.map(([num, h, d]) => `<div class="card flow-step"><span class="flow-num">${num}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+    </div>
   </div>
 </section>
 
@@ -1158,6 +1087,31 @@ ${blog.length ? `<section class="sec">
 
   const homeScript = `<script>
 (() => {
+  const isEn = ${lang === 'en' ? 'true' : 'false'}
+  // Live fetch latest public release from illli-studio/v2d/releases
+  fetch('${RELEASES_API}')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((rel) => {
+      if (!rel || !rel.tag_name) return
+      const tagEl = document.getElementById('rel-tag')
+      if (tagEl) tagEl.textContent = rel.tag_name
+      const assets = Array.isArray(rel.assets) ? rel.assets : []
+      const winSetup = assets.find((a) => /setup.*\\.exe$/i.test(a.name))
+      const winPort = assets.find((a) => /portable.*\\.exe$/i.test(a.name))
+      const macDmg = assets.find((a) => /\\.dmg$/i.test(a.name))
+      const winBox = document.getElementById('dl-win-actions')
+      if (winBox && (winSetup || winPort)) {
+        winBox.innerHTML = ''
+        if (winSetup) winBox.innerHTML += \`<a class="btn btn-primary btn-sm" href="\${winSetup.browser_download_url}">\${isEn ? 'Windows Installer (.exe)' : '下载安装版 (.exe)'}</a>\`
+        if (winPort) winBox.innerHTML += \`<a class="btn btn-sm" href="\${winPort.browser_download_url}">\${isEn ? 'Portable (.exe)' : '绿色便携版 (.exe)'}</a>\`
+      }
+      const macBox = document.getElementById('dl-mac-actions')
+      if (macBox && macDmg) {
+        macBox.innerHTML = \`<a class="btn btn-primary btn-sm" href="\${macDmg.browser_download_url}">\${isEn ? 'macOS Apple Silicon (.dmg)' : '下载 macOS (.dmg)'}</a>\`
+      }
+    })
+    .catch(() => {})
+
   // Interactive Hero Phone Card Deck
   const cards = ${JSON.stringify(stageCards)}
   const grid = document.getElementById('ps-grid')
@@ -1218,7 +1172,7 @@ ${blog.length ? `<section class="sec">
     lang, title: t.homeTitle, description: t.homeDesc, activeNav: 'home', routeSuffix: '/', bodyHtml: homeBody, extraScript: homeScript,
   }))
 
-  // 2. Marketplace Index
+  // 2. Marketplace Index (Clean, no per-card download buttons!)
   const pluginsBody = `
 <section class="sec" style="padding-top:36px">
   <div class="wrap">
@@ -1306,22 +1260,20 @@ ${blog.length ? `<section class="sec">
           </div>
           <div class="pc-sub">ID: <code>${esc(p.id)}</code> · ${esc(p.author)} ${p.homepage ? `· <a href="${esc(p.homepage)}" target="_blank" rel="noopener">${esc(t.officialSite)}</a>` : ''}</div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-primary" href="/downloads/${esc(p.id)}.v2dplugin" download="${esc(p.id)}.v2dplugin">${esc(t.cardDownload)}</a>
-          <button class="btn" type="button" data-copy="${esc(p.downloadUrl)}">${esc(t.copyInstallUrl)}</button>
-        </div>
       </div>
-      <p style="margin-top:18px;font-size:15px;color:#2b2e3d">${esc(desc)}</p>
+      <p style="margin-top:16px;font-size:15px;color:#2b2e3d">${esc(desc)}</p>
       <div class="chips" style="margin-top:12px">${(tags || []).map((x) => `<span class="chip"># ${esc(x)}</span>`).join('')}</div>
+      <div style="margin-top:18px;padding:12px 16px;border-radius:12px;background:var(--brand-soft);font-size:13.8px;color:var(--ink)">
+        ${t.detailInstallBanner(esc(p.name))}
+      </div>
     </div>
 
     <div class="card prose" style="margin-top:16px">
       <h2 style="margin-top:0">${esc(t.detailActionsTitle((m.actions || []).length))}</h2>
       <div class="table-wrap"><table><thead><tr><th>${esc(t.thLabel)}</th><th>${esc(t.thId)}</th><th>${esc(t.thWhen)}</th><th>${esc(t.thExec)}</th></tr></thead><tbody>${actionsRows}</tbody></table></div>
-      <h2>${esc(t.detailInstallTitle)}</h2>
-      <ol><li>${t.detailInstall1(esc(p.name))}</li><li>${t.detailInstall2}</li></ol>
       <details style="margin-top:16px">
         <summary style="cursor:pointer;font-weight:650;font-size:14px">${esc(t.viewSource)}</summary>
+        <p style="margin-top:10px;font-size:13px"><a href="/downloads/${esc(p.id)}.v2dplugin" download="${esc(p.id)}.v2dplugin">${esc(t.dlRawLink)} ↗</a></p>
         <pre class="code-block"><code>${esc(JSON.stringify(m, null, 2))}</code></pre>
       </details>
     </div>
@@ -1333,41 +1285,73 @@ ${blog.length ? `<section class="sec">
     }))
   }
 
-  // 4. AI-Native /create/ Page (Zero manual forms — Copy Prompt for AI Agent + Paste Validator & Export!)
-  const quickApps = lang === 'en'
-    ? ['Notion', 'VS Code', 'Figma', 'Spotify', 'CapCut', 'Discord']
-    : ['Notion', 'VS Code', '剪映', 'Figma', '网易云音乐', '钉钉']
+  // 4. Pure, Crisp AI Agent Plugin Handbook (/create/) — Zero forms, pure spec + copyable AI prompt!
+  const promptLocal = lang === 'en'
+    ? `Create a v2d (声控台) plugin for "<App Name>" and install it directly on my computer.
+
+1. Read the official plugin specification at:
+   ${SITE_ORIGIN}/plugin-spec.md
+   (Overview: ${SITE_ORIGIN}/llms.txt)
+2. Design a clean schemaVersion: 2 plugin JSON with:
+   - An appropriate Emoji icon (e.g. "📝", "🎬", "🎵") and soft iconBg
+   - Accurate detect.windowPatterns & exePaths for "<App Name>"
+   - 4 to 6 genuinely useful mobile remote buttons (focus, hotkey, send_text, or ui: "compose")
+3. Save the file directly into my local v2d plugins directory:
+   - Windows: %APPDATA%\\dev.v2d.desktop\\plugins\\<id>\\plugin.json
+   - macOS: ~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json
+4. Tell me once saved so I can click "Scan" in v2d Desktop to activate it immediately.`
+    : `请帮我为「<软件名，例如 Notion / 剪映 / Figma>」制作一个声控台 (v2d) 插件，并直接保存到我电脑的软件插件目录中。
+
+1. 先读取官方插件规范：
+   ${SITE_ORIGIN}/plugin-spec.md
+   （索引概览：${SITE_ORIGIN}/llms.txt）
+2. 按 schemaVersion: 2 生成一份干净的 plugin.json：
+   - 图标直接选一个贴切的 Emoji（如 "📝"、"🎬"、"🎵"）配柔和 iconBg
+   - 写准该软件的 detect.windowPatterns 与常见 exePaths
+   - 设计 4~6 个高频好用的手机控制按键（支持 focus、hotkey、send_text、ui: "compose"）
+3. 直接把文件写入本机声控台插件目录：
+   - Windows：%APPDATA%\\dev.v2d.desktop\\plugins\\<id>\\plugin.json
+   - macOS：~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json
+4. 写完告诉我，我在桌面端「应用插件」点一下「扫描本机」即可立即使用并同步到手机。`
+
+  const promptPr = lang === 'en'
+    ? `Build a v2d (声控台) plugin for "<App Name>" and submit a Pull Request to the official marketplace.
+
+1. Read ${SITE_ORIGIN}/plugin-spec.md and ${SITE_ORIGIN}/llms.txt.
+2. Clone/fork https://github.com/${SITE_REPO}.
+3. Create plugins/<id>/plugin.json (schemaVersion: 2) with Emoji icon or icon.svg, accurate detect rules, 4–6 practical buttons, and both description (ZH) & descriptionEn (EN).
+4. Run \`npm run build\` to validate the schema and regenerate registry.json + plugins/dist/<id>.v2dplugin.
+5. Open a Pull Request to main.`
+    : `请帮我为「<软件名>」制作一个声控台 (v2d) 插件，并提交 Pull Request 贡献到官方插件广场。
+
+1. 先读取规范：${SITE_ORIGIN}/plugin-spec.md 与 ${SITE_ORIGIN}/llms.txt。
+2. 克隆或 Fork 仓库 https://github.com/${SITE_REPO}。
+3. 在 plugins/<id>/ 下创建 plugin.json（schemaVersion: 2），选好 Emoji 图标（或放 icon.svg），补齐窗口识别规则、4~6 个高频按键及中英文简介（description / descriptionEn）。
+4. 运行 \`npm run build\` 自动校验并更新 registry.json 与 plugins/dist/<id>.v2dplugin。
+5. 提交 Pull Request 到 main 分支。`
 
   const createBody = `
 <section class="sec" style="padding-top:30px">
-  <div class="wrap">
+  <div class="wrap" style="max-width:920px">
     <div class="ai-hero">
       <div class="hero-kicker"><span class="hero-dot"></span>${esc(t.createBadge)}</div>
       <h1>${t.createH1}</h1>
       <p>${t.createLead}</p>
     </div>
 
-    <div class="card prompt-shell">
-      <div>
-        <label for="ai-app-name" style="display:block;font-size:13px;font-weight:660;color:var(--ink2);margin-bottom:8px">${esc(t.appInputLabel)}</label>
-        <div class="app-quick-row">
-          <input id="ai-app-name" type="text" placeholder="${esc(t.appInputPh)}">
-          ${quickApps.map((a) => `<button type="button" class="btn btn-sm" data-app="${esc(a)}">${esc(a)}</button>`).join('')}
-        </div>
-      </div>
-
+    <div class="card" style="display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <div class="mode-tabs" role="tablist">
-          <button type="button" class="mode-btn active" data-mode="self">${esc(t.modeSelf)}</button>
+          <button type="button" class="mode-btn active" data-mode="local">${esc(t.modeLocal)}</button>
           <button type="button" class="mode-btn" data-mode="pr">${esc(t.modePr)}</button>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="copy-ai-prompt">${esc(t.btnCopyPrompt)}</button>
       </div>
 
-      <div class="prompt-box" id="ai-prompt-out"></div>
+      <div class="prompt-box" id="ai-prompt-out">${esc(promptLocal)}</div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line)">
-        <span style="font-size:12.5px;color:var(--ink2)"><strong>${esc(t.specLinksTitle)}：</strong></span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)">
+        <span style="font-size:13px;color:var(--ink2)"><strong>${esc(t.specLinksTitle)}：</strong></span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn btn-sm" href="/llms.txt" target="_blank">llms.txt ↗</a>
           <a class="btn btn-sm" href="/plugin-spec.md" target="_blank">plugin-spec.md ↗</a>
@@ -1376,44 +1360,34 @@ ${blog.length ? `<section class="sec">
       </div>
     </div>
 
-    <div class="card" style="margin-top:18px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-        <div>
-          <h2 style="font-size:18px;font-weight:760">${esc(t.pasteTitle)}</h2>
-          <p style="font-size:13.5px;color:var(--ink2);margin-top:2px">${esc(t.pasteSub)}</p>
-        </div>
-        <span class="badge" id="val-status">${esc(t.pvWaiting)}</span>
-      </div>
-
-      <div class="validate-grid">
-        <textarea id="ai-json-in" class="paste-area" placeholder="${esc(t.pastePh)}"></textarea>
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <div class="phone-stage" style="box-shadow:none;border:1px solid var(--line)">
-            <div class="ps-top">
-              <div class="ps-title"><span id="val-icon">⚡</span> <span id="val-name">Plugin</span></div>
-              <span class="ps-pill">● Ready</span>
-            </div>
-            <div class="ps-grid" id="val-grid"></div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn btn-primary btn-sm" id="val-download" disabled>${esc(t.btnExportPkg)}</button>
-            <a class="btn btn-sm" href="https://github.com/${SITE_REPO}/issues/new?template=plugin-submission.yml" target="_blank" rel="noopener">${esc(t.btnSubmitIssue)}</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card prose" style="margin-top:18px">
-      <h2 style="margin-top:0">${esc(t.specRefTitle)}</h2>
-      <p>${esc(t.specRefSub)} <a href="/plugin-spec.md" target="_blank">plugin-spec.md ↗</a></p>
+    <div class="card prose" style="margin-top:16px">
+      <h2 style="margin-top:0">${esc(t.localDirTitle)}</h2>
+      <p>${t.localDirSub}</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Field / Primitive</th><th>Options</th></tr></thead>
+          <thead><tr><th>OS</th><th>Plugin Path</th></tr></thead>
           <tbody>
-            <tr><td><code>icon</code></td><td>Emoji (e.g. <code>"🎬"</code>, <code>"📝"</code>) or <code>data:image/svg+xml;base64,...</code> or <code>icon.svg</code></td></tr>
+            <tr><td><strong>Windows</strong></td><td><code>%APPDATA%\\dev.v2d.desktop\\plugins\\&lt;id&gt;\\plugin.json</code></td></tr>
+            <tr><td><strong>macOS</strong></td><td><code>~/Library/Application Support/dev.v2d.desktop/plugins/&lt;id&gt;/plugin.json</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>${esc(t.contribTitle)}</h2>
+      <ol>
+        ${t.contribSteps.map((s) => `<li>${s}</li>`).join('')}
+      </ol>
+
+      <h2>${esc(t.specRefTitle)}</h2>
+      <p>${t.specRefSub}</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>Values</th></tr></thead>
+          <tbody>
+            <tr><td><code>icon</code></td><td>Emoji (<code>"🎬"</code>, <code>"📝"</code>, <code>"🎵"</code>) · <code>icon.svg</code> · <code>data:image/...</code></td></tr>
             <tr><td><code>exec.type</code></td><td><code>focus</code> · <code>hotkey</code> (<code>chord</code>) · <code>send_text</code> (<code>text</code>) · <code>uia</code> (<code>target</code>) · <code>reset</code></td></tr>
             <tr><td><code>when</code></td><td><code>always</code> · <code>stopped</code> · <code>running</code> · <code>waiting_approval</code> · <code>running_or_wait</code></td></tr>
-            <tr><td><code>ui</code></td><td>Set <code>"compose"</code> on a <code>send_text</code> action to pop up the mobile keyboard input sheet</td></tr>
+            <tr><td><code>ui</code></td><td><code>"compose"</code> (opens mobile keyboard input sheet on tap)</td></tr>
           </tbody>
         </table>
       </div>
@@ -1423,124 +1397,21 @@ ${blog.length ? `<section class="sec">
 
   const createScript = `<script>
 (() => {
-  const isEn = ${lang === 'en' ? 'true' : 'false'}
-  let mode = 'self'
-  const appInput = document.getElementById('ai-app-name')
-  const promptOut = document.getElementById('ai-prompt-out')
+  const prompts = { local: ${JSON.stringify(promptLocal)}, pr: ${JSON.stringify(promptPr)} }
+  const out = document.getElementById('ai-prompt-out')
   const copyBtn = document.getElementById('copy-ai-prompt')
-
-  function buildPrompt() {
-    const app = (appInput.value || '').trim() || (isEn ? '<App Name, e.g. Notion>' : '<软件名，例如 Notion>')
-    if (isEn) {
-      if (mode === 'pr') {
-        return \`Please build and submit a v2d (声控台) plugin for "\${app}".
-
-1. First fetch and read the exact specification at:
-   ${SITE_ORIGIN}/llms.txt
-   ${SITE_ORIGIN}/plugin-spec.md
-2. Clone https://github.com/${SITE_REPO} (or work in my fork).
-3. Create \`plugins/<id>/plugin.json\` following \`schemaVersion: 2\`:
-   - Pick an appropriate Emoji \`icon\` and \`iconBg\` (or add \`icon.svg\`).
-   - Fill accurate \`detect.windowPatterns\` and \`detect.exePaths\` for "\${app}".
-   - Design 4–6 genuinely useful mobile remote buttons using \`focus\`, \`hotkey\`, \`send_text\`, or \`ui: "compose"\`.
-   - Include both Chinese \`description\` and English \`descriptionEn\`.
-4. Run \`npm run build\` to validate the plugin and regenerate \`registry.json\` + \`plugins/dist/<id>.v2dplugin\`.
-5. Open a Pull Request to \`main\`.\`
-      }
-      return \`Please generate a ready-to-import v2d (声控台) plugin JSON (\`.v2dplugin\`) for "\${app}".
-
-First read the official schema at: ${SITE_ORIGIN}/plugin-spec.md (or ${SITE_ORIGIN}/llms.txt).
-
-Requirements:
-- Use \`"schemaVersion": 2\` and a lowercase \`id\`.
-- Set an appropriate Emoji \`icon\` (e.g. "📝", "🎬", "🎵") and matching soft \`iconBg\`.
-- Include accurate \`detect.windowPatterns\` and 4–6 practical buttons (\`focus\`, \`hotkey\`, \`send_text\`, and optionally \`ui: "compose"\` for typing text from phone).
-- Output ONLY a single valid JSON block so I can paste it directly into ${SITE_ORIGIN}/create/ and download the \`.v2dplugin\` file.\`
-    } else {
-      if (mode === 'pr') {
-        return \`请帮我为「\${app}」制作一个声控台 (v2d) 插件并准备提交 PR 上架插件广场。
-
-1. 先读取官方插件规范：
-   ${SITE_ORIGIN}/llms.txt
-   ${SITE_ORIGIN}/plugin-spec.md
-2. 在仓库 https://github.com/${SITE_REPO} 的 \`plugins/<id>/\` 下创建 \`plugin.json\`（\`schemaVersion: 2\`）：
-   - 图标直接选用贴切的 Emoji（如 "📝"、"🎬"、"🎵"）配合柔和 \`iconBg\`，或放一个 \`icon.svg\`。
-   - 补齐「\${app}」准确的窗口识别关键字 \`detect.windowPatterns\` 与常见安装路径 \`exePaths\`。
-   - 设计 4~6 个高频好用的手机按键（使用 \`focus\`、\`hotkey\`、\`send_text\` 或带 \`ui: "compose"\` 的弹窗输入）。
-   - 同时填写中文 \`description\` 与英文 \`descriptionEn\`。
-3. 运行 \`npm run build\` 校验格式并生成 \`registry.json\` 与 \`plugins/dist/<id>.v2dplugin\`。
-4. 提交 Pull Request 到 \`main\` 分支。\`
-      }
-      return \`请帮我为「\${app}」生成一个可直接导入声控台 (v2d) 的声明式插件 JSON（.v2dplugin）。
-
-请严格遵循官方规范：${SITE_ORIGIN}/plugin-spec.md（也可直接读 ${SITE_ORIGIN}/llms.txt）。
-
-要求：
-- 使用 \`"schemaVersion": 2\`，\`id\` 为全小写英文短横线格式。
-- 使用一个贴切的 Emoji 作为 \`icon\`（如 "📝"、"🎬"、"🎵"），并配一个好看的 \`iconBg\`。
-- 写好「\${app}」的 \`detect.windowPatterns\` 以及 4~6 个最实用的手机端按键（支持 \`focus\`、\`hotkey\`、\`send_text\`、\`ui: "compose"\`）。
-- 只输出一段合法、完整的 JSON 代码块，方便我直接粘贴到 ${SITE_ORIGIN}/create/ 校验并导出 .v2dplugin 导入桌面端。\`
-    }
-  }
-
-  function refreshPrompt() { promptOut.textContent = buildPrompt() }
-  appInput.addEventListener('input', refreshPrompt)
-  document.querySelectorAll('[data-app]').forEach((b) => b.addEventListener('click', () => {
-    appInput.value = b.dataset.app || ''
-    refreshPrompt()
-  }))
+  let active = 'local'
   document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.mode-btn').forEach((x) => x.classList.remove('active'))
     b.classList.add('active')
-    mode = b.dataset.mode || 'self'
-    refreshPrompt()
+    active = b.dataset.mode || 'local'
+    out.textContent = prompts[active]
   }))
   copyBtn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(promptOut.textContent || '') } catch {}
+    try { await navigator.clipboard.writeText(prompts[active]) } catch {}
     const old = copyBtn.textContent
     copyBtn.textContent = '${esc(t.copied)}'
     setTimeout(() => { copyBtn.textContent = old }, 1500)
-  })
-  refreshPrompt()
-
-  // Paste & Validate AI JSON -> Export .v2dplugin
-  const jsonIn = document.getElementById('ai-json-in')
-  const valStatus = document.getElementById('val-status')
-  const valIcon = document.getElementById('val-icon')
-  const valName = document.getElementById('val-name')
-  const valGrid = document.getElementById('val-grid')
-  const valDl = document.getElementById('val-download')
-  let validObj = null
-
-  jsonIn.addEventListener('input', () => {
-    const raw = (jsonIn.value || '').trim().replace(/^\\\`\\\`\\\`(?:json)?\\s*/i, '').replace(/\\s*\\\`\\\`\\\`$/, '')
-    if (!raw) {
-      validObj = null; valDl.disabled = true
-      valStatus.className = 'badge'; valStatus.textContent = '${esc(t.pvWaiting)}'
-      valGrid.innerHTML = ''; return
-    }
-    try {
-      const obj = JSON.parse(raw)
-      const ok = obj && typeof obj.id === 'string' && /^[a-z0-9][a-z0-9-_]{0,48}$/.test(obj.id) && typeof obj.name === 'string' && obj.name.trim() && Array.isArray(obj.actions) && obj.actions.length > 0
-      if (!ok) throw new Error('invalid')
-      validObj = obj; valDl.disabled = false
-      valStatus.className = 'badge badge-green'; valStatus.textContent = '${esc(t.pvOk)}'
-      valName.textContent = obj.name
-      valIcon.textContent = (obj.icon && !obj.icon.startsWith('data:') && !obj.icon.startsWith('<svg')) ? obj.icon : '⚡'
-      valGrid.innerHTML = obj.actions.slice(0, 6).map((a) => \`<div class="ps-tile \${a.kind || 'secondary'}"><strong>\${a.label || a.id}</strong>\${a.hint ? '<span>' + a.hint + '</span>' : ''}</div>\`).join('')
-    } catch {
-      validObj = null; valDl.disabled = true
-      valStatus.className = 'badge badge-err'; valStatus.textContent = '${esc(t.pvErr)}'
-    }
-  })
-
-  valDl.addEventListener('click', () => {
-    if (!validObj) return
-    const blob = new Blob([JSON.stringify(validObj, null, 2) + '\\n'], { type: 'application/json;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url; a.download = validObj.id + '.v2dplugin'
-    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url)
   })
 })()
 </script>`
@@ -1662,10 +1533,9 @@ const docsEn = loadMarkdownCollection(path.join(ROOT, 'content', 'docs-en'), '/e
 const blogZh = loadMarkdownCollection(path.join(ROOT, 'content', 'blog'), '/zh', true)
 const blogEn = loadMarkdownCollection(path.join(ROOT, 'content', 'blog-en'), '/en', true)
 
-// Auto-language-detecting clean top-level routes (zero 404s on /create/, /plugins/, /docs/, /blog/)
 writeLangRedirectStub('index.html', '/', 'v2d — 声控台')
 writeLangRedirectStub('plugins/index.html', '/plugins/', 'Plugin Marketplace')
-writeLangRedirectStub('create/index.html', '/create/', 'AI Plugin Builder')
+writeLangRedirectStub('create/index.html', '/create/', 'AI Plugin Guide')
 writeLangRedirectStub('docs/index.html', '/docs/', 'Documentation')
 writeLangRedirectStub('blog/index.html', '/blog/', 'Blog')
 for (const p of registry.plugins) {
@@ -1677,4 +1547,4 @@ buildLangSite('en', registry, docsEn, blogEn)
 buildMachineSpecs(registry)
 buildCloudflareMeta(registry, docsZh, docsEn, blogZh, blogEn)
 
-console.log(`Built flagship v2d site: ${registry.plugins.length} plugins, ${docsEn.length}/${docsZh.length} docs, ${blogEn.length}/${blogZh.length} blog posts, llms.txt & plugin-spec.md -> ${DIST_DIR}`)
+console.log(`Built product site: ${registry.plugins.length} plugins, ${docsEn.length}/${docsZh.length} docs, ${blogEn.length}/${blogZh.length} blog posts -> ${DIST_DIR}`)

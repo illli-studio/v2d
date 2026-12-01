@@ -1,78 +1,109 @@
 <p align="center">
-  <img src="public/assets/logo.png" width="88" alt="声控台 Logo" />
+  <img src="public/assets/logo.png" width="88" alt="v2d 声控台" />
 </p>
 
-<h1 align="center">声控台 (v2d) — 官网与开放插件广场</h1>
+<h1 align="center">v2d 声控台</h1>
+
+<p align="center">
+  <strong>把手机变成电脑的局域网低延迟无线麦克风与可滑动桌面控制卡。</strong>
+</p>
 
 <p align="center">
   <a href="README.md">English</a> · 简体中文
 </p>
 
 <p align="center">
-  <a href="https://v2d.illli.cc"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-v2d.illli.cc-554AF5?style=flat-square" alt="官网" /></a>
-  <a href="https://v2d.illli.cc/plugins/"><img src="https://img.shields.io/badge/%E6%8F%92%E4%BB%B6%E5%B9%BF%E5%9C%BA-7%20%E6%AC%BE%E6%8F%92%E4%BB%B6-167C2C?style=flat-square" alt="插件广场" /></a>
-  <a href="https://v2d.illli.cc/create/"><img src="https://img.shields.io/badge/AI%20%E5%88%B6%E4%BD%9C-%E5%A4%8D%E5%88%B6%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%BB%99%20AI-141522?style=flat-square" alt="AI 制作插件" /></a>
-  <a href="https://v2d.illli.cc/llms.txt"><img src="https://img.shields.io/badge/AI%20%E8%A7%84%E8%8C%83-llms.txt-6366F1?style=flat-square" alt="llms.txt" /></a>
-</p>
-
-<p align="center">
-  把手机变成电脑的低延迟局域网无线麦克风与可滑动声控中枢。<br />
-  客户端零硬编码 —— 插件托管于官网广场，一键安装，或直接交给你的 AI Agent 自动生成。
+  <a href="https://v2d.illli.cc"><img src="https://img.shields.io/badge/官网-v2d.illli.cc-554AF5?style=flat-square" alt="官网" /></a>
+  <a href="https://github.com/illli-studio/v2d/releases/latest"><img src="https://img.shields.io/github/v/release/illli-studio/v2d?style=flat-square&color=167C2C&label=下载客户端" alt="下载客户端" /></a>
+  <a href="https://v2d.illli.cc/plugins/"><img src="https://img.shields.io/badge/插件广场-7%20个官方插件-6366F1?style=flat-square" alt="插件广场" /></a>
+  <a href="https://v2d.illli.cc/create/"><img src="https://img.shields.io/badge/AI%20插件说明书-llms.txt-141522?style=flat-square" alt="AI 插件说明书" /></a>
 </p>
 
 ---
 
-## 核心特色
+## 什么是 v2d 声控台？
 
-- **开放插件广场** —— 在桌面端或 [v2d.illli.cc/plugins](https://v2d.illli.cc/plugins/) 浏览插件，点一下即可安装并自动同步至微信小程序，无需更新客户端。
-- **AI-Native 制作体验** —— 人类不需要手写 JSON 或填繁琐表单。打开 [v2d.illli.cc/create](https://v2d.illli.cc/create/) 一键复制提示词（配套 [`llms.txt`](https://v2d.illli.cc/llms.txt) 与 [`plugin-spec.md`](https://v2d.illli.cc/plugin-spec.md)）发给 Cursor、Claude Code、ChatGPT 或 Codex，10 秒生成 `.v2dplugin` 或自动提 PR 上架。
-- **Emoji 或矢量图标皆可** —— 支持 Emoji（如 `🎬`、`📊`、`🎵`）或 SVG/PNG，打包为单个便携 `.v2dplugin` 文件，离线也能随手分享。
-- **纯声明式、透明安全** —— 仅包含安全的桌面原语（`focus`、`hotkey`、`send_text`、`compose`、`uia`、`reset`），不含任何黑盒脚本。
-- **中英双语 & 边缘加速** —— 官网自动根据浏览器语言切换中/英文（`/zh/` 与 `/en/`），零依赖构建，Cloudflare Pages 全球分发。
+**v2d 声控台**由轻量级桌面端（**Windows / macOS**）与 **微信小程序** 组成，通过局域网 Wi-Fi 直连——不经云端中转、无需数据线、扫码即用：
+
+- **局域网低延迟无线麦** — 将手机收音以 48 kHz PCM 实时送入电脑虚拟麦克风（Windows 支持 `VB-Cable`，macOS 内置 `V2DMicrophone` CoreAudio 驱动），任意软件、会议或 AI 语音模式即插即用。
+- **手机端滑动控制卡** — 扫码配对后，在手机上一键触发电脑快捷键、远程审批 AI Agent、控制直播推流、PPT 翻页或音乐播放。
+- **完全开放的声明式插件生态** — 所有应用联动都由单个安全 JSON 清单（`schemaVersion: 2`）描述。在桌面端插件广场一键安装，无需更新客户端即可自动同步到手机。
+- **AI 原生插件制作** — 无需人工手写配置。把 [AI 插件说明书](https://v2d.illli.cc/zh/create/)（或 [`llms.txt`](https://v2d.illli.cc/llms.txt)）发给 Cursor、Claude Code、Codex 或 ChatGPT，AI 可直接把插件写入你的本机插件目录，或提交 PR 共享给所有用户。
 
 ---
 
-## 已收录插件
+## 下载客户端
 
-| 插件 | 分类 | Hook 联动 | 单文件下载 |
+前往 [**GitHub Releases**](https://github.com/illli-studio/v2d/releases/latest) 或 [**官方网站**](https://v2d.illli.cc/zh/#download) 获取最新安装包：
+
+| 平台 | 安装包 | 说明 |
+| --- | --- | --- |
+| **Windows 10 / 11 (x64)** | `v2d-*-windows-x64-setup.exe` / `portable.exe` | 标准安装程序或免安装便携版 |
+| **macOS (Apple Silicon)** | `v2d-*-macos-arm64.dmg` | 内置 `V2DMicrophone` 虚拟麦克风驱动 |
+
+### 三步上手
+
+1. 下载并打开 Windows / macOS 版 **v2d 声控台**。
+2. 确保手机与电脑处于 **同一 Wi-Fi 局域网**，使用微信小程序扫码即可完成配对。
+3. 在桌面端打开 **应用插件 → 插件广场** 一键安装常用插件，手机端卡片自动出现。
+
+---
+
+## 官方插件广场
+
+以下插件均可在 **v2d 桌面端 → 应用插件 → 插件广场** 内直接一键安装，无需手动下载文件。
+
+| 插件 | 分类 | Hook 实时状态 | 详情 |
 | --- | --- | :---: | --- |
-| **ChatGPT** | AI 助手 | 支持 | [chatgpt.v2dplugin](https://v2d.illli.cc/downloads/chatgpt.v2dplugin) |
-| **WorkBuddy** | AI 助手 | 支持 | [workbuddy.v2dplugin](https://v2d.illli.cc/downloads/workbuddy.v2dplugin) |
-| **Claude Code** | AI 助手 | 支持 | [claude-code.v2dplugin](https://v2d.illli.cc/downloads/claude-code.v2dplugin) |
-| **Cursor** | AI 助手 | 支持 | [cursor.v2dplugin](https://v2d.illli.cc/downloads/cursor.v2dplugin) |
-| 🎬 **OBS Studio** | 影音直播 | — | [obs-studio.v2dplugin](https://v2d.illli.cc/downloads/obs-studio.v2dplugin) |
-| 📊 **PPT 演示遥控** | 办公演示 | — | [powerpoint.v2dplugin](https://v2d.illli.cc/downloads/powerpoint.v2dplugin) |
-| 🎵 **音乐遥控** | 影音直播 | — | [music-remote.v2dplugin](https://v2d.illli.cc/downloads/music-remote.v2dplugin) |
+| **ChatGPT** | AI 助手 | 支持 | [查看说明](https://v2d.illli.cc/zh/plugins/chatgpt/) |
+| **WorkBuddy** | AI 助手 | 支持 | [查看说明](https://v2d.illli.cc/zh/plugins/workbuddy/) |
+| **Claude Code** | AI 助手 | 支持 | [查看说明](https://v2d.illli.cc/zh/plugins/claude-code/) |
+| **Cursor** | AI 助手 | 支持 | [查看说明](https://v2d.illli.cc/zh/plugins/cursor/) |
+| 🎬 **OBS Studio** | 影音直播 | — | [查看说明](https://v2d.illli.cc/zh/plugins/obs-studio/) |
+| 📊 **PPT 演示遥控** | 办公演示 | — | [查看说明](https://v2d.illli.cc/zh/plugins/powerpoint/) |
+| 🎵 **音乐遥控** | 影音直播 | — | [查看说明](https://v2d.illli.cc/zh/plugins/music-remote/) |
 
-开放接口地址：
+---
+
+## 让 AI 帮你写插件与贡献生态
+
+打开 [**AI 插件制作说明书**](https://v2d.illli.cc/zh/create/)，复制提示词发给任意 AI Agent（Cursor / Claude Code / Codex / ChatGPT 等）：
+
+- **本机直接生成立即可用** — 让 AI 直接写入本机插件目录，随后在软件「应用插件」页点击 **刷新/扫描** 即可生效：
+  - **Windows**：`%APPDATA%\dev.v2d.desktop\plugins\<id>\plugin.json`
+  - **macOS**：`~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json`
+- **提交到官方插件广场** — 欢迎提交社区插件，让所有 v2d 用户在软件内一键安装：
+  1. Fork 本仓库，新增 `plugins/<id>/plugin.json`（图标可直接用 Emoji，或在同目录放 `icon.svg`）。
+  2. 运行 `npm run build`（Node.js 18+，零依赖）完成校验并更新 `registry.json`。
+  3. 向 `main` 分支提交 Pull Request。
+
+### 机器可读接口（供软件与 AI Agent 调用）
+
 - **插件广场索引**：`https://v2d.illli.cc/registry.json`
-- **AI Agent 规范**：`https://v2d.illli.cc/llms.txt` 与 `https://v2d.illli.cc/plugin-spec.md`
+- **完整插件规范**：`https://v2d.illli.cc/plugin-spec.md`
+- **AI Agent 入口**：`https://v2d.illli.cc/llms.txt`
 
 ---
 
-## 让 AI Agent 帮你制作并投稿插件
+## 仓库目录结构
 
-1. 打开 [v2d.illli.cc/create](https://v2d.illli.cc/create/)，输入你想控制的软件名，点击 **「一键复制给 AI」**。
-2. 粘贴发给 **Cursor / Claude Code / ChatGPT / Codex**。
-3. 把 AI 回复的 JSON 粘贴回页面即可校验并下载 `.v2dplugin` 立即自用；或让 AI Coding Agent 运行 `npm run build` 并提交 PR 到 `illli-studio/v2d`。
-
----
-
-## 本地构建与 Cloudflare Pages 部署
-
-零第三方 npm 依赖（Node.js 18+）：
-
-```bash
-npm run build
+```text
+plugins/<id>/plugin.json   # 官方与社区声明式插件清单
+content/docs/              # 中英双语产品与插件文档 (en / zh)
+content/blog/              # 中英双语更新日志与教程 (en / zh)
+scripts/build.mjs          # 零依赖构建脚本（生成官网 dist 与 registry.json）
 ```
 
-Cloudflare Pages 配置：
-- **构建命令**：`npm run build`
-- **输出目录**：`dist`
-- **绑定域名**：`v2d.illli.cc`
+---
+
+## 文档与反馈
+
+- 官方网站：[v2d.illli.cc](https://v2d.illli.cc)
+- 使用文档：[v2d.illli.cc/zh/docs/](https://v2d.illli.cc/zh/docs/)
+- 问题反馈与插件许愿：[GitHub Issues](https://github.com/illli-studio/v2d/issues)
 
 ---
 
 ## 开源协议
 
-MIT © [illli-studio](https://github.com/illli-studio)
+本仓库中的插件清单、文档与网站资源基于 **MIT License** 开源 © [illli-studio](https://github.com/illli-studio)。
