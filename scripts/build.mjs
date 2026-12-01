@@ -669,10 +669,10 @@ a:hover { text-decoration: underline; }
     linear-gradient(180deg, #c3beff 0%, #dfdcff 24%, #f2f0fc 54%, #faf9f6 100%);
 }
 .v2d-particles {
-  position: absolute; top: 52px; right: max(-60px, calc(50% - 710px));
-  width: 700px; height: 400px; pointer-events: none; z-index: 1;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  position: absolute; top: 56px; right: max(-120px, calc(50% - 760px));
+  width: 640px; height: 400px; pointer-events: none; z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
 }
 .v2d-hero-inner { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 .v2d-hero-copy { max-width: 640px; padding: 28px 0 64px; }
