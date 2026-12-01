@@ -45,15 +45,31 @@ const I18N = {
     ctaPlugins: (n) => `浏览插件 (${n})`,
     ctaCreate: 'AI 制作插件说明',
     stageMic: '轻触说话 · 局域网直连 48 kHz',
-    dlTitle: '下载声控台客户端',
-    dlSub: '安装包由官方 Release 自动构建发布，支持 Windows 与 macOS；手机端直接在微信搜索/打开小程序扫码配对。',
+    dlTitle: '下载与安装声控台',
+    dlSub: '自动同步官方最新正式版安装包，内建 SHA-256 校验与软件内一键自动更新，支持 Windows 与 macOS。',
     dlWinTitle: 'Windows 客户端',
-    dlWinDesc: '支持 Windows 10 / 11（64 位），提供标准安装版与绿色免安装单文件版。',
+    dlWinDesc: '适用于 Windows 10 / 11（64 位），标准安装向导，自动创建桌面/开始菜单快捷方式，支持开机自启与应用内自动更新。',
     dlMacTitle: 'macOS 客户端',
-    dlMacDesc: '支持 Apple Silicon Mac，安装包内置虚拟麦克风驱动，引导式一键配置。',
-    dlBtnWin: '前往下载 Windows 版',
-    dlBtnMac: '前往下载 macOS 版',
-    dlAllReleases: '查看所有历史版本 →',
+    dlMacDesc: '适用于 Apple Silicon Mac，标准 DMG 安装镜像，内置 V2DMicrophone 虚拟麦克风驱动与引导配置。',
+    dlBtnWin: '下载 Windows 安装包 (.exe)',
+    dlBtnMac: '下载 macOS 安装镜像 (.dmg)',
+    dlAllReleases: '历史版本与更新日志 →',
+    dlNotesToggle: '查看本版更新说明与校验信息',
+    dlAutoUpdateTip: '已安装用户无需重复来官网下载，在软件「设置 → 版本与自动更新」内即可一键校验并自动升级。',
+    installTitle: '安装与快速上手步骤',
+    installWinTab: 'Windows 安装步骤',
+    installMacTab: 'macOS 安装步骤',
+    installWinSteps: [
+      ['01', '运行安装向导', '双击下载的 v2d-*-windows-x64-setup.exe，按中文引导完成安装（无需管理员权限，支持系统卸载与后续自动更新）。'],
+      ['02', '连接虚拟麦克风', '首次使用无线麦时，如电脑尚未装虚拟声卡，可安装免费 VB-Cable，在声控台写入设备选 CABLE Input、目标软件选 CABLE Output。'],
+      ['03', '扫码连手机 & 装插件', '电脑与手机连入同一 Wi-Fi，用微信小程序扫桌面二维码即连；进入「应用插件 → 插件广场」一键安装所需应用卡片。'],
+    ],
+    installMacSteps: [
+      ['01', '拖入应用程序', '双击打开下载的 v2d-*-macos-arm64.dmg，将「声控台.app」拖入 Applications（应用程序）文件夹。'],
+      ['02', '一键装内置驱动', '首次打开后按界面引导一键安装内置 V2DMicrophone 虚拟麦克风驱动，并按提示授予辅助功能权限以启用远程控制。'],
+      ['03', '扫码连手机 & 装插件', 'Mac 与手机同 Wi-Fi 下微信扫码即连，打开桌面端「应用插件 → 插件广场」一键安装所需插件。'],
+    ],
+    installTrustTip: '首次安装若遇 Windows SmartScreen 或 macOS 未知开发者提示，选择「仍要运行」或在「系统设置 → 隐私与安全性」中点击「仍要打开」即可。',
     featuredTitle: '插件广场精选',
     featuredSub: '无需在网页手动下载文件 —— 打开声控台桌面端「应用插件 → 插件广场」即可一键安装并自动同步至微信小程序。',
     viewAllPlugins: '查看全部插件 →',
@@ -150,15 +166,31 @@ const I18N = {
     ctaPlugins: (n) => `Browse Plugins (${n})`,
     ctaCreate: 'AI Plugin Guide',
     stageMic: 'Tap to Talk · Direct LAN 48 kHz',
-    dlTitle: 'Download v2d Desktop',
-    dlSub: 'Official releases built automatically for Windows and macOS. Pair your phone via QR code from the Mini Program.',
+    dlTitle: 'Download & Install v2d Desktop',
+    dlSub: 'Automatically synced with the latest official installer release. Includes SHA-256 verification and one-click in-app auto-updates.',
     dlWinTitle: 'Windows Desktop',
-    dlWinDesc: 'Windows 10 / 11 (x64) — available as both a standard installer and a portable single-file executable.',
+    dlWinDesc: 'Windows 10 / 11 (x64) — guided installer with Start Menu & Desktop shortcuts, auto-start, and seamless in-app upgrades.',
     dlMacTitle: 'macOS Desktop',
-    dlMacDesc: 'Apple Silicon Mac — includes the bundled virtual microphone driver with guided one-click setup.',
-    dlBtnWin: 'Download for Windows',
-    dlBtnMac: 'Download for macOS',
-    dlAllReleases: 'View all releases →',
+    dlMacDesc: 'Apple Silicon Mac — standard DMG installer with the bundled V2DMicrophone virtual audio driver.',
+    dlBtnWin: 'Download Windows Installer (.exe)',
+    dlBtnMac: 'Download macOS Installer (.dmg)',
+    dlAllReleases: 'All releases & changelog →',
+    dlNotesToggle: 'View release notes & checksums',
+    dlAutoUpdateTip: 'Already installed? Open v2d Desktop → Settings → Updates to verify and upgrade in one click.',
+    installTitle: 'Guided Installation',
+    installWinTab: 'Windows Setup',
+    installMacTab: 'macOS Setup',
+    installWinSteps: [
+      ['01', 'Run the Installer', 'Launch v2d-*-windows-x64-setup.exe and complete the guided setup (no admin prompt needed; full uninstaller & auto-updater included).'],
+      ['02', 'Pick Virtual Mic Output', 'Install free VB-Cable if you do not have a virtual mic yet. Route v2d output to CABLE Input and pick CABLE Output in your target app.'],
+      ['03', 'Pair & Install Plugins', 'Connect phone and PC to the same Wi-Fi, scan the QR code from the WeChat Mini Program, then install plugins inside v2d Desktop.'],
+    ],
+    installMacSteps: [
+      ['01', 'Drag to Applications', 'Open v2d-*-macos-arm64.dmg and drag the v2d app into your Applications folder.'],
+      ['02', 'Install Built-in Audio Driver', 'On first launch, follow the one-click prompt to install the bundled V2DMicrophone driver and grant Accessibility permission.'],
+      ['03', 'Pair & Install Plugins', 'Scan the QR code on the same Wi-Fi from your phone, then open Plugins → Marketplace inside v2d to add app cards.'],
+    ],
+    installTrustTip: 'If Windows SmartScreen or macOS Gatekeeper asks on first run, click "Run anyway" or allow it in System Settings → Privacy & Security.',
     featuredTitle: 'Plugin Marketplace',
     featuredSub: 'No manual file downloads needed — open v2d Desktop → Plugins → Marketplace to install in one click and sync live to mobile.',
     viewAllPlugins: 'Browse All Plugins →',
@@ -639,10 +671,19 @@ a:hover { text-decoration: underline; }
 }
 
 .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
-.dl-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
-.dl-card h3 { font-size: 18px; font-weight: 740; display: flex; align-items: center; gap: 8px; }
+.dl-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
+.dl-card.is-recommended { border-color: rgba(85, 74, 245, 0.34); box-shadow: 0 14px 34px rgba(85, 74, 245, 0.09); }
+.dl-card h3 { font-size: 18px; font-weight: 740; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .dl-card p { font-size: 13.8px; color: var(--ink2); }
-.dl-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+.dl-meta-line { font-size: 12px; color: var(--ink3); display: flex; gap: 10px; flex-wrap: wrap; }
+.dl-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; align-items: center; }
+.dl-notes-card { margin-top: 14px; padding: 14px 18px; }
+.dl-notes-card summary { font-size: 13.5px; font-weight: 640; cursor: pointer; color: var(--ink); }
+.dl-notes-pre { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #141524; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+.install-guide { margin-top: 22px; }
+.install-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.install-head h3 { font-size: 18px; font-weight: 740; }
+.install-tip { margin-top: 12px; font-size: 12.8px; color: var(--ink2); padding: 10px 14px; border-radius: 12px; background: rgba(85, 74, 245, 0.055); border: 1px solid rgba(85, 74, 245, 0.14); }
 
 .flow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .flow-num { font-size: 12px; font-weight: 800; color: var(--brand); background: var(--brand-soft); display: inline-block; padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; }
@@ -1007,26 +1048,50 @@ function buildLangSite(lang, registry, docs, blog) {
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2>${esc(t.dlTitle)} <span class="badge badge-brand" id="rel-tag" style="vertical-align:middle;margin-left:6px">Latest</span></h2>
+        <h2>${esc(t.dlTitle)} <span class="badge badge-brand" id="rel-tag" style="vertical-align:middle;margin-left:6px">Latest</span> <span class="badge" id="rel-date" style="vertical-align:middle;display:none"></span></h2>
         <p>${esc(t.dlSub)}</p>
       </div>
       <a class="btn btn-sm" href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.dlAllReleases)}</a>
     </div>
     <div class="dl-grid">
-      <div class="card dl-card">
-        <h3>🪟 ${esc(t.dlWinTitle)}</h3>
+      <div class="card dl-card" id="dl-win-card">
+        <h3>🪟 ${esc(t.dlWinTitle)} <span class="badge badge-green" id="dl-win-rec" style="display:none">${lang === 'en' ? 'Your OS' : '当前系统'}</span></h3>
         <p>${esc(t.dlWinDesc)}</p>
+        <div class="dl-meta-line" id="dl-win-meta"><span>Windows 10 / 11 · x64 Installer</span></div>
         <div class="dl-actions" id="dl-win-actions">
           <a class="btn btn-primary btn-sm" href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.dlBtnWin)}</a>
         </div>
       </div>
-      <div class="card dl-card">
-        <h3>🍎 ${esc(t.dlMacTitle)}</h3>
+      <div class="card dl-card" id="dl-mac-card">
+        <h3>🍎 ${esc(t.dlMacTitle)} <span class="badge badge-green" id="dl-mac-rec" style="display:none">${lang === 'en' ? 'Your OS' : '当前系统'}</span></h3>
         <p>${esc(t.dlMacDesc)}</p>
+        <div class="dl-meta-line" id="dl-mac-meta"><span>macOS · Apple Silicon DMG</span></div>
         <div class="dl-actions" id="dl-mac-actions">
           <a class="btn btn-primary btn-sm" href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.dlBtnMac)}</a>
         </div>
       </div>
+    </div>
+
+    <details class="card dl-notes-card" id="rel-notes-card" style="display:none">
+      <summary>${esc(t.dlNotesToggle)}</summary>
+      <pre class="dl-notes-pre" id="rel-notes-body"></pre>
+    </details>
+
+    <div class="install-guide">
+      <div class="install-head">
+        <h3>${esc(t.installTitle)}</h3>
+        <div class="mode-tabs" role="tablist">
+          <button type="button" class="mode-btn active" data-os-tab="win">${esc(t.installWinTab)}</button>
+          <button type="button" class="mode-btn" data-os-tab="mac">${esc(t.installMacTab)}</button>
+        </div>
+      </div>
+      <div class="flow-grid" id="install-panel-win">
+        ${t.installWinSteps.map(([num, h, d]) => `<div class="card flow-step"><span class="flow-num">${num}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+      </div>
+      <div class="flow-grid" id="install-panel-mac" style="display:none">
+        ${t.installMacSteps.map(([num, h, d]) => `<div class="card flow-step"><span class="flow-num">${num}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+      </div>
+      <div class="install-tip">💡 ${esc(t.dlAutoUpdateTip)} ${esc(t.installTrustTip)}</div>
     </div>
   </div>
 </section>
@@ -1088,26 +1153,91 @@ ${blog.length ? `<section class="sec">
   const homeScript = `<script>
 (() => {
   const isEn = ${lang === 'en' ? 'true' : 'false'}
+  const ua = (navigator.userAgent || '') + ' ' + (navigator.platform || '')
+  const isMacVisitor = /mac/i.test(ua) && !/iphone|ipad/i.test(ua)
+  const isWinVisitor = /win/i.test(ua)
+
+  // Highlight visitor's OS & switch installation steps automatically
+  function setOsTab(os) {
+    document.querySelectorAll('[data-os-tab]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-os-tab') === os)
+    })
+    const winP = document.getElementById('install-panel-win')
+    const macP = document.getElementById('install-panel-mac')
+    if (winP) winP.style.display = os === 'win' ? '' : 'none'
+    if (macP) macP.style.display = os === 'mac' ? '' : 'none'
+  }
+  document.querySelectorAll('[data-os-tab]').forEach((b) => {
+    b.addEventListener('click', () => setOsTab(b.getAttribute('data-os-tab')))
+  })
+  if (isMacVisitor) {
+    setOsTab('mac')
+    document.getElementById('dl-mac-card')?.classList.add('is-recommended')
+    const r = document.getElementById('dl-mac-rec'); if (r) r.style.display = ''
+  } else if (isWinVisitor) {
+    setOsTab('win')
+    document.getElementById('dl-win-card')?.classList.add('is-recommended')
+    const r = document.getElementById('dl-win-rec'); if (r) r.style.display = ''
+  }
+
+  function fmtSize(bytes) {
+    if (!bytes || bytes <= 0) return ''
+    return (bytes / 1048576).toFixed(1) + ' MB'
+  }
+
   // Live fetch latest public release from illli-studio/v2d/releases
   fetch('${RELEASES_API}')
     .then((r) => (r.ok ? r.json() : null))
     .then((rel) => {
       if (!rel || !rel.tag_name) return
+      const tag = rel.tag_name
       const tagEl = document.getElementById('rel-tag')
-      if (tagEl) tagEl.textContent = rel.tag_name
-      const assets = Array.isArray(rel.assets) ? rel.assets : []
-      const winSetup = assets.find((a) => /setup.*\\.exe$/i.test(a.name))
-      const winPort = assets.find((a) => /portable.*\\.exe$/i.test(a.name))
-      const macDmg = assets.find((a) => /\\.dmg$/i.test(a.name))
-      const winBox = document.getElementById('dl-win-actions')
-      if (winBox && (winSetup || winPort)) {
-        winBox.innerHTML = ''
-        if (winSetup) winBox.innerHTML += \`<a class="btn btn-primary btn-sm" href="\${winSetup.browser_download_url}">\${isEn ? 'Windows Installer (.exe)' : '下载安装版 (.exe)'}</a>\`
-        if (winPort) winBox.innerHTML += \`<a class="btn btn-sm" href="\${winPort.browser_download_url}">\${isEn ? 'Portable (.exe)' : '绿色便携版 (.exe)'}</a>\`
+      if (tagEl) tagEl.textContent = tag
+      if (rel.published_at) {
+        const dEl = document.getElementById('rel-date')
+        if (dEl) { dEl.textContent = String(rel.published_at).slice(0, 10); dEl.style.display = '' }
       }
+      if (rel.body && String(rel.body).trim()) {
+        const nc = document.getElementById('rel-notes-card')
+        const nb = document.getElementById('rel-notes-body')
+        if (nc && nb) { nb.textContent = String(rel.body).trim(); nc.style.display = '' }
+      }
+
+      const assets = Array.isArray(rel.assets) ? rel.assets : []
+      const winSetup = assets.find((a) => /setup.*\\.exe$/i.test(a.name)) || assets.find((a) => /\\.exe$/i.test(a.name))
+      const macDmg = assets.find((a) => /\\.dmg$/i.test(a.name))
+      const shaAsset = assets.find((a) => /SHA256SUMS/i.test(a.name))
+
+      const winBox = document.getElementById('dl-win-actions')
+      const winMeta = document.getElementById('dl-win-meta')
+      if (winBox && winSetup) {
+        const sz = fmtSize(winSetup.size)
+        if (winMeta) winMeta.innerHTML = \`<span>\${winSetup.name}</span>\${sz ? '<span>· ' + sz + '</span>' : ''}\`
+        winBox.innerHTML = \`<a class="btn btn-primary btn-sm" href="\${winSetup.browser_download_url}">\${isEn ? 'Download Windows Installer' : '立即下载 Windows 安装版'} (\${tag})</a>\`
+        if (shaAsset) winBox.innerHTML += \`<a class="btn btn-sm" href="\${shaAsset.browser_download_url}" target="_blank" rel="noopener">SHA-256</a>\`
+      }
+
       const macBox = document.getElementById('dl-mac-actions')
+      const macMeta = document.getElementById('dl-mac-meta')
       if (macBox && macDmg) {
-        macBox.innerHTML = \`<a class="btn btn-primary btn-sm" href="\${macDmg.browser_download_url}">\${isEn ? 'macOS Apple Silicon (.dmg)' : '下载 macOS (.dmg)'}</a>\`
+        const sz = fmtSize(macDmg.size)
+        if (macMeta) macMeta.innerHTML = \`<span>\${macDmg.name}</span>\${sz ? '<span>· ' + sz + '</span>' : ''}\`
+        macBox.innerHTML = \`<a class="btn btn-primary btn-sm" href="\${macDmg.browser_download_url}">\${isEn ? 'Download macOS Installer' : '立即下载 macOS 安装镜像'} (\${tag})</a>\`
+        if (shaAsset) macBox.innerHTML += \`<a class="btn btn-sm" href="\${shaAsset.browser_download_url}" target="_blank" rel="noopener">SHA-256</a>\`
+      }
+
+      // Upgrade Hero primary CTA to direct 1-click download for visitor's OS
+      const heroBtn = document.getElementById('hero-dl-btn')
+      if (heroBtn) {
+        if (isMacVisitor && macDmg) {
+          heroBtn.href = macDmg.browser_download_url
+          heroBtn.textContent = isEn ? \`Download for macOS (\${tag})\` : \`立即下载 macOS 版 (\${tag})\`
+        } else if (isWinVisitor && winSetup) {
+          heroBtn.href = winSetup.browser_download_url
+          heroBtn.textContent = isEn ? \`Download for Windows (\${tag})\` : \`立即下载 Windows 版 (\${tag})\`
+        } else {
+          heroBtn.textContent = isEn ? \`Download Desktop (\${tag})\` : \`下载桌面客户端 (\${tag})\`
+        }
       }
     })
     .catch(() => {})

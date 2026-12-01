@@ -36,10 +36,10 @@
 
 Get the latest desktop binaries from [**GitHub Releases**](https://github.com/illli-studio/v2d/releases/latest) or the [**Official Website**](https://v2d.illli.cc/en/#download):
 
-| Platform | Package | Notes |
+| Platform | Installer | Notes |
 | --- | --- | --- |
-| **Windows 10 / 11 (x64)** | `v2d-*-windows-x64-setup.exe` / `portable.exe` | Installer or zero-install portable binary |
-| **macOS (Apple Silicon)** | `v2d-*-macos-arm64.dmg` | Includes `V2DMicrophone` virtual audio driver |
+| **Windows 10 / 11 (x64)** | `v2d-*-windows-x64-setup.exe` | Guided NSIS installer with shortcuts, auto-start & in-app auto-updates |
+| **macOS (Apple Silicon)** | `v2d-*-macos-arm64.dmg` | Standard DMG installer with bundled `V2DMicrophone` virtual audio driver |
 
 ### Quick Start
 

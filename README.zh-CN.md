@@ -38,8 +38,8 @@
 
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
-| **Windows 10 / 11 (x64)** | `v2d-*-windows-x64-setup.exe` / `portable.exe` | 标准安装程序或免安装便携版 |
-| **macOS (Apple Silicon)** | `v2d-*-macos-arm64.dmg` | 内置 `V2DMicrophone` 虚拟麦克风驱动 |
+| **Windows 10 / 11 (x64)** | `v2d-*-windows-x64-setup.exe` | 标准安装向导，自动创建快捷方式，支持开机自启与应用内一键自动更新 |
+| **macOS (Apple Silicon)** | `v2d-*-macos-arm64.dmg` | 标准 DMG 安装镜像，内置 `V2DMicrophone` 虚拟麦克风驱动 |
 
 ### 三步上手
 
