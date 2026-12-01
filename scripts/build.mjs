@@ -669,8 +669,8 @@ a:hover { text-decoration: underline; }
     linear-gradient(180deg, #c3beff 0%, #dfdcff 24%, #f2f0fc 54%, #faf9f6 100%);
 }
 .v2d-particles {
-  position: absolute; top: -18px; right: max(-60px, calc(50% - 720px));
-  width: 820px; height: 560px; pointer-events: none; z-index: 1;
+  position: absolute; top: 38px; right: max(-40px, calc(50% - 680px));
+  width: 720px; height: 420px; pointer-events: none; z-index: 1;
 }
 .v2d-hero-inner { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 .v2d-hero-copy { max-width: 640px; padding: 28px 0 64px; }
@@ -706,11 +706,15 @@ a:hover { text-decoration: underline; }
 }
 .v2d-stage-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 24px; align-items: stretch; }
 .v2d-console-mock {
-  border-radius: 22px; padding: 24px 26px;
+  border-radius: 22px; padding: 24px 26px; position: relative; overflow: hidden;
   background: linear-gradient(155deg, #141726 0%, #1b223d 56%, #111422 100%);
   color: #f4f7ff; display: flex; flex-direction: column; justify-content: space-between;
   box-shadow: 0 22px 48px rgba(14, 18, 34, 0.18); min-height: 280px;
 }
+.v2d-console-aurora {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+}
+.v2d-cm-head, .v2d-cm-route { position: relative; z-index: 1; }
 .v2d-cm-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(226, 236, 255, 0.72); }
 .v2d-cm-pill {
   display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
@@ -1408,13 +1412,12 @@ function buildLangSite(lang, registry, docs, blog) {
     <div class="v2d-stage-frame">
       <div class="v2d-stage-grid">
         <div class="v2d-console-mock">
+          <canvas class="v2d-console-aurora" id="console-aurora" aria-hidden="true"></canvas>
           <div class="v2d-cm-head">
             <span class="v2d-cm-pill"><span class="v2d-cm-dot"></span>${isEn ? 'LAN Audio Active · 48 kHz' : '局域网收音就绪 · 48 kHz'}</span>
             <span>PCM · Mono</span>
           </div>
-          <div class="v2d-wave-bars" aria-hidden="true">
-            ${[22,40,62,36,76,52,88,66,94,58,82,46,72,50,34,60,46,28,54,38,24].map((h, i) => `<i style="height:${h}%;animation-delay:${(i * 0.08).toFixed(2)}s"></i>`).join('')}
-          </div>
+          <div style="height:120px" aria-hidden="true"></div>
           <div class="v2d-cm-route">
             <span class="v2d-cm-chip">${isEn ? 'Phone Mic' : '手机无线麦'}</span>
             <span>→</span>
@@ -1784,57 +1787,126 @@ function buildLangSite(lang, registry, docs, blog) {
   cdots.forEach((b, i) => b.addEventListener('click', () => goSlide(i)))
   if (slides.length) cTimer = setInterval(() => goSlide(cur + 1), 5000)
 
-  // 5. Original v2d 3D Luminous Acoustic Soundwave Particle Ribbon
-  const canvas = document.getElementById('hero-particles')
-  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const ctx = canvas.getContext('2d')
-  const W = 820, H = 560
-  const dpr = Math.min(window.devicePixelRatio || 1, 2)
-  canvas.width = W * dpr; canvas.height = H * dpr
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  // 5. Signature v2d Voice-Aurora Silk Ribbons (unified with Desktop AuroraStage!)
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  function mountVoiceAurora(canvas, mode) {
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    const isLight = mode === 'light'
+    const ribbons = isLight
+      ? [
+          { freq: 1.35, speed: 0.48, phase: 0.0, amp: 0.72, width: 1.0, fillTop: 'rgba(91, 82, 245, 0.22)', fillMid: 'rgba(91, 82, 245, 0.01)', stroke: 'rgba(91, 82, 245, 0.48)', sw: 1.35, yOff: 9 },
+          { freq: 1.85, speed: -0.7, phase: 1.4, amp: 0.92, width: 0.92, fillTop: 'rgba(124, 114, 255, 0.26)', fillMid: 'rgba(139, 92, 246, 0.02)', stroke: 'rgba(124, 114, 255, 0.64)', sw: 1.65, yOff: -3 },
+          { freq: 2.3, speed: 0.92, phase: 2.75, amp: 1.0, width: 0.85, fillTop: 'rgba(56, 189, 248, 0.22)', fillMid: 'rgba(99, 102, 241, 0.02)', stroke: 'rgba(56, 189, 248, 0.66)', sw: 1.75, yOff: 3 },
+          { freq: 1.6, speed: -1.08, phase: 4.1, amp: 0.82, width: 0.76, fillTop: 'rgba(167, 139, 250, 0.24)', fillMid: 'rgba(255, 255, 255, 0.02)', stroke: 'rgba(167, 139, 250, 0.72)', sw: 1.5, yOff: -7 },
+          { freq: 2.75, speed: 1.28, phase: 5.2, amp: 0.64, width: 0.68, fillTop: 'rgba(255, 255, 255, 0.45)', fillMid: 'rgba(255, 255, 255, 0.0)', stroke: 'rgba(255, 255, 255, 0.92)', sw: 2.0, yOff: 0 },
+        ]
+      : [
+          { freq: 1.35, speed: 0.48, phase: 0.0, amp: 0.72, width: 1.0, fillTop: 'rgba(79, 70, 229, 0.30)', fillMid: 'rgba(79, 70, 229, 0.02)', stroke: 'rgba(129, 140, 248, 0.50)', sw: 1.15, yOff: 7 },
+          { freq: 1.85, speed: -0.7, phase: 1.4, amp: 0.92, width: 0.92, fillTop: 'rgba(99, 102, 241, 0.36)', fillMid: 'rgba(139, 92, 246, 0.04)', stroke: 'rgba(165, 180, 252, 0.68)', sw: 1.5, yOff: -2 },
+          { freq: 2.3, speed: 0.92, phase: 2.75, amp: 1.0, width: 0.85, fillTop: 'rgba(56, 189, 248, 0.28)', fillMid: 'rgba(99, 102, 241, 0.03)', stroke: 'rgba(125, 211, 252, 0.78)', sw: 1.65, yOff: 2 },
+          { freq: 1.6, speed: -1.08, phase: 4.1, amp: 0.82, width: 0.76, fillTop: 'rgba(167, 139, 250, 0.36)', fillMid: 'rgba(255, 255, 255, 0.02)', stroke: 'rgba(221, 214, 254, 0.86)', sw: 1.4, yOff: -5 },
+          { freq: 2.75, speed: 1.28, phase: 5.2, amp: 0.64, width: 0.68, fillTop: 'rgba(255, 255, 255, 0.28)', fillMid: 'rgba(255, 255, 255, 0.0)', stroke: 'rgba(255, 255, 255, 0.95)', sw: 1.85, yOff: 0 },
+        ]
+    const sparkles = Array.from({ length: 18 }, (_, i) => ({
+      u: (i + 0.5) / 18,
+      speed: 0.35 + (i % 5) * 0.14,
+      phase: i * 1.37,
+      radius: 1.0 + (i % 3) * 0.55,
+      drift: (i % 2 === 0 ? 1 : -1) * (10 + (i % 4) * 5),
+    }))
+    let W = 680, H = 380
+    function resize() {
+      const r = canvas.getBoundingClientRect()
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      W = Math.max(240, r.width || (isLight ? 720 : 460))
+      H = Math.max(180, r.height || (isLight ? 420 : 280))
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+    resize()
+    window.addEventListener('resize', resize, { passive: true })
 
-  const pts = []
-  const ribbons = 6
-  const perRibbon = 110
-  for (let r = 0; r < ribbons; r++) {
-    for (let i = 0; i < perRibbon; i++) {
-      const u = i / (perRibbon - 1)
-      const spread = (Math.random() - 0.5) * 44
-      const env = Math.sin(u * Math.PI)
-      let color = 'rgba(91, 82, 245, 0.56)'
-      if (r === 1 || r === 2) color = 'rgba(124, 108, 255, 0.52)'
-      else if (r === 3 || r === 4) color = 'rgba(96, 165, 250, 0.46)'
-      else if (r === 5) color = 'rgba(217, 119, 170, 0.42)'
-      pts.push({
-        u, r, env, spread,
-        size: 1.1 + Math.random() * 2.1,
-        jitter: Math.random() * Math.PI * 2,
-        color,
-      })
+    let time = 0, last = performance.now(), mouseBoost = 0
+    if (isLight) {
+      window.addEventListener('mousemove', () => { mouseBoost = Math.min(0.28, mouseBoost + 0.03) }, { passive: true })
     }
-  }
-  let mx = 0, my = 0, t = 0
-  window.addEventListener('mousemove', (e) => {
-    mx = (e.clientX / window.innerWidth - 0.5) * 20
-    my = (e.clientY / window.innerHeight - 0.5) * 16
-  }, { passive: true })
-  function draw() {
-    ctx.clearRect(0, 0, W, H)
-    t += 0.016
-    for (let i = 0; i < pts.length; i++) {
-      const p = pts[i]
-      const x = 90 + p.u * (W - 140) + Math.sin(t + p.jitter) * 4 + mx * (p.size * 0.28)
-      const wave1 = Math.sin(p.u * 7.5 - t * 1.4 + p.r * 0.7) * 62 * p.env
-      const wave2 = Math.cos(p.u * 4.2 + t * 0.9 + p.r * 1.1) * 34 * p.env
-      const y = H * 0.48 + wave1 + wave2 + p.spread * p.env + (p.r - 2.5) * 14 + my * (p.size * 0.25)
-      ctx.beginPath()
-      ctx.arc(x, y, p.size, 0, Math.PI * 2)
-      ctx.fillStyle = p.color
-      ctx.fill()
+    function frame(now) {
+      const dt = Math.min(0.05, Math.max(0.008, (now - last) / 1000))
+      last = now
+      mouseBoost = Math.max(0, mouseBoost - dt * 0.35)
+      if (!reducedMotion) time += dt * (1.25 + mouseBoost * 1.4)
+      ctx.clearRect(0, 0, W, H)
+
+      const midY = H * (isLight ? 0.52 : 0.51)
+      if (!isLight) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.045)'
+        for (let gx = 18; gx < W; gx += 18) for (let gy = 18; gy < H; gy += 18) ctx.fillRect(gx, gy, 1, 1)
+        const g = ctx.createRadialGradient(W * 0.5, midY, 6, W * 0.5, midY, Math.max(W * 0.44, 170))
+        g.addColorStop(0, 'rgba(99, 102, 241, 0.36)')
+        g.addColorStop(0.45, 'rgba(56, 189, 248, 0.14)')
+        g.addColorStop(1, 'rgba(14, 12, 32, 0)')
+        ctx.fillStyle = g
+        ctx.fillRect(0, 0, W, H)
+      }
+
+      // Organic breathing voice cadence
+      const speechPulse = 0.52 + 0.28 * Math.sin(time * 0.95) * Math.sin(time * 0.43 + 0.8) + mouseBoost
+      const maxAmp = H * (isLight ? 0.30 : 0.25)
+      const steps = 84
+
+      for (let r = 0; r < ribbons.length; r++) {
+        const rib = ribbons[r]
+        const ph = time * rib.speed + rib.phase
+        const waveAmp = maxAmp * speechPulse * rib.amp
+        const topPts = [], botPts = []
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps
+          const x = u * W
+          const sinPi = Math.sin(Math.PI * u)
+          const env = sinPi * sinPi
+          const w1 = Math.sin(u * Math.PI * 2 * rib.freq + ph)
+          const w2 = Math.sin(u * Math.PI * 3.1 * rib.freq - ph * 0.65 + r) * 0.42
+          const w3 = Math.cos(u * Math.PI * 1.4 + ph * 0.48 + r * 1.7) * 0.24
+          const yTop = midY + rib.yOff + (w1 + w2 + w3) * 0.6 * waveAmp * env
+          const thick = (7 + Math.abs(Math.cos(u * Math.PI * 2 + ph * 0.7)) * 18 * speechPulse) * env * rib.width
+          topPts.push([x, yTop])
+          botPts.push([x, yTop + thick * (r % 2 === 0 ? 1 : -1)])
+        }
+        ctx.beginPath()
+        ctx.moveTo(topPts[0][0], topPts[0][1])
+        for (let i = 1; i <= steps; i++) ctx.lineTo(topPts[i][0], topPts[i][1])
+        for (let i = steps; i >= 0; i--) ctx.lineTo(botPts[i][0], botPts[i][1])
+        ctx.closePath()
+        const grad = ctx.createLinearGradient(0, midY - waveAmp - 12, 0, midY + waveAmp + 12)
+        grad.addColorStop(0, rib.fillTop); grad.addColorStop(0.5, rib.fillMid); grad.addColorStop(1, rib.fillTop)
+        ctx.fillStyle = grad; ctx.fill()
+
+        ctx.beginPath()
+        ctx.moveTo(topPts[0][0], topPts[0][1])
+        for (let i = 1; i <= steps; i++) ctx.lineTo(topPts[i][0], topPts[i][1])
+        ctx.strokeStyle = rib.stroke; ctx.lineWidth = rib.sw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke()
+      }
+
+      for (const sp of sparkles) {
+        const px = sp.u * W
+        const env = Math.sin(Math.PI * sp.u)
+        const py = midY + Math.sin(time * sp.speed + sp.phase) * (sp.drift + maxAmp * 0.42 * speechPulse) * env
+        const alpha = (0.16 + 0.36 * Math.abs(Math.sin(time * 0.9 + sp.phase))) * env
+        ctx.beginPath()
+        ctx.arc(px, py, sp.radius, 0, Math.PI * 2)
+        ctx.fillStyle = isLight
+          ? \`rgba(91, 82, 245, \${Math.min(0.62, alpha).toFixed(3)})\`
+          : \`rgba(224, 231, 255, \${Math.min(0.85, alpha).toFixed(3)})\`
+        ctx.fill()
+      }
+      if (!reducedMotion) requestAnimationFrame(frame)
     }
-    requestAnimationFrame(draw)
+    requestAnimationFrame(frame)
   }
-  requestAnimationFrame(draw)
+  mountVoiceAurora(document.getElementById('hero-particles'), 'light')
+  mountVoiceAurora(document.getElementById('console-aurora'), 'dark')
 })()
 </script>`
 
