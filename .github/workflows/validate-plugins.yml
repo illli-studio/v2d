@@ -21,18 +21,22 @@ jobs:
           test -f dist/index.html
           test -f dist/create/index.html
           test -f dist/plugins/index.html
+          test -f dist/releases/index.html
           test -f dist/registry.json
+          test -f dist/releases.json
           test -f dist/llms.txt
           test -f dist/plugin-spec.md
           test -f dist/_headers
           test -f dist/en/index.html
           test -f dist/en/plugins/index.html
           test -f dist/en/create/index.html
+          test -f dist/en/releases/index.html
           test -f dist/en/docs/index.html
           test -f dist/en/blog/index.html
           test -f dist/zh/index.html
           test -f dist/zh/plugins/index.html
           test -f dist/zh/create/index.html
+          test -f dist/zh/releases/index.html
           test -f dist/zh/docs/index.html
           test -f dist/zh/blog/index.html
           test -f registry.json

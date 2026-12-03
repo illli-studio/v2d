@@ -15,6 +15,7 @@ const BRANCH = 'main'
 const SITE_ORIGIN = (process.env.SITE_URL || 'https://v2d.illli.cc').replace(/\/+$/, '')
 const RELEASES_URL = `https://github.com/${SITE_REPO}/releases`
 const RELEASES_API = `https://api.github.com/repos/${SITE_REPO}/releases/latest`
+const RELEASES_LIST_API = `https://api.github.com/repos/${SITE_REPO}/releases?per_page=30`
 
 const CATEGORIES = [
   { id: 'all', zh: '全部', en: 'All' },
@@ -122,10 +123,13 @@ const I18N = {
     blogSub: '产品动态、开放生态设计与使用技巧。',
     backBlog: '← 返回博客列表',
     footerRights: 'illli-studio · 声控台 v2d · MIT License',
-    footerReleases: '版本下载',
+    footerReleases: '版本记录',
     footerLlms: 'llms.txt',
     footerSpec: '插件规范',
     footerRepo: 'GitHub',
+    copied: '已复制 ✓',
+    releasesTitle: '版本记录',
+    releasesDesc: '声控台 (v2d) 官方版本更新记录与安装包下载，自动同步 GitHub Releases。',
     // Pure AI-Agent Handbook (/create/)
     createTitle: 'AI 制作与贡献插件说明书',
     createDesc: '把这份说明书与提示词发给 Cursor / Claude Code / Codex / ChatGPT，让 AI 自动为你制作声控台插件、保存到本机插件目录并提交 PR 贡献到插件广场。',
@@ -247,6 +251,9 @@ const I18N = {
     footerLlms: 'llms.txt',
     footerSpec: 'Plugin Spec',
     footerRepo: 'GitHub',
+    copied: 'Copied ✓',
+    releasesTitle: 'Release Notes',
+    releasesDesc: 'Official v2d Desktop release history, changelogs, and installers synced live from GitHub Releases.',
     createTitle: 'AI Agent Plugin Guide & Contribution Spec',
     createDesc: 'Copy this concise prompt & llms.txt spec to Cursor, Claude Code, Codex, or ChatGPT so your AI builds a v2d plugin locally or submits a PR.',
     createBadge: 'AI Agent Handbook · Copy & Go',
@@ -541,6 +548,69 @@ function loadMarkdownCollection(dir, langPrefix, isBlog = false) {
   return isBlog
     ? items.sort((a, b) => String(b.date).localeCompare(String(a.date)))
     : items.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug))
+}
+
+function normalizeRelease(r) {
+  const assets = (Array.isArray(r.assets) ? r.assets : [])
+    .filter((a) => a && a.name && /\.(exe|dmg|txt)$/i.test(a.name))
+    .map((a) => ({
+      name: String(a.name),
+      size: Number(a.size || 0),
+      downloadUrl: String(a.browser_download_url || ''),
+      digest: typeof a.digest === 'string' ? a.digest.replace(/^sha256:/i, '') : '',
+    }))
+  return {
+    tag: String(r.tag_name || ''),
+    name: String(r.name || r.tag_name || ''),
+    publishedAt: String(r.published_at || r.created_at || ''),
+    prerelease: Boolean(r.prerelease),
+    htmlUrl: String(r.html_url || RELEASES_URL),
+    body: String(r.body || '').trim(),
+    assets,
+  }
+}
+
+function cleanReleaseBody(raw, hasAssets) {
+  let text = String(raw || '').replace(/\r\n/g, '\n').trim()
+  // Remove redundant top title heading (already shown in card header)
+  text = text.replace(/^##\s+v2d[^\n]*\n+/i, '')
+  if (hasAssets) {
+    // Strip duplicate downloads list section when structured download buttons are rendered
+    text = text.replace(/###\s*安装包下载[^\n]*\n(?:[-*]\s+[^\n]*\n?)*/g, '')
+  }
+  return text.replace(/\n{3,}/g, '\n\n').trim()
+}
+
+async function fetchReleasesSnapshot() {
+  const token = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '').trim()
+  const headers = {
+    'User-Agent': 'v2d-site-builder',
+    Accept: 'application/vnd.github+json',
+  }
+  if (token) headers.Authorization = `Bearer ${token}`
+
+  let list = []
+  try {
+    const res = await fetch(RELEASES_LIST_API, { headers, signal: AbortSignal.timeout(7000) })
+    if (res.ok) {
+      const raw = await res.json()
+      if (Array.isArray(raw)) {
+        list = raw
+          .filter((r) => r && !r.draft && r.tag_name)
+          .map(normalizeRelease)
+      }
+    }
+  } catch (err) {
+    console.warn('Warning: could not fetch GitHub releases during build:', err?.message || err)
+  }
+
+  const payload = {
+    repository: SITE_REPO,
+    fetchedAt: new Date().toISOString(),
+    releases: list,
+  }
+  fs.writeFileSync(path.join(DIST_DIR, 'releases.json'), JSON.stringify(payload, null, 2) + '\n', 'utf8')
+  return list
 }
 
 const ICO_WIN = `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.6l6-.8v5.8H1V2.6zm0 10.8l6 .8V8.4H1v5zm6.8.9l7.2 1V8.4H7.8v5.9zm0-12.6v5.9H15V.7l-7.2 1z"/></svg>`
@@ -1074,6 +1144,101 @@ a:hover { text-decoration: underline; }
   margin-top: 32px; padding: 36px 24px 48px; text-align: center;
   font-size: 12.8px; color: var(--ink3); border-top: 1px solid rgba(20, 21, 24, 0.045);
 }
+
+/* Releases Timeline Page (/releases/) */
+.rel-hero { text-align: center; max-width: 720px; margin: 0 auto 36px; padding-top: 14px; }
+.rel-hero h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 740; letter-spacing: -0.03em; line-height: 1.18; color: var(--ink); }
+.rel-hero p { margin-top: 12px; font-size: 15.5px; color: var(--ink2); line-height: 1.7; }
+.rel-sync-bar {
+  margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+  padding: 6px 8px 6px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86); border: 1px solid rgba(20, 21, 24, 0.08);
+  box-shadow: 0 8px 24px rgba(42, 36, 110, 0.05); font-size: 12.5px; color: var(--ink2);
+}
+.rel-sync-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18); flex: none;
+}
+.rel-sync-dot.is-busy { background: var(--brand); box-shadow: 0 0 0 3px rgba(91, 82, 245, 0.18); }
+.rel-refresh-btn {
+  height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(20, 21, 24, 0.09);
+  background: #fff; color: var(--ink); font-size: 12px; font-weight: 560; cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.rel-refresh-btn:hover { border-color: var(--brand); color: var(--brand); }
+.rel-gh-link { font-size: 12.5px; font-weight: 560; color: var(--ink2); padding: 0 8px; }
+.rel-gh-link:hover { color: var(--brand); text-decoration: none; }
+
+.rel-timeline {
+  position: relative; max-width: 860px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 22px; padding-left: 28px;
+}
+.rel-timeline::before {
+  content: ""; position: absolute; left: 8px; top: 18px; bottom: 18px; width: 2px;
+  background: linear-gradient(180deg, rgba(91, 82, 245, 0.45), rgba(20, 21, 24, 0.08));
+  border-radius: 999px;
+}
+.rel-item { position: relative; }
+.rel-node {
+  position: absolute; left: -26px; top: 28px; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; border: 3px solid rgba(20, 21, 24, 0.24); z-index: 1;
+}
+.rel-item.is-latest .rel-node {
+  border-color: var(--brand); background: var(--brand);
+  box-shadow: 0 0 0 5px rgba(91, 82, 245, 0.16);
+}
+.rel-card { padding: 26px 28px; }
+.rel-item.is-latest .rel-card {
+  border-color: rgba(91, 82, 245, 0.24);
+  box-shadow: 0 18px 44px rgba(58, 48, 140, 0.08), 0 1px 3px rgba(20, 21, 24, 0.03);
+}
+.rel-card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 16px; border-bottom: 1px solid var(--line);
+}
+.rel-card-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rel-tag {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 16px; font-weight: 760; color: var(--ink); letter-spacing: -0.02em;
+}
+.rel-name { font-size: 15px; font-weight: 620; color: var(--ink2); }
+.rel-card-right { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink3); }
+.rel-card-right a { color: var(--ink3); font-weight: 540; }
+.rel-card-right a:hover { color: var(--brand); text-decoration: none; }
+.rel-body { padding: 16px 0 4px !important; }
+.rel-body h2, .rel-body h3 { font-size: 15.5px; font-weight: 700; margin: 14px 0 8px; padding: 0; border: 0; color: var(--ink); }
+.rel-body h4 { font-size: 14px; font-weight: 660; margin: 12px 0 6px; color: var(--ink); }
+.rel-body p { font-size: 14.2px; margin: 6px 0; color: var(--ink2); }
+.rel-body ul { margin: 6px 0 10px; padding-left: 20px; font-size: 14px; color: #2b2e3d; }
+.rel-body li { margin: 5px 0; line-height: 1.65; }
+.rel-assets {
+  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.rel-asset-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px;
+  border-radius: 999px; border: 1px solid rgba(20, 21, 24, 0.1); background: #fff;
+  color: var(--ink); font-size: 13px; font-weight: 580;
+  transition: transform 0.15s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.rel-asset-btn:hover { text-decoration: none; transform: translateY(-1px); border-color: rgba(91, 82, 245, 0.32); box-shadow: 0 8px 20px rgba(42, 36, 110, 0.07); }
+.rel-asset-btn.is-primary { background: #141518; border-color: #141518; color: #fff; }
+.rel-asset-btn.is-primary:hover { background: #262830; }
+.rel-asset-size { font-size: 11.5px; opacity: 0.72; font-weight: 500; }
+.rel-sha-drawer { margin-top: 12px; }
+.rel-sha-drawer summary { font-size: 12.5px; color: var(--ink3); cursor: pointer; list-style: none; }
+.rel-sha-drawer summary:hover { color: var(--ink); }
+.rel-sha-list {
+  margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: #f6f7fb;
+  border: 1px solid var(--line); font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11.5px; color: var(--ink2); line-height: 1.7; word-break: break-all;
+}
+.rel-empty { text-align: center; padding: 48px 24px; color: var(--ink2); }
+@media (max-width: 900px) {
+  .rel-timeline { padding-left: 0; }
+  .rel-timeline::before, .rel-node { display: none; }
+  .rel-card { padding: 20px 18px; }
+}
 .footer-links { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
 .footer-links a { color: var(--ink3); }
 .footer-links a:hover { color: var(--ink); text-decoration: none; }
@@ -1148,7 +1313,7 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
 <main class="${isHome ? '' : 'subpage-shell'}">${bodyHtml}</main>
 <footer class="site-footer">
   <div class="footer-links">
-    <a href="${RELEASES_URL}" target="_blank" rel="noopener">${esc(t.footerReleases)}</a>
+    <a href="${prefix}/releases/">${esc(t.footerReleases)}</a>
     <span class="footer-sep">｜</span>
     <a href="/registry.json" target="_blank">registry.json</a>
     <span class="footer-sep">｜</span>
@@ -1341,7 +1506,7 @@ ${registry.plugins.map((p) => `- ${p.name} (${p.id}): ${p.descriptionEn || p.des
   fs.writeFileSync(path.join(ROOT, 'plugin-spec.md'), pluginSpec, 'utf8')
 }
 
-function buildLangSite(lang, registry, docs, blog) {
+function buildLangSite(lang, registry, docs, blog, releases = []) {
   const t = I18N[lang]
   const prefix = `/${lang}`
 
@@ -1407,7 +1572,7 @@ function buildLangSite(lang, registry, docs, blog) {
       <div class="v2d-platform-links">
         <a href="#download">${isEn ? 'WeChat Mini Program ›' : '微信小程序扫码配对 ›'}</a>
         <a href="${prefix}/plugins/">${isEn ? `Plugin Marketplace (${registry.plugins.length}) ›` : `插件广场 (${registry.plugins.length}) ›`}</a>
-        <a href="${RELEASES_URL}" target="_blank" rel="noopener">${isEn ? 'Release Notes ›' : '版本记录 ›'}</a>
+        <a href="${prefix}/releases/">${isEn ? 'Release Notes ›' : '版本记录 ›'}</a>
       </div>
     </div>
 
@@ -1623,7 +1788,7 @@ function buildLangSite(lang, registry, docs, blog) {
 
     <div class="v2d-dl-meta-bar">
       <span id="rel-version-text">${isEn ? 'Latest Release · Windows & macOS' : '官方最新正式版 · Windows / macOS'}</span>
-      <a href="${RELEASES_URL}" target="_blank" rel="noopener" id="rel-sha-link">${isEn ? 'All Releases & SHA-256 ›' : '全部版本与 SHA-256 校验 ›'}</a>
+      <a href="${prefix}/releases/" id="rel-sha-link">${isEn ? 'All Releases & Changelog ›' : '全部版本记录与 SHA-256 校验 ›'}</a>
     </div>
 
     <details class="v2d-notes-drawer" id="rel-notes-card" style="display:none">
@@ -2320,10 +2485,254 @@ function buildLangSite(lang, registry, docs, blog) {
       lang, title: post.title, description: post.description || post.title, activeNav: 'blog', routeSuffix: `/blog/${post.slug}/`, bodyHtml: postBody,
     }))
   }
+
+  // 7. Releases Timeline Page (/releases/) — Build-time snapshot + Live GitHub Releases API Auto-Sync
+  const fmtBytes = (b) => (b && b > 0 ? `${(b / 1048576).toFixed(1)} MB` : '')
+  const renderReleaseItem = (rel, index) => {
+    const winAsset = (rel.assets || []).find((a) => /setup.*\.exe$/i.test(a.name)) || (rel.assets || []).find((a) => /\.exe$/i.test(a.name))
+    const macAsset = (rel.assets || []).find((a) => /\.dmg$/i.test(a.name))
+    const shaAsset = (rel.assets || []).find((a) => /sha256/i.test(a.name))
+    const hasDownloads = Boolean(winAsset || macAsset)
+    const cleaned = cleanReleaseBody(rel.body, hasDownloads)
+    const bodyHtml = cleaned
+      ? renderMarkdown(cleaned, prefix)
+      : `<p>${isEn ? 'See GitHub release for full notes.' : '本次更新包含客户端体验优化与稳定性提升。'}</p>`
+    const dateStr = rel.publishedAt ? String(rel.publishedAt).slice(0, 10) : ''
+    const digests = [winAsset, macAsset].filter((a) => a && a.digest)
+
+    return `<article class="rel-item${index === 0 ? ' is-latest' : ''}">
+      <span class="rel-node" aria-hidden="true"></span>
+      <div class="card rel-card">
+        <div class="rel-card-head">
+          <div class="rel-card-left">
+            <span class="rel-tag">${esc(rel.tag)}</span>
+            ${index === 0 ? `<span class="badge badge-green">${isEn ? 'Latest' : '最新版'}</span>` : ''}
+            ${rel.prerelease ? `<span class="badge badge-brand">${isEn ? 'Pre-release' : '预览版'}</span>` : ''}
+            ${rel.name && rel.name !== rel.tag ? `<span class="rel-name">${esc(rel.name)}</span>` : ''}
+          </div>
+          <div class="rel-card-right">
+            ${dateStr ? `<time datetime="${esc(rel.publishedAt)}">${esc(dateStr)}</time>` : ''}
+            <a href="${esc(rel.htmlUrl || RELEASES_URL)}" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="prose rel-body">${bodyHtml}</div>
+        ${hasDownloads ? `<div class="rel-assets">
+          ${winAsset ? `<a class="rel-asset-btn is-primary" href="${esc(winAsset.downloadUrl)}">${ICO_WIN}<span>${isEn ? 'Windows Installer' : '下载 Windows 版'}</span>${winAsset.size ? `<span class="rel-asset-size">${fmtBytes(winAsset.size)}</span>` : ''}</a>` : ''}
+          ${macAsset ? `<a class="rel-asset-btn" href="${esc(macAsset.downloadUrl)}">${ICO_APPLE}<span>${isEn ? 'macOS Installer' : '下载 macOS 版'}</span>${macAsset.size ? `<span class="rel-asset-size">${fmtBytes(macAsset.size)}</span>` : ''}</a>` : ''}
+          ${shaAsset ? `<a class="rel-asset-btn" href="${esc(shaAsset.downloadUrl)}" target="_blank" rel="noopener">SHA256SUMS.txt</a>` : ''}
+        </div>` : ''}
+        ${digests.length ? `<details class="rel-sha-drawer">
+          <summary>${isEn ? 'Show SHA-256 checksums ▾' : '查看 SHA-256 校验值 ▾'}</summary>
+          <div class="rel-sha-list">${digests.map((a) => `<div><strong>${esc(a.name)}</strong><br>${esc(a.digest)}</div>`).join('')}</div>
+        </details>` : ''}
+      </div>
+    </article>`
+  }
+
+  const initialTimelineHtml = releases.length
+    ? releases.map((r, i) => renderReleaseItem(r, i)).join('\n')
+    : `<div class="card rel-empty">${isEn ? 'Loading release history from GitHub…' : '正在从 GitHub 获取最新发行记录…'}</div>`
+
+  const releasesBody = `
+<section class="sec" style="padding-top:16px;padding-bottom:76px">
+  <div class="wrap">
+    <div class="rel-hero">
+      <div class="bp-kicker">${isEn ? 'Live Sync · GitHub Releases' : '实时同步 · GitHub Releases'}</div>
+      <h1>${esc(t.releasesTitle)}</h1>
+      <p>${isEn
+        ? 'Every official v2d Desktop release for Windows & macOS — changelogs, installers, and SHA-256 checksums synced automatically from GitHub.'
+        : '声控台 (v2d) Windows 与 macOS 双端官方发行记录、更新日志与安装包校验信息，自动与 GitHub Releases 保持同步。'}</p>
+      <div class="rel-sync-bar">
+        <span class="rel-sync-dot" id="rel-sync-dot"></span>
+        <span id="rel-sync-text">${releases.length
+          ? (isEn ? `${releases.length} releases loaded · syncing latest…` : `已加载 ${releases.length} 个版本 · 正在检查 GitHub 最新记录…`)
+          : (isEn ? 'Syncing with GitHub Releases…' : '正在连接 GitHub Releases…')}</span>
+        <button type="button" class="rel-refresh-btn" id="rel-refresh-btn">${isEn ? 'Refresh' : '刷新'}</button>
+        <a class="rel-gh-link" href="${RELEASES_URL}" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="rel-timeline" id="rel-timeline">
+      ${initialTimelineHtml}
+    </div>
+  </div>
+</section>`
+
+  const releasesScript = `<script>
+(() => {
+  const isEn = ${isEn ? 'true' : 'false'}
+  const apiUrl = ${JSON.stringify(RELEASES_LIST_API)}
+  const fallbackUrl = '/releases.json'
+  const releasesPageUrl = ${JSON.stringify(RELEASES_URL)}
+  const icoWin = ${JSON.stringify(ICO_WIN)}
+  const icoApple = ${JSON.stringify(ICO_APPLE)}
+  const timeline = document.getElementById('rel-timeline')
+  const syncDot = document.getElementById('rel-sync-dot')
+  const syncText = document.getElementById('rel-sync-text')
+  const refreshBtn = document.getElementById('rel-refresh-btn')
+
+  const escHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+  const fmtBytes = (b) => (b && b > 0 ? (b / 1048576).toFixed(1) + ' MB' : '')
+
+  function renderInlineMd(text) {
+    let out = escHtml(text)
+    out = out.replace(/\`([^\`]+)\`/g, '<code>$1</code>')
+    out = out.replace(/\\*\\*([^*]+)\\*\\*/g, '<strong>$1</strong>')
+    out = out.replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)]+)\\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    return out
+  }
+
+  function renderSimpleMd(raw, hasAssets) {
+    let text = String(raw || '').replace(/\\r\\n/g, '\\n').trim()
+    text = text.replace(/^##\\s+v2d[^\\n]*\\n+/i, '')
+    if (hasAssets) {
+      text = text.replace(/###\\s*安装包下载[^\\n]*\\n(?:[-*]\\s+[^\\n]*\\n?)*/g, '')
+    }
+    const lines = text.split('\\n')
+    const out = []
+    let i = 0
+    while (i < lines.length) {
+      const line = lines[i]
+      if (!line.trim() || /^---+$/.test(line.trim())) { i++; continue }
+      const hm = line.match(/^(#{1,4})\\s+(.+)$/)
+      if (hm) {
+        const lvl = Math.min(4, Math.max(2, hm[1].length))
+        out.push('<h' + lvl + '>' + renderInlineMd(hm[2].trim()) + '</h' + lvl + '>')
+        i++; continue
+      }
+      if (/^\\s*[-*]\\s+/.test(line)) {
+        const items = []
+        while (i < lines.length && /^\\s*[-*]\\s+/.test(lines[i])) {
+          items.push('<li>' + renderInlineMd(lines[i].replace(/^\\s*[-*]\\s+/, '')) + '</li>')
+          i++
+        }
+        out.push('<ul>' + items.join('') + '</ul>')
+        continue
+      }
+      out.push('<p>' + renderInlineMd(line.trim()) + '</p>')
+      i++
+    }
+    return out.join('') || ('<p>' + (isEn ? 'See GitHub release for full notes.' : '本次更新包含客户端体验优化与稳定性提升。') + '</p>')
+  }
+
+  function normalizeGh(r) {
+    const assets = (Array.isArray(r.assets) ? r.assets : [])
+      .filter((a) => a && a.name && /\\.(exe|dmg|txt)$/i.test(a.name))
+      .map((a) => ({
+        name: String(a.name),
+        size: Number(a.size || 0),
+        downloadUrl: String(a.browser_download_url || a.downloadUrl || ''),
+        digest: typeof a.digest === 'string' ? a.digest.replace(/^sha256:/i, '') : '',
+      }))
+    return {
+      tag: String(r.tag_name || r.tag || ''),
+      name: String(r.name || r.tag_name || r.tag || ''),
+      publishedAt: String(r.published_at || r.publishedAt || r.created_at || ''),
+      prerelease: Boolean(r.prerelease),
+      htmlUrl: String(r.html_url || r.htmlUrl || releasesPageUrl),
+      body: String(r.body || '').trim(),
+      assets,
+    }
+  }
+
+  function renderTimeline(list) {
+    if (!timeline) return
+    if (!list.length) {
+      timeline.innerHTML = '<div class="card rel-empty">' + (isEn ? 'No releases published yet. Check <a href="' + releasesPageUrl + '" target="_blank" rel="noopener">GitHub Releases ↗</a>.' : '暂无已发布版本，请前往 <a href="' + releasesPageUrl + '" target="_blank" rel="noopener">GitHub Releases ↗</a> 查看。') + '</div>'
+      return
+    }
+    timeline.innerHTML = list.map((rel, idx) => {
+      const assets = rel.assets || []
+      const winAsset = assets.find((a) => /setup.*\\.exe$/i.test(a.name)) || assets.find((a) => /\\.exe$/i.test(a.name))
+      const macAsset = assets.find((a) => /\\.dmg$/i.test(a.name))
+      const shaAsset = assets.find((a) => /sha256/i.test(a.name))
+      const hasDl = Boolean(winAsset || macAsset)
+      const dateStr = rel.publishedAt ? rel.publishedAt.slice(0, 10) : ''
+      const digests = [winAsset, macAsset].filter((a) => a && a.digest)
+      return '<article class="rel-item' + (idx === 0 ? ' is-latest' : '') + '">' +
+        '<span class="rel-node" aria-hidden="true"></span>' +
+        '<div class="card rel-card">' +
+          '<div class="rel-card-head">' +
+            '<div class="rel-card-left">' +
+              '<span class="rel-tag">' + escHtml(rel.tag) + '</span>' +
+              (idx === 0 ? '<span class="badge badge-green">' + (isEn ? 'Latest' : '最新版') + '</span>' : '') +
+              (rel.prerelease ? '<span class="badge badge-brand">' + (isEn ? 'Pre-release' : '预览版') + '</span>' : '') +
+              (rel.name && rel.name !== rel.tag ? '<span class="rel-name">' + escHtml(rel.name) + '</span>' : '') +
+            '</div>' +
+            '<div class="rel-card-right">' +
+              (dateStr ? '<time datetime="' + escHtml(rel.publishedAt) + '">' + escHtml(dateStr) + '</time>' : '') +
+              '<a href="' + escHtml(rel.htmlUrl) + '" target="_blank" rel="noopener">GitHub ↗</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="prose rel-body">' + renderSimpleMd(rel.body, hasDl) + '</div>' +
+          (hasDl ? '<div class="rel-assets">' +
+            (winAsset ? '<a class="rel-asset-btn is-primary" href="' + escHtml(winAsset.downloadUrl) + '">' + icoWin + '<span>' + (isEn ? 'Windows Installer' : '下载 Windows 版') + '</span>' + (winAsset.size ? '<span class="rel-asset-size">' + fmtBytes(winAsset.size) + '</span>' : '') + '</a>' : '') +
+            (macAsset ? '<a class="rel-asset-btn" href="' + escHtml(macAsset.downloadUrl) + '">' + icoApple + '<span>' + (isEn ? 'macOS Installer' : '下载 macOS 版') + '</span>' + (macAsset.size ? '<span class="rel-asset-size">' + fmtBytes(macAsset.size) + '</span>' : '') + '</a>' : '') +
+            (shaAsset ? '<a class="rel-asset-btn" href="' + escHtml(shaAsset.downloadUrl) + '" target="_blank" rel="noopener">SHA256SUMS.txt</a>' : '') +
+          '</div>' : '') +
+          (digests.length ? '<details class="rel-sha-drawer"><summary>' + (isEn ? 'Show SHA-256 checksums ▾' : '查看 SHA-256 校验值 ▾') + '</summary><div class="rel-sha-list">' + digests.map((a) => '<div><strong>' + escHtml(a.name) + '</strong><br>' + escHtml(a.digest) + '</div>').join('') + '</div></details>' : '') +
+        '</div>' +
+      '</article>'
+    }).join('')
+  }
+
+  async function syncFromGithub() {
+    if (syncDot) syncDot.classList.add('is-busy')
+    if (refreshBtn) refreshBtn.disabled = true
+    try {
+      const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
+      if (!res.ok) throw new Error('HTTP ' + res.status)
+      const raw = await res.json()
+      const list = Array.isArray(raw) ? raw.filter((r) => r && !r.draft && r.tag_name).map(normalizeGh) : []
+      if (list.length) {
+        renderTimeline(list)
+        if (syncText) syncText.textContent = isEn
+          ? 'Synced live with GitHub · ' + list.length + ' release(s) · Latest ' + list[0].tag
+          : '已实时同步 GitHub · 共 ' + list.length + ' 个版本 · 最新 ' + list[0].tag
+        return
+      }
+    } catch {
+      // Fallback to build-time /releases.json snapshot
+      try {
+        const res = await fetch(fallbackUrl)
+        if (res.ok) {
+          const data = await res.json()
+          const list = Array.isArray(data.releases) ? data.releases.map(normalizeGh) : []
+          if (list.length) {
+            renderTimeline(list)
+            if (syncText) syncText.textContent = isEn
+              ? 'Showing synced mirror · ' + list.length + ' release(s)'
+              : '已展示官网同步快照 · 共 ' + list.length + ' 个版本'
+            return
+          }
+        }
+      } catch {}
+      if (syncText) syncText.textContent = isEn
+        ? 'Showing cached release list (GitHub API unavailable)'
+        : '已展示缓存记录（当前网络无法直连 GitHub API）'
+    } finally {
+      if (syncDot) syncDot.classList.remove('is-busy')
+      if (refreshBtn) refreshBtn.disabled = false
+    }
+  }
+
+  if (refreshBtn) refreshBtn.addEventListener('click', syncFromGithub)
+  syncFromGithub()
+})()
+</script>`
+
+  writePage(`${lang}/releases/index.html`, pageShell({
+    lang, title: t.releasesTitle, description: t.releasesDesc, activeNav: 'releases', routeSuffix: '/releases/', bodyHtml: releasesBody, extraScript: releasesScript,
+  }))
 }
 
 function buildCloudflareMeta(registry, docsZh, docsEn, blogZh, blogEn) {
   const headers = `/registry.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=120
+
+/releases.json
   Access-Control-Allow-Origin: *
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=120
@@ -2347,8 +2756,8 @@ function buildCloudflareMeta(registry, docsZh, docsEn, blogZh, blogEn) {
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`, 'utf8')
 
   const urls = [
-    '/', '/en/', '/en/plugins/', '/en/create/', '/en/docs/', '/en/blog/',
-    '/zh/', '/zh/plugins/', '/zh/create/', '/zh/docs/', '/zh/blog/',
+    '/', '/en/', '/en/plugins/', '/en/create/', '/en/releases/', '/en/docs/', '/en/blog/',
+    '/zh/', '/zh/plugins/', '/zh/create/', '/zh/releases/', '/zh/docs/', '/zh/blog/',
     ...registry.plugins.flatMap((p) => [`/en/plugins/${p.id}/`, `/zh/plugins/${p.id}/`]),
     ...docsEn.map((d) => `/en/docs/${d.slug}/`),
     ...docsZh.map((d) => `/zh/docs/${d.slug}/`),
@@ -2363,6 +2772,7 @@ ensureCleanDir(DIST_DIR)
 copyDirRecursive(PUBLIC_DIR, DIST_DIR)
 buildRoundedFavicon()
 const registry = buildPlugins()
+const releases = await fetchReleasesSnapshot()
 const docsZh = loadMarkdownCollection(path.join(ROOT, 'content', 'docs'), '/zh', false)
 const docsEn = loadMarkdownCollection(path.join(ROOT, 'content', 'docs-en'), '/en', false)
 const blogZh = loadMarkdownCollection(path.join(ROOT, 'content', 'blog'), '/zh', true)
@@ -2371,15 +2781,16 @@ const blogEn = loadMarkdownCollection(path.join(ROOT, 'content', 'blog-en'), '/e
 writeLangRedirectStub('index.html', '/', '声控台 · v2d')
 writeLangRedirectStub('plugins/index.html', '/plugins/', 'Plugin Marketplace')
 writeLangRedirectStub('create/index.html', '/create/', 'AI Plugin Guide')
+writeLangRedirectStub('releases/index.html', '/releases/', 'Release Notes')
 writeLangRedirectStub('docs/index.html', '/docs/', 'Documentation')
 writeLangRedirectStub('blog/index.html', '/blog/', 'Blog')
 for (const p of registry.plugins) {
   writeLangRedirectStub(`plugins/${p.id}/index.html`, `/plugins/${p.id}/`, p.name)
 }
 
-buildLangSite('zh', registry, docsZh, blogZh)
-buildLangSite('en', registry, docsEn, blogEn)
+buildLangSite('zh', registry, docsZh, blogZh, releases)
+buildLangSite('en', registry, docsEn, blogEn, releases)
 buildMachineSpecs(registry)
 buildCloudflareMeta(registry, docsZh, docsEn, blogZh, blogEn)
 
-console.log(`Built product site: ${registry.plugins.length} plugins, ${docsEn.length}/${docsZh.length} docs, ${blogEn.length}/${blogZh.length} blog posts -> ${DIST_DIR}`)
+console.log(`Built product site: ${registry.plugins.length} plugins, ${releases.length} releases, ${docsEn.length}/${docsZh.length} docs, ${blogEn.length}/${blogZh.length} blog posts -> ${DIST_DIR}`)
