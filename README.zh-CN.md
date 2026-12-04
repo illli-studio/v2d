@@ -203,15 +203,20 @@ flowchart LR
 <div align="center">
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="public/assets/readme/qr-mp.webp" width="160" alt="声控台微信小程序码" /><br/>
+    <td align="center" width="33%">
+      <img src="public/assets/readme/qr-mp.webp" width="150" alt="声控台微信小程序码" /><br/>
       <strong>微信小程序</strong><br/>
       <sub>微信扫一扫立即配对使用</sub>
     </td>
-    <td align="center" width="50%">
-      <img src="public/assets/readme/qr-qq.webp" width="160" alt="声控台官方 QQ 交流群" /><br/>
-      <strong>官方 QQ 交流群</strong><br/>
-      <sub>玩法交流、反馈建议、插件定制与内测尝鲜</sub>
+    <td align="center" width="33%">
+      <img src="public/assets/readme/qr-wechat.webp" width="150" alt="声控台官方微信交流群" /><br/>
+      <strong>官方微信群（推荐）</strong><br/>
+      <sub>微信扫一扫 · 交流玩法与反馈</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="public/assets/readme/qr-qq.webp" width="150" alt="声控台官方 QQ 交流群" /><br/>
+      <strong>官方 QQ 群</strong><br/>
+      <sub>手机 QQ 扫一扫 · 插件定制与内测</sub>
     </td>
   </tr>
 </table>

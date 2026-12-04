@@ -203,15 +203,20 @@ Read https://v2d.illli.cc/llms.txt and https://v2d.illli.cc/plugin-spec.md, then
 <div align="center">
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="public/assets/readme/qr-mp.webp" width="160" alt="v2d WeChat Mini Program" /><br/>
+    <td align="center" width="33%">
+      <img src="public/assets/readme/qr-mp.webp" width="150" alt="v2d WeChat Mini Program" /><br/>
       <strong>WeChat Mini Program</strong><br/>
       <sub>Scan with WeChat to pair &amp; control</sub>
     </td>
-    <td align="center" width="50%">
-      <img src="public/assets/readme/qr-qq.webp" width="160" alt="v2d Official QQ Group" /><br/>
-      <strong>Official QQ Community</strong><br/>
-      <sub>Feedback, tips, early updates &amp; custom plugins</sub>
+    <td align="center" width="33%">
+      <img src="public/assets/readme/qr-wechat.webp" width="150" alt="v2d Official WeChat Group" /><br/>
+      <strong>WeChat Community (Recommended)</strong><br/>
+      <sub>Scan with WeChat for tips &amp; feedback</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="public/assets/readme/qr-qq.webp" width="150" alt="v2d Official QQ Group" /><br/>
+      <strong>QQ Community</strong><br/>
+      <sub>Scan with QQ for updates &amp; plugins</sub>
     </td>
   </tr>
 </table>

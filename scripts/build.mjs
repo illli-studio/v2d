@@ -864,6 +864,20 @@ html.no-announce .site-announce { opacity: 0; border-bottom-color: transparent; 
 .v2d-qr-img-wrap img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .v2d-qr-card h3 { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
 .v2d-qr-card p { margin-top: 6px; font-size: 13px; color: var(--ink2); line-height: 1.55; }
+.v2d-qr-tabs {
+  display: inline-flex; padding: 3px; border-radius: 999px;
+  background: rgba(20, 21, 24, 0.055); margin-bottom: 14px;
+}
+.v2d-qr-tab {
+  border: 0; background: transparent; color: var(--ink2);
+  font-family: inherit; font-size: 12.5px; font-weight: 600;
+  padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.v2d-qr-tab.active {
+  background: #fff; color: var(--ink);
+  box-shadow: 0 2px 8px rgba(20, 21, 24, 0.08);
+}
 
 /* Centered Airy Hero Showcase Frame */
 .v2d-stage-frame {
@@ -1338,8 +1352,8 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
 <div class="site-announce" id="site-announce" role="region" aria-label="${lang === 'en' ? 'Announcement' : '网站公告'}">
   <div class="announce-inner">
     <span class="announce-pill"><span class="announce-dot" aria-hidden="true"></span>${lang === 'en' ? 'Community' : '官方社群'}</span>
-    <span class="announce-text">${lang === 'en' ? 'Join the official v2d QQ Group for tips, feedback & custom plugins' : '声控台 v2d 官方用户交流群已开放 · 反馈建议、玩法交流与插件定制'}</span>
-    <button type="button" class="announce-cta" data-open-qq-qr>${lang === 'en' ? 'Join QQ Group ›' : '加入 QQ 群 ›'}</button>
+    <span class="announce-text">${lang === 'en' ? 'Join the official v2d Community (WeChat & QQ) for tips, feedback & custom plugins' : '声控台 v2d 官方微信 / QQ 交流群已开放 · 反馈建议、玩法交流与插件定制'}</span>
+    <button type="button" class="announce-cta" data-open-qq-qr>${lang === 'en' ? 'Join Community ›' : '加入交流群 ›'}</button>
   </div>
   <button type="button" class="announce-close" id="announce-close" aria-label="${lang === 'en' ? 'Dismiss announcement' : '关闭公告'}">&times;</button>
 </div>
@@ -1371,18 +1385,31 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
     <span class="footer-sep">｜</span>
     <a href="https://github.com/${SITE_REPO}" target="_blank" rel="noopener">${esc(t.footerRepo)}</a>
     <span class="footer-sep">｜</span>
-    <a href="#qq-group" data-open-qq-qr>${lang === 'en' ? 'QQ Group' : '加入 QQ 群'}</a>
+    <a href="#community" data-open-qq-qr>${lang === 'en' ? 'Community' : '加入交流群'}</a>
   </div>
   <div>© ${new Date().getFullYear()} ${esc(t.footerRights)}</div>
 </footer>
 <div class="v2d-qr-modal" id="v2d-qq-modal" role="dialog" aria-modal="true" aria-labelledby="v2d-qq-title" hidden>
   <div class="v2d-qr-card">
     <button type="button" class="v2d-qr-close" id="v2d-qq-close" aria-label="${lang === 'en' ? 'Close' : '关闭'}">&times;</button>
-    <div class="v2d-qr-img-wrap">
-      <img src="/assets/qq-group-qr.webp" alt="${lang === 'en' ? 'v2d Official QQ Group QR Code' : '声控台官方 QQ 交流群二维码'}" width="255" height="235" decoding="async">
+    <div class="v2d-qr-tabs" role="tablist">
+      <button type="button" class="v2d-qr-tab active" data-comm-tab="wechat">${lang === 'en' ? 'WeChat Group' : '微信群'}</button>
+      <button type="button" class="v2d-qr-tab" data-comm-tab="qq">${lang === 'en' ? 'QQ Group' : 'QQ 群'}</button>
     </div>
-    <h3 id="v2d-qq-title">${lang === 'en' ? 'v2d Official QQ Group' : '声控台 · 官方 QQ 交流群'}</h3>
-    <p>${lang === 'en' ? 'Scan with QQ to join — tips, feedback, early updates & custom plugins.' : '手机 QQ 扫一扫加入 · 交流玩法、反馈建议与插件定制'}</p>
+    <div id="v2d-comm-wechat">
+      <div class="v2d-qr-img-wrap">
+        <img src="/assets/wechat-group-qr.webp" alt="${lang === 'en' ? 'v2d Official WeChat Group QR Code' : '声控台官方微信交流群二维码'}" width="286" height="283" decoding="async">
+      </div>
+      <h3 id="v2d-qq-title">${lang === 'en' ? 'v2d Official WeChat Group' : '声控台 · 官方微信交流群'}</h3>
+      <p>${lang === 'en' ? 'Scan with WeChat to join — tips, feedback, early updates & custom plugins.' : '微信扫一扫加入 · 交流玩法、反馈建议与插件定制'}</p>
+    </div>
+    <div id="v2d-comm-qq" hidden>
+      <div class="v2d-qr-img-wrap">
+        <img src="/assets/qq-group-qr.webp" alt="${lang === 'en' ? 'v2d Official QQ Group QR Code' : '声控台官方 QQ 交流群二维码'}" width="255" height="235" decoding="async">
+      </div>
+      <h3>${lang === 'en' ? 'v2d Official QQ Group' : '声控台 · 官方 QQ 交流群'}</h3>
+      <p>${lang === 'en' ? 'Scan with QQ to join — tips, feedback, early updates & custom plugins.' : '手机 QQ 扫一扫加入 · 交流玩法、反馈建议与插件定制'}</p>
+    </div>
   </div>
 </div>
 <script>
@@ -1416,6 +1443,17 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
     if (qqClose) qqClose.addEventListener('click', closeQq)
     qqModal.addEventListener('click', (e) => { if (e.target === qqModal) closeQq() })
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !qqModal.hidden) closeQq() })
+    const commTabs = qqModal.querySelectorAll('[data-comm-tab]')
+    const paneWx = document.getElementById('v2d-comm-wechat')
+    const paneQq = document.getElementById('v2d-comm-qq')
+    commTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-comm-tab')
+        commTabs.forEach((b) => b.classList.toggle('active', b === btn))
+        if (paneWx) paneWx.hidden = target !== 'wechat'
+        if (paneQq) paneQq.hidden = target !== 'qq'
+      })
+    })
   }
 })()
 document.querySelectorAll('[data-set-lang]').forEach((a) => {
