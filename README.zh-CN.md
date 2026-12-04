@@ -2,7 +2,7 @@
 
 <br/>
 
-<img src="public/assets/logo.png" width="76" height="76" alt="声控台 v2d logo" />
+<img src="public/assets/readme/logo-rounded.png" width="76" height="76" alt="声控台 v2d logo" />
 
 <h1>声控台 · v2d</h1>
 
@@ -29,73 +29,68 @@
   </sub>
 </p>
 
-<br/>
-
-<a href="https://v2d.illli.cc/zh/">
-  <img src="public/assets/hero-showcase.webp" width="100%" alt="声控台 v2d 桌面端与微信小程序主视觉" />
-</a>
-
 </div>
 
-<br/>
+## 核心特色
 
-> **关于本仓库**  
-> `illli-studio/v2d` 是 **声控台（v2d）** 的官方公开仓库，用于发布 **Windows / macOS 官方安装包**、托管开放的 **声明式插件广场**（`plugins/`）、提供面向 AI Agent 的机器可读规范（`llms.txt`、`plugin-spec.md`、`registry.json`），以及驱动双语官网（[v2d.illli.cc](https://v2d.illli.cc/zh/)）。
+<table>
+  <tr>
+    <td width="25%" valign="top">
+      <strong>🎙️ 48 kHz 局域网无线麦</strong><br/><br/>
+      <sub>本地 Wi-Fi 直传无压缩 PCM 音频至 <code>VB-Cable</code>（Win）或内置 <code>V2DMicrophone</code>（Mac），<strong>零云端中转、超低延迟</strong>。</sub>
+    </td>
+    <td width="25%" valign="top">
+      <strong>📱 微信扫码免装 App</strong><br/><br/>
+      <sub>打开 <strong>微信小程序</strong> 扫桌面码即连。远程放行 AI Agent、控 OBS 录播、PPT 翻页或切歌，一划搞定。</sub>
+    </td>
+    <td width="25%" valign="top">
+      <strong>⚡ Win / Mac 原生引擎</strong><br/><br/>
+      <sub>原生打通 Windows UIA 与 macOS Accessibility / CGEvent，语义键 <code>Mod</code> 自动适配 <code>Ctrl</code> / <code>⌘</code>。</sub>
+    </td>
+    <td width="25%" valign="top">
+      <strong>🤖 AI 现场写插件</strong><br/><br/>
+      <sub>纯声明式 JSON（<code>schemaVersion: 2</code>），把 <code>llms.txt</code> 发给 Cursor 或 Claude Code，几秒写入本机插件目录即用。</sub>
+    </td>
+  </tr>
+</table>
 
----
-
-## 为什么用声控台 · v2d？
-
-| 核心能力 | 说明 |
-| :--- | :--- |
-| **🎙️ 48 kHz 局域网无线麦** | 手机收音经本地 Wi-Fi 直入电脑虚拟麦克风（Windows 支持 `VB-Cable`，macOS 内置 `V2DMicrophone` CoreAudio 驱动）。**零云端中转、超低延迟、隐私完全可控。** |
-| **📱 手机滑动控制中枢** | 微信扫码即开 **微信小程序**（无需下载安装手机 App），一键触发桌面快捷键、远程审批 AI Agent、控制 OBS 录播、PPT 翻页或切歌。 |
-| **⚡ Win / Mac 双端原生执行** | 底层打通 **Windows（UIA / SendInput）** 与 **macOS（Accessibility / CGEvent）**；语义快捷键 `Mod` 自动在 Windows 映射为 `Ctrl`，在 macOS 映射为 `⌘`。 |
-| **🧩 开放声明式插件生态** | 每个应用联动都是纯 JSON 清单（`schemaVersion: 2`），不含黑盒脚本；在桌面端插件广场一键安装，手机端卡片即刻同步。 |
-| **🤖 AI 原生现场写插件** | 不用自己手写 JSON。把 [`llms.txt`](https://v2d.illli.cc/llms.txt) 扔给 Cursor、Claude Code 或 Codex，几秒钟就能直接往你本机插件目录写出双端可用插件。 |
-
----
+<div align="center">
+  <a href="https://v2d.illli.cc/zh/">
+    <img src="public/assets/readme/hero-rounded.webp" width="100%" alt="声控台 v2d 桌面端与微信小程序主视觉" />
+  </a>
+</div>
 
 ## 典型使用场景
 
 <table>
   <tr>
-    <td align="center" width="33%">
-      <img src="public/assets/scenario-1.webp" width="260" alt="AI 编程审批" /><br/>
-      <strong>AI 编程远程审批</strong><br/>
-      <sub>离开工位也能一键放行 Cursor / Claude Code 任务</sub>
+    <td align="center" width="20%">
+      <img src="public/assets/readme/scenario-1.webp" width="100%" alt="AI 编程审批" /><br/>
+      <strong>AI 编程审批</strong><br/>
+      <sub>离开工位一键放行 Agent</sub>
     </td>
-    <td align="center" width="33%">
-      <img src="public/assets/scenario-2.webp" width="260" alt="局域网无线麦" /><br/>
-      <strong>无缆局域网无线麦</strong><br/>
-      <sub>48 kHz PCM 语音经 Wi-Fi 清晰直达电脑</sub>
+    <td align="center" width="20%">
+      <img src="public/assets/readme/scenario-2.webp" width="100%" alt="局域网无线麦" /><br/>
+      <strong>无缆无线麦</strong><br/>
+      <sub>48 kHz 本地 Wi-Fi 收音</sub>
     </td>
-    <td align="center" width="33%">
-      <img src="public/assets/scenario-3.webp" width="260" alt="OBS 录课与直播" /><br/>
-      <strong>录课与直播控台</strong><br/>
-      <sub>不切窗口，隔空一键控制 OBS 录制、推流与静音</sub>
+    <td align="center" width="20%">
+      <img src="public/assets/readme/scenario-3.webp" width="100%" alt="OBS 录课与直播" /><br/>
+      <strong>录课与直播</strong><br/>
+      <sub>不切窗口隔空控 OBS</sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="public/assets/scenario-4.webp" width="260" alt="无线演示翻页" /><br/>
-      <strong>无线演示翻页中控</strong><br/>
-      <sub>告别翻页笔，一套卡片通吃 PPT / WPS / Keynote</sub>
+    <td align="center" width="20%">
+      <img src="public/assets/readme/scenario-4.webp" width="100%" alt="无线演示翻页" /><br/>
+      <strong>演示翻页</strong><br/>
+      <sub>通吃 PPT / WPS / Keynote</sub>
     </td>
-    <td align="center" width="33%">
-      <img src="public/assets/scenario-5.webp" width="260" alt="AI 原生插件" /><br/>
-      <strong>AI 现场生成插件</strong><br/>
-      <sub>让 AI 直接生成 <code>plugin.json</code>，点击扫描立刻上手机</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="public/assets/miniprogram-qr.webp" width="168" alt="声控台微信小程序码" /><br/>
-      <strong>微信扫码即开小程序</strong><br/>
-      <sub>无需装 App，同 Wi-Fi 下扫码秒连电脑</sub>
+    <td align="center" width="20%">
+      <img src="public/assets/readme/scenario-5.webp" width="100%" alt="AI 原生插件" /><br/>
+      <strong>AI 写插件</strong><br/>
+      <sub>现场生成 <code>plugin.json</code></sub>
     </td>
   </tr>
 </table>
-
----
 
 ## 工作原理一览
 
@@ -115,8 +110,6 @@ flowchart LR
   Desktop <--> Hooks
 ```
 
----
-
 ## 下载与三步上手
 
 前往 [**GitHub Releases**](https://github.com/illli-studio/v2d/releases/latest)、[**版本记录页**](https://v2d.illli.cc/zh/releases/) 或 [**官网下载区**](https://v2d.illli.cc/zh/#download) 获取最新客户端：
@@ -129,8 +122,6 @@ flowchart LR
 1. **安装并打开桌面端**：在 Windows 或 macOS 上启动 **声控台 · v2d**。
 2. **同 Wi-Fi 扫码配对**：手机与电脑连接同一局域网，用微信扫桌面二维码打开小程序即连。
 3. **软件内一键装插件**：进入桌面端 **应用插件 → 插件广场** 安装所需卡片，手机端自动同步。
-
----
 
 ## 官方插件广场
 
@@ -146,13 +137,9 @@ flowchart LR
 | 📊 **PPT / WPS / Keynote 演示遥控** | 办公演示 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/powerpoint/) |
 | 🎵 **音乐遥控** | 影音直播 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/music-remote/) |
 
----
-
 ## 🤖 写给 AI Agent / LLM 的快速接入指南
 
 > **Agent 阅读提示：** 本仓库与 `v2d.illli.cc` 提供标准化的机器可读规范，Cursor、Claude Code、Codex、Windsurf、ChatGPT 等编程助手可直接阅读并自动生成完全合法的 v2d 双端插件。
-
-### 机器可读入口
 
 | 接口地址 | 用途 |
 | :--- | :--- |
@@ -161,15 +148,11 @@ flowchart LR
 | `https://v2d.illli.cc/registry.json` | 插件广场全量索引与下载元信息 |
 | `https://v2d.illli.cc/releases.json` | 桌面端已发布版本快照 |
 
-### 本机插件目录（落盘即热加载）
-
-AI 为用户在本机生成插件时，可直接写入以下目录，随后提示用户在桌面端 **应用插件** 页点击 **扫描本机** 即可生效：
-
+**本机插件目录（落盘后点「扫描本机」即生效）：**
 - **Windows**：`%APPDATA%\dev.v2d.desktop\plugins\<插件ID>\plugin.json`
 - **macOS**：`~/Library/Application Support/dev.v2d.desktop/plugins/<插件ID>/plugin.json`
 
-### 给用户的「一键让 AI 写插件」提示词
-
+**一键让 AI 写插件提示词：**
 ```text
 请先阅读 https://v2d.illli.cc/llms.txt 和 https://v2d.illli.cc/plugin-spec.md，帮我为「软件名称」编写一个支持 Windows 与 macOS 双端的 v2d 声控台插件（schemaVersion: 2），包含最常用的高频操作，快捷键使用语义键 "Mod"，图标用合适的 Emoji，并直接保存到我电脑的 v2d 本机插件目录中，方便我点一下扫描直接使用。
 ```
@@ -209,32 +192,11 @@ AI 为用户在本机生成插件时，可直接写入以下目录，随后提�
 }
 ```
 
-> 核心约定：`"Mod"` 在 Windows 自动映射为 `Ctrl`、在 macOS 自动映射为 `⌘`；`id` 使用小写短横线命名；`"icon"` 可直接填 Emoji，也可在同目录放 `icon.svg`。
+> `"Mod"` 在 Windows 自动映射为 `Ctrl`、在 macOS 自动映射为 `⌘`；`id` 使用小写短横线命名；`"icon"` 可直接填 Emoji 或在同目录放 `icon.svg`。
 
 </details>
 
-### 贡献插件到官方广场
-
-1. Fork `illli-studio/v2d`，新增 `plugins/<id>/plugin.json`（可选同目录 `icon.svg`，或直接在 `icon` 填 Emoji）。
-2. 本地执行校验与构建（Node.js 18+，零外部依赖）：
-   ```bash
-   npm run build
-   ```
-3. 向 `main` 分支提交 Pull Request，CI 自动校验并同步至官网插件广场。
-
----
-
-## 仓库目录结构
-
-```text
-plugins/<id>/plugin.json   # 官方与社区声明式插件（schemaVersion: 2）
-content/docs/ & docs-en/   # 中英双语产品与插件文档
-content/blog/ & blog-en/   # 中英双语产品更新与实践文章
-public/assets/             # 网页优化版 WebP 主视觉、场景图、图标与二维码
-scripts/build.mjs          # 零依赖构建脚本（生成官网 dist、registry.json 与 llms.txt）
-```
-
----
+**贡献到官方广场：** Fork `illli-studio/v2d`，新增 `plugins/<id>/plugin.json`，运行 `npm run build`（Node.js 18+，零依赖），向 `main` 提 PR 即可。
 
 ## 交流与反馈
 
@@ -242,12 +204,12 @@ scripts/build.mjs          # 零依赖构建脚本（生成官网 dist、registr
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="public/assets/miniprogram-qr.webp" width="156" alt="声控台微信小程序码" /><br/>
+      <img src="public/assets/readme/qr-mp.webp" width="160" alt="声控台微信小程序码" /><br/>
       <strong>微信小程序</strong><br/>
       <sub>微信扫一扫立即配对使用</sub>
     </td>
     <td align="center" width="50%">
-      <img src="public/assets/qq-group-qr.webp" width="156" alt="声控台官方 QQ 交流群" /><br/>
+      <img src="public/assets/readme/qr-qq.webp" width="160" alt="声控台官方 QQ 交流群" /><br/>
       <strong>官方 QQ 交流群</strong><br/>
       <sub>玩法交流、反馈建议、插件定制与内测尝鲜</sub>
     </td>
@@ -255,12 +217,7 @@ scripts/build.mjs          # 零依赖构建脚本（生成官网 dist、registr
 </table>
 </div>
 
-- 🌐 官方网站：[v2d.illli.cc](https://v2d.illli.cc/zh/)
-- 📖 使用文档：[v2d.illli.cc/zh/docs/](https://v2d.illli.cc/zh/docs/)
-- 🏷️ 版本记录：[v2d.illli.cc/zh/releases/](https://v2d.illli.cc/zh/releases/)
-- 💬 问题反馈与插件许愿：[GitHub Issues](https://github.com/illli-studio/v2d/issues)
-
----
+- 🌐 官网：[v2d.illli.cc](https://v2d.illli.cc/zh/) · 📖 文档：[v2d.illli.cc/zh/docs/](https://v2d.illli.cc/zh/docs/) · 🏷️ 版本记录：[v2d.illli.cc/zh/releases/](https://v2d.illli.cc/zh/releases/) · 💬 [GitHub Issues](https://github.com/illli-studio/v2d/issues)
 
 ## 开源协议
 
