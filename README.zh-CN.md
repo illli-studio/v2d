@@ -154,13 +154,14 @@ flowchart LR
 | `https://v2d.illli.cc/registry.json` | 插件广场全量索引与下载元信息 |
 | `https://v2d.illli.cc/releases.json` | 桌面端已发布版本快照 |
 
-**本机插件目录（落盘后点「扫描本机」即生效）：**
+**本机插件目录 & 内置 `v2d` CLI（桌面端「设置 → 命令行工具」一键安装）：**
 - **Windows**：`%APPDATA%\dev.v2d.desktop\plugins\<插件ID>\plugin.json`
 - **macOS**：`~/Library/Application Support/dev.v2d.desktop/plugins/<插件ID>/plugin.json`
+- **自助诊断与热重载闭环**：`v2d doctor`（环境体检）→ `v2d windows` / `v2d apps`（探测真实窗口与 AppID）→ `v2d validate plugin.json`（真实 Rust 解析器校验）→ `v2d reload`（热重载）→ `v2d test <id> <action>`（实测动作）
 
-**一键让 AI 写插件提示词：**
+**一键让 AI 写插件 / 修插件提示词：**
 ```text
-请先阅读 https://v2d.illli.cc/llms.txt 和 https://v2d.illli.cc/plugin-spec.md，帮我为「软件名称」编写一个支持 Windows 与 macOS 双端的 v2d 声控台插件（schemaVersion: 2），包含最常用的高频操作，快捷键使用语义键 "Mod"，图标用合适的 Emoji，并直接保存到我电脑的 v2d 本机插件目录中，方便我点一下扫描直接使用。
+请先运行 v2d doctor 和 v2d windows 了解我电脑上的真实窗口与插件状态，再阅读 https://v2d.illli.cc/llms.txt 和 https://v2d.illli.cc/plugin-spec.md，帮我为「软件名称」编写或修复一个支持 Windows 与 macOS 双端的 v2d 声控台插件（schemaVersion: 2），保存到本机插件目录后运行 v2d validate 和 v2d reload 验证生效。
 ```
 
 <details>

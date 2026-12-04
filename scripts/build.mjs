@@ -1600,6 +1600,27 @@ After saving \`plugin.json\` to the folder above, click **Plugins → Scan** ins
     - \`{ "type": "uia", "target": "approve" | "stop" | "new_chat" | "voice" | "dictate" | "composer" }\` (Windows UIA & macOS Accessibility AXUIElement)
     - \`{ "type": "reset" }\`
 
+## Built-in \`v2d\` CLI & Localhost Diagnostic API (Self-Healing Loop for AI Agents)
+Install the zero-dependency \`v2d\` CLI in one click via **v2d Desktop → Settings → v2d CLI**, or call \`http://127.0.0.1:39472\` directly while v2d Desktop is running:
+
+| CLI Command | Localhost Endpoint | Purpose |
+| :--- | :--- | :--- |
+| \`v2d status\` | \`GET /v1/status\` | Desktop version, OS/arch, plugins directory path |
+| \`v2d doctor\` | \`GET /v1/doctor\` | Full health check of installed plugins, paths & live status |
+| \`v2d windows [query]\` | \`GET /v1/windows?q=...\` | List real visible desktop windows seen by v2d's native engine |
+| \`v2d apps [query]\` | \`GET /v1/apps?q=...\` | List installed Windows StartApps / macOS \`.app\` bundles |
+| \`v2d plugins\` | \`GET /v1/plugins\` | Full JSON state of installed plugins |
+| \`v2d validate <file>\` | \`POST /v1/plugins/validate\` | Validate \`plugin.json\` schema, \`when\`, \`uia.target\`, and \`chord\` / \`chordMac\` against the real Rust parser |
+| \`v2d reload\` | \`POST /v1/plugins/reload\` | Hot-reload all plugins from disk & push updated cards to phone |
+| \`v2d test <id> <action> [text]\` | \`POST /v1/plugins/:id/action\` | Live-execute a plugin action for immediate end-to-end verification |
+| \`v2d toggle <id> on\\|off\` | \`POST /v1/plugins/:id/toggle\` | Enable or disable a plugin |
+
+Recommended AI Agent workflow:
+1. Run \`v2d windows <app>\` and \`v2d apps <app>\` to capture real window titles, process names, and AppIDs (never guess!).
+2. Write \`plugin.json\` into the local plugins folder (returned by \`v2d status\`).
+3. Run \`v2d validate <path/to/plugin.json>\` until \`ok: true\`.
+4. Run \`v2d reload\` and verify with \`v2d test <id> focus\` (or another action).
+
 ## Contributing to the Official Marketplace
 1. Fork https://github.com/${SITE_REPO}
 2. Add \`plugins/<id>/plugin.json\` (and optional \`icon.svg\`)
@@ -1612,9 +1633,16 @@ After saving \`plugin.json\` to the folder above, click **Plugins → Scan** ins
 > Official website: ${SITE_ORIGIN}
 > Public Releases & Plugin Repo: https://github.com/${SITE_REPO}
 
-## For AI Agents Building Plugins
+## For AI Agents Building or Repairing Plugins
 - Complete Spec: ${SITE_ORIGIN}/plugin-spec.md
 - Live Marketplace JSON: ${SITE_ORIGIN}/registry.json
+- Localhost API (when v2d Desktop is running): http://127.0.0.1:39472
+- Built-in CLI (1-click install in Desktop → Settings → v2d CLI):
+  - \`v2d doctor\` — diagnose environment & plugin detection
+  - \`v2d windows [query]\` / \`v2d apps [query]\` — inspect real live windows & installed AppIDs
+  - \`v2d validate <plugin.json>\` — validate schema & hotkeys with the real Rust parser
+  - \`v2d reload\` — hot-reload plugins from disk
+  - \`v2d test <id> <action> [text]\` — live-test a plugin action
 - Windows Local Plugin Path: %APPDATA%\\dev.v2d.desktop\\plugins\\<id>\\plugin.json
 - macOS Local Plugin Path: ~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json
 

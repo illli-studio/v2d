@@ -154,13 +154,14 @@ All official plugins can be installed with one click inside **v2d Desktop → Pl
 | `https://v2d.illli.cc/registry.json` | Live JSON index of all marketplace plugins & download URLs |
 | `https://v2d.illli.cc/releases.json` | Build-time snapshot of published desktop releases |
 
-**Local Plugin Directories (Instant Hot-Load via Plugins → Scan):**
+**Local Plugin Directories & Built-in `v2d` CLI (1-Click Install in Desktop → Settings → v2d CLI):**
 - **Windows:** `%APPDATA%\dev.v2d.desktop\plugins\<plugin-id>\plugin.json`
 - **macOS:** `~/Library/Application Support/dev.v2d.desktop/plugins/<plugin-id>/plugin.json`
+- **Self-Healing Loop for Agents:** `v2d doctor` → `v2d windows` / `v2d apps` → `v2d validate plugin.json` → `v2d reload` → `v2d test <id> <action>`
 
 **Copy-Paste Prompt for Users:**
 ```text
-Read https://v2d.illli.cc/llms.txt and https://v2d.illli.cc/plugin-spec.md, then create a dual-OS (Windows + macOS) v2d plugin (schemaVersion: 2) for <APP_NAME> with its most useful actions, using semantic "Mod" shortcuts and an Emoji icon. Write it directly to my local v2d plugins folder so I can click Scan in v2d Desktop right away.
+First run `v2d doctor` and `v2d windows` to inspect my live desktop environment, then read https://v2d.illli.cc/llms.txt and https://v2d.illli.cc/plugin-spec.md. Create or repair a dual-OS (Windows + macOS) v2d plugin (schemaVersion: 2) for <APP_NAME>, save it to my local v2d plugins folder, and verify it with `v2d validate` and `v2d reload`.
 ```
 
 <details>

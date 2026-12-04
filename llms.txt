@@ -3,9 +3,16 @@
 > Official website: https://v2d.illli.cc
 > Public Releases & Plugin Repo: https://github.com/illli-studio/v2d
 
-## For AI Agents Building Plugins
+## For AI Agents Building or Repairing Plugins
 - Complete Spec: https://v2d.illli.cc/plugin-spec.md
 - Live Marketplace JSON: https://v2d.illli.cc/registry.json
+- Localhost API (when v2d Desktop is running): http://127.0.0.1:39472
+- Built-in CLI (1-click install in Desktop → Settings → v2d CLI):
+  - `v2d doctor` — diagnose environment & plugin detection
+  - `v2d windows [query]` / `v2d apps [query]` — inspect real live windows & installed AppIDs
+  - `v2d validate <plugin.json>` — validate schema & hotkeys with the real Rust parser
+  - `v2d reload` — hot-reload plugins from disk
+  - `v2d test <id> <action> [text]` — live-test a plugin action
 - Windows Local Plugin Path: %APPDATA%\dev.v2d.desktop\plugins\<id>\plugin.json
 - macOS Local Plugin Path: ~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json
 
