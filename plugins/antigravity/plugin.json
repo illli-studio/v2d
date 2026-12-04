@@ -33,6 +33,7 @@
       "antigravity"
     ],
     "exePaths": [
+      "$LOCALAPPDATA/Programs/antigravity/Antigravity.exe",
       "$LOCALAPPDATA/Programs/Antigravity/Antigravity.exe",
       "/Applications/Antigravity.app"
     ],
@@ -69,11 +70,24 @@
       }
     },
     {
+      "id": "voice_input",
+      "label": "语音输入",
+      "hint": "开口转文字",
+      "icon": "mic",
+      "kind": "primary",
+      "when": "running",
+      "autoMic": true,
+      "exec": {
+        "type": "uia",
+        "target": "composer"
+      }
+    },
+    {
       "id": "focus",
       "label": "切到窗口",
       "hint": "置顶到最前",
       "icon": "window",
-      "kind": "primary",
+      "kind": "secondary",
       "when": "running",
       "exec": {
         "type": "focus"
@@ -97,7 +111,7 @@
       "label": "接受 / 确认",
       "hint": "Mod + Enter",
       "icon": "check",
-      "kind": "primary",
+      "kind": "secondary",
       "when": "running",
       "exec": {
         "type": "hotkey",

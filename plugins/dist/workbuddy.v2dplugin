@@ -34,6 +34,8 @@
       "codebuddy"
     ],
     "exePaths": [
+      "$PROGRAMFILES/WorkBuddy/WorkBuddy.exe",
+      "$PROGRAMFILES/WorkBuddyAI/WorkBuddy.exe",
       "$LOCALAPPDATA/Programs/WorkBuddy/WorkBuddy.exe",
       "$LOCALAPPDATA/Programs/CodeBuddy CN/CodeBuddy CN.exe",
       "$LOCALAPPDATA/workbuddy-ai/WorkBuddy.exe",

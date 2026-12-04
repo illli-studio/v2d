@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/illli-studio/v2d",
-  "generatedAt": "2026-12-04T04:30:04.185Z",
+  "generatedAt": "2026-12-04T04:53:36.967Z",
   "categories": [
     {
       "id": "all",
@@ -55,10 +55,10 @@
       "previewActions": [
         "启动 Antigravity",
         "刷新状态",
+        "语音输入",
         "切到窗口",
         "AI 对话面板",
-        "接受 / 确认",
-        "停止 / 取消"
+        "接受 / 确认"
       ],
       "downloadPath": "plugins/dist/antigravity.v2dplugin",
       "downloadUrl": "https://v2d.illli.cc/downloads/antigravity.v2dplugin",
@@ -99,6 +99,7 @@
             "antigravity"
           ],
           "exePaths": [
+            "$LOCALAPPDATA/Programs/antigravity/Antigravity.exe",
             "$LOCALAPPDATA/Programs/Antigravity/Antigravity.exe",
             "/Applications/Antigravity.app"
           ],
@@ -135,11 +136,24 @@
             }
           },
           {
+            "id": "voice_input",
+            "label": "语音输入",
+            "hint": "开口转文字",
+            "icon": "mic",
+            "kind": "primary",
+            "when": "running",
+            "autoMic": true,
+            "exec": {
+              "type": "uia",
+              "target": "composer"
+            }
+          },
+          {
             "id": "focus",
             "label": "切到窗口",
             "hint": "置顶到最前",
             "icon": "window",
-            "kind": "primary",
+            "kind": "secondary",
             "when": "running",
             "exec": {
               "type": "focus"
@@ -163,7 +177,7 @@
             "label": "接受 / 确认",
             "hint": "Mod + Enter",
             "icon": "check",
-            "kind": "primary",
+            "kind": "secondary",
             "when": "running",
             "exec": {
               "type": "hotkey",
@@ -2139,6 +2153,7 @@
             "visual studio code"
           ],
           "exePaths": [
+            "$PROGRAMFILES/Microsoft VS Code/Code.exe",
             "$LOCALAPPDATA/Programs/Microsoft VS Code/Code.exe",
             "/Applications/Visual Studio Code.app"
           ],
@@ -2482,6 +2497,8 @@
             "codebuddy"
           ],
           "exePaths": [
+            "$PROGRAMFILES/WorkBuddy/WorkBuddy.exe",
+            "$PROGRAMFILES/WorkBuddyAI/WorkBuddy.exe",
             "$LOCALAPPDATA/Programs/WorkBuddy/WorkBuddy.exe",
             "$LOCALAPPDATA/Programs/CodeBuddy CN/CodeBuddy CN.exe",
             "$LOCALAPPDATA/workbuddy-ai/WorkBuddy.exe",
