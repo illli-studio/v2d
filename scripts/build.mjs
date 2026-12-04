@@ -635,7 +635,9 @@ const STYLES = `
   --green-soft: rgba(34, 197, 94, 0.12);
   --radius: 24px;
   --header-h: 76px;
+  --announce-h: 38px;
 }
+html.no-announce { --announce-h: 0px; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; overflow-y: scroll; scrollbar-gutter: stable; }
 body {
@@ -652,12 +654,59 @@ a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 
+/* Refined Top Announcement Bar */
+.site-announce {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 65;
+  height: var(--announce-h); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 44px;
+  background: linear-gradient(90deg, rgba(232, 228, 255, 0.86) 0%, rgba(246, 245, 255, 0.92) 50%, rgba(232, 228, 255, 0.86) 100%);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border-bottom: 1px solid rgba(91, 82, 245, 0.11);
+  transition: height 0.22s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+html.no-announce .site-announce { opacity: 0; border-bottom-color: transparent; pointer-events: none; }
+.announce-inner {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 12.5px; color: rgba(20, 21, 24, 0.78); line-height: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.announce-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px; border-radius: 999px; flex: none;
+  background: rgba(91, 82, 245, 0.12); color: var(--brand);
+  font-size: 11px; font-weight: 640; letter-spacing: 0.01em;
+}
+.announce-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--brand);
+  box-shadow: 0 0 0 3px rgba(91, 82, 245, 0.18);
+}
+.announce-text { overflow: hidden; text-overflow: ellipsis; }
+.announce-cta {
+  display: inline-flex; align-items: center; gap: 3px; flex: none;
+  padding: 4px 11px; border-radius: 999px; border: 0; cursor: pointer;
+  background: #141518; color: #fff;
+  font-family: inherit; font-size: 11.5px; font-weight: 580; line-height: 1.2;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.announce-cta:hover { background: var(--brand); transform: translateY(-0.5px); box-shadow: 0 4px 12px rgba(91, 82, 245, 0.26); }
+.announce-close {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; border-radius: 999px; border: 0;
+  background: transparent; color: rgba(20, 21, 24, 0.42);
+  font-size: 15px; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.announce-close:hover { background: rgba(20, 21, 24, 0.06); color: var(--ink); }
+
 /* 76px Zero-Jitter Transparent-at-Top -> Frosted-on-Scroll Header */
 .site-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: var(--header-h);
+  position: fixed; top: var(--announce-h); left: 0; right: 0; z-index: 60; height: var(--header-h);
   background: transparent;
   border-bottom: 1px solid transparent;
-  transition: background 0.28s ease, backdrop-filter 0.28s ease, border-color 0.28s ease;
+  transition: top 0.22s ease, background 0.28s ease, backdrop-filter 0.28s ease, border-color 0.28s ease;
 }
 .site-header.is-scrolled {
   background: rgba(250, 249, 246, 0.78);
@@ -706,7 +755,7 @@ a:hover { text-decoration: underline; }
 
 /* Unified Soft Indigo-Lavender Top Wash for All Subpages */
 .subpage-shell {
-  padding-top: calc(var(--header-h) + 34px);
+  padding-top: calc(var(--header-h) + var(--announce-h) + 34px);
   background:
     radial-gradient(ellipse 68% 280px at 72% 0%, rgba(132, 122, 255, 0.26), transparent 72%),
     radial-gradient(ellipse 56% 240px at 18% 0%, rgba(178, 172, 255, 0.24), transparent 70%),
@@ -741,7 +790,7 @@ a:hover { text-decoration: underline; }
 /* Atmospheric Indigo-Lavender Hero Band (matches v2d desktop app identity!) */
 .v2d-hero-band {
   position: relative; overflow: hidden;
-  padding: calc(var(--header-h) + 74px) 0 88px;
+  padding: calc(var(--header-h) + var(--announce-h) + 74px) 0 88px;
   background:
     radial-gradient(ellipse 68% 48% at 74% 0%, rgba(122, 112, 255, 0.48), transparent 64%),
     radial-gradient(ellipse 62% 44% at 18% 0%, rgba(174, 166, 255, 0.44), transparent 60%),
@@ -1231,6 +1280,9 @@ a:hover { text-decoration: underline; }
 
 @media (max-width: 900px) {
   .header-inner { padding: 0 18px; }
+  .site-announce { padding: 0 36px 0 14px; }
+  .announce-pill { display: none; }
+  .announce-inner { gap: 8px; font-size: 12px; }
   .v2d-particles { opacity: 0.3; right: -200px; }
   .v2d-stage-grid, .v2d-feat-row, .v2d-feat-row.is-rev, .v2d-steps-3, .bp-two-col, .docs-layout { grid-template-columns: 1fr; }
   .v2d-feat-row.is-rev .v2d-feat-copy { order: 0; }
@@ -1282,6 +1334,15 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
 <style>${STYLES}</style>
 </head>
 <body>
+<script>;(()=>{try{if(sessionStorage.getItem('v2d-announce-closed')==='1')document.documentElement.classList.add('no-announce')}catch{}})()</script>
+<div class="site-announce" id="site-announce" role="region" aria-label="${lang === 'en' ? 'Announcement' : '网站公告'}">
+  <div class="announce-inner">
+    <span class="announce-pill"><span class="announce-dot" aria-hidden="true"></span>${lang === 'en' ? 'Community' : '官方社群'}</span>
+    <span class="announce-text">${lang === 'en' ? 'Join the official v2d QQ Group for tips, feedback & custom plugins' : '声控台 v2d 官方用户交流群已开放 · 反馈建议、玩法交流与插件定制'}</span>
+    <button type="button" class="announce-cta" data-open-qq-qr>${lang === 'en' ? 'Join QQ Group ›' : '加入 QQ 群 ›'}</button>
+  </div>
+  <button type="button" class="announce-close" id="announce-close" aria-label="${lang === 'en' ? 'Dismiss announcement' : '关闭公告'}">&times;</button>
+</div>
 <header class="site-header" id="site-header">
   <div class="header-inner">
     <a class="brand" href="${prefix}/">
@@ -1309,9 +1370,21 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
     <a href="/plugin-spec.md" target="_blank">${esc(t.footerSpec)}</a>
     <span class="footer-sep">｜</span>
     <a href="https://github.com/${SITE_REPO}" target="_blank" rel="noopener">${esc(t.footerRepo)}</a>
+    <span class="footer-sep">｜</span>
+    <a href="#qq-group" data-open-qq-qr>${lang === 'en' ? 'QQ Group' : '加入 QQ 群'}</a>
   </div>
   <div>© ${new Date().getFullYear()} ${esc(t.footerRights)}</div>
 </footer>
+<div class="v2d-qr-modal" id="v2d-qq-modal" role="dialog" aria-modal="true" aria-labelledby="v2d-qq-title" hidden>
+  <div class="v2d-qr-card">
+    <button type="button" class="v2d-qr-close" id="v2d-qq-close" aria-label="${lang === 'en' ? 'Close' : '关闭'}">&times;</button>
+    <div class="v2d-qr-img-wrap">
+      <img src="/assets/qq-group-qr.webp" alt="${lang === 'en' ? 'v2d Official QQ Group QR Code' : '声控台官方 QQ 交流群二维码'}" width="255" height="235" decoding="async">
+    </div>
+    <h3 id="v2d-qq-title">${lang === 'en' ? 'v2d Official QQ Group' : '声控台 · 官方 QQ 交流群'}</h3>
+    <p>${lang === 'en' ? 'Scan with QQ to join — tips, feedback, early updates & custom plugins.' : '手机 QQ 扫一扫加入 · 交流玩法、反馈建议与插件定制'}</p>
+  </div>
+</div>
 <script>
 ;(() => {
   const hdr = document.getElementById('site-header')
@@ -1319,6 +1392,30 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
     const syncHeader = () => hdr.classList.toggle('is-scrolled', window.scrollY > 12)
     syncHeader()
     window.addEventListener('scroll', syncHeader, { passive: true })
+  }
+  const closeAnn = document.getElementById('announce-close')
+  if (closeAnn) {
+    closeAnn.addEventListener('click', () => {
+      document.documentElement.classList.add('no-announce')
+      try { sessionStorage.setItem('v2d-announce-closed', '1') } catch {}
+    })
+  }
+  const qqModal = document.getElementById('v2d-qq-modal')
+  const qqClose = document.getElementById('v2d-qq-close')
+  if (qqModal) {
+    const openQq = (e) => {
+      if (e) e.preventDefault()
+      qqModal.hidden = false
+      requestAnimationFrame(() => qqModal.classList.add('is-open'))
+    }
+    const closeQq = () => {
+      qqModal.classList.remove('is-open')
+      setTimeout(() => { if (!qqModal.classList.contains('is-open')) qqModal.hidden = true }, 220)
+    }
+    document.querySelectorAll('[data-open-qq-qr]').forEach((el) => el.addEventListener('click', openQq))
+    if (qqClose) qqClose.addEventListener('click', closeQq)
+    qqModal.addEventListener('click', (e) => { if (e.target === qqModal) closeQq() })
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !qqModal.hidden) closeQq() })
   }
 })()
 document.querySelectorAll('[data-set-lang]').forEach((a) => {
