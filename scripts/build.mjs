@@ -771,8 +771,50 @@ a:hover { text-decoration: underline; }
   margin-top: 28px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
   font-size: 13.5px; color: var(--ink3);
 }
-.v2d-platform-links a { color: var(--ink3); transition: color 0.16s ease; }
-.v2d-platform-links a:hover { color: var(--ink); text-decoration: none; }
+.v2d-platform-links a, .v2d-platform-links .v2d-mp-trigger {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--ink3); transition: color 0.16s ease;
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
+}
+.v2d-platform-links a:hover, .v2d-platform-links .v2d-mp-trigger:hover { color: var(--ink); text-decoration: none; }
+
+/* Minimal Frosted Mini Program QR Modal */
+.v2d-qr-modal {
+  position: fixed; inset: 0; z-index: 120;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: rgba(15, 17, 26, 0.36);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+}
+.v2d-qr-modal.is-open { opacity: 1; pointer-events: auto; }
+.v2d-qr-card {
+  position: relative; width: min(340px, 100%);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px; padding: 32px 28px 28px; text-align: center;
+  box-shadow: 0 28px 70px rgba(15, 20, 42, 0.22);
+  transform: translateY(10px) scale(0.97);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v2d-qr-modal.is-open .v2d-qr-card { transform: translateY(0) scale(1); }
+.v2d-qr-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 30px; height: 30px; border-radius: 999px; border: 0;
+  background: rgba(20, 21, 24, 0.055); color: var(--ink2);
+  font-size: 18px; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.v2d-qr-close:hover { background: rgba(20, 21, 24, 0.11); color: var(--ink); }
+.v2d-qr-img-wrap {
+  width: 216px; height: 216px; margin: 6px auto 18px; padding: 10px;
+  border-radius: 22px; background: #fff;
+  border: 1px solid rgba(20, 21, 24, 0.06);
+  box-shadow: 0 8px 24px rgba(58, 48, 140, 0.07);
+}
+.v2d-qr-img-wrap img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.v2d-qr-card h3 { font-size: 17px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.v2d-qr-card p { margin-top: 6px; font-size: 13px; color: var(--ink2); line-height: 1.55; }
 
 /* Centered Airy Hero Showcase Frame */
 .v2d-stage-frame {
@@ -1515,7 +1557,7 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
         </div>
       </div>
       <div class="v2d-platform-links">
-        <a href="#download">${isEn ? 'WeChat Mini Program ›' : '微信小程序扫码配对 ›'}</a>
+        <button type="button" class="v2d-mp-trigger" data-open-mp-qr><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 14.5a3.5 3.5 0 1 1-3.5-3.5h1.5v4.5a3.5 3.5 0 1 0 3.5-3.5H15a3.5 3.5 0 1 0-3.5-3.5"/></svg><span>${isEn ? 'WeChat Mini Program ›' : '小程序端 ›'}</span></button>
         <a href="${prefix}/plugins/">${isEn ? `Plugin Marketplace (${registry.plugins.length}) ›` : `插件广场 (${registry.plugins.length}) ›`}</a>
         <a href="${prefix}/releases/">${isEn ? 'Release Notes ›' : '版本记录 ›'}</a>
       </div>
@@ -1727,7 +1769,18 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
       <p class="v2d-trust-foot">${esc(t.dlAutoUpdateTip)} ${esc(t.installTrustTip)}</p>
     </div>
   </div>
-</section>`
+</section>
+
+<div class="v2d-qr-modal" id="v2d-mp-modal" role="dialog" aria-modal="true" aria-labelledby="v2d-qr-title" hidden>
+  <div class="v2d-qr-card">
+    <button type="button" class="v2d-qr-close" id="v2d-qr-close" aria-label="${isEn ? 'Close' : '关闭'}">&times;</button>
+    <div class="v2d-qr-img-wrap">
+      <img src="/assets/miniprogram-qr.webp" alt="${isEn ? 'v2d WeChat Mini Program QR Code' : '声控台微信小程序码'}" width="430" height="430" decoding="async">
+    </div>
+    <h3 id="v2d-qr-title">${isEn ? 'v2d WeChat Mini Program' : '声控台 · 微信小程序'}</h3>
+    <p>${isEn ? 'Scan with WeChat to open instantly — no app download required.' : '微信扫一扫立即打开，无需下载 App'}</p>
+  </div>
+</div>`
 
   const homeScript = `<script>
 (() => {
@@ -1967,6 +2020,24 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
     requestAnimationFrame(frame)
   }
   mountVoiceAurora(document.getElementById('hero-particles'), 'light')
+
+  // Mini Program QR Modal
+  const mpModal = document.getElementById('v2d-mp-modal')
+  const mpClose = document.getElementById('v2d-qr-close')
+  if (mpModal) {
+    const openQr = () => {
+      mpModal.hidden = false
+      requestAnimationFrame(() => mpModal.classList.add('is-open'))
+    }
+    const closeQr = () => {
+      mpModal.classList.remove('is-open')
+      setTimeout(() => { if (!mpModal.classList.contains('is-open')) mpModal.hidden = true }, 220)
+    }
+    document.querySelectorAll('[data-open-mp-qr]').forEach((el) => el.addEventListener('click', openQr))
+    if (mpClose) mpClose.addEventListener('click', closeQr)
+    mpModal.addEventListener('click', (e) => { if (e.target === mpModal) closeQr() })
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mpModal.hidden) closeQr() })
+  }
 })()
 </script>`
 
