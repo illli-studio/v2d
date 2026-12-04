@@ -22,7 +22,7 @@
   <sub>
     <strong>English</strong> ·
     <a href="README.zh-CN.md">简体中文</a> ·
-    <a href="https://v2d.illli.cc/en/plugins/">Plugin Marketplace (14)</a> ·
+    <a href="https://v2d.illli.cc/en/plugins/">Plugin Marketplace (13)</a> ·
     <a href="https://v2d.illli.cc/en/create/">AI Plugin Handbook</a> ·
     <a href="https://v2d.illli.cc/en/docs/">Docs</a> ·
     MIT License
@@ -130,8 +130,7 @@ All official plugins can be installed with one click inside **v2d Desktop → Pl
 | Plugin | Category | Dual-OS | Hook Sync | Spec |
 | :--- | :--- | :---: | :---: | :--- |
 | **Antigravity** | AI Assistants | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/antigravity/) |
-| **Codex Desktop** | AI Assistants | Win · Mac | Yes | [Details →](https://v2d.illli.cc/en/plugins/codex/) |
-| **ChatGPT** | AI Assistants | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/chatgpt/) |
+| **ChatGPT / Codex** | AI Assistants | Win · Mac | Yes | [Details →](https://v2d.illli.cc/en/plugins/chatgpt/) |
 | **Claude Code** | AI Assistants | Win · Mac | Yes | [Details →](https://v2d.illli.cc/en/plugins/claude-code/) |
 | **Cursor** | AI Assistants | Win · Mac | Yes | [Details →](https://v2d.illli.cc/en/plugins/cursor/) |
 | **WorkBuddy** | AI Assistants | Win · Mac | Yes | [Details →](https://v2d.illli.cc/en/plugins/workbuddy/) |
