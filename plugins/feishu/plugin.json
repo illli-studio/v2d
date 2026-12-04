@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "id": "feishu",
+  "name": "飞书 Feishu",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "office",
+  "tags": [
+    "办公",
+    "飞书",
+    "视频会议"
+  ],
+  "tagsEn": [
+    "Office",
+    "Feishu",
+    "Meetings"
+  ],
+  "description": "飞书 / Lark 桌面端遥控：快速搜索、会议一键静音/开关摄像头、截屏与快捷回复消息",
+  "descriptionEn": "Feishu / Lark Desktop control on Windows & macOS: quick search, meeting mic/camera mute, screenshot & quick reply.",
+  "homepage": "https://www.feishu.cn",
+  "iconBg": "#f0f9ff",
+  "detect": {
+    "aliases": [
+      "lark"
+    ],
+    "windowPatterns": [
+      "feishu",
+      "lark",
+      "飞书",
+      "com.electron.feishu",
+      "com.electron.lark"
+    ],
+    "startAppPatterns": [
+      "com.electron.feishu",
+      "feishu",
+      "lark",
+      "飞书"
+    ],
+    "exePaths": [
+      "$LOCALAPPDATA/Feishu/Feishu.exe",
+      "/Applications/Lark.app",
+      "/Applications/Feishu.app"
+    ],
+    "cliNames": [],
+    "sessionDirs": []
+  },
+  "hook": {
+    "schema": "none",
+    "configPaths": [],
+    "events": []
+  },
+  "actions": [
+    {
+      "id": "launch",
+      "label": "启动飞书",
+      "hint": "打开桌面端",
+      "icon": "window",
+      "kind": "primary",
+      "when": "stopped",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "focus",
+      "label": "切到飞书",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "running",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "search",
+      "label": "全局搜索",
+      "hint": "Mod + K",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + K"
+      }
+    },
+    {
+      "id": "mute_mic",
+      "label": "会议静音切换",
+      "hint": "Mod + Shift + D",
+      "icon": "mic",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + D"
+      }
+    },
+    {
+      "id": "toggle_cam",
+      "label": "开关摄像头",
+      "hint": "Mod + Shift + V",
+      "icon": "voice",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + V"
+      }
+    },
+    {
+      "id": "screenshot",
+      "label": "飞书截图",
+      "hint": "Ctrl + Shift + A",
+      "hintMac": "⌘ + ⇧ + A",
+      "icon": "command",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + A"
+      }
+    },
+    {
+      "id": "compose",
+      "label": "发送消息",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "always",
+      "ui": "compose",
+      "exec": {
+        "type": "send_text"
+      }
+    }
+  ]
+}

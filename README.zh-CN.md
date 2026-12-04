@@ -22,7 +22,7 @@
   <sub>
     <a href="README.md">English</a> ·
     <strong>简体中文</strong> ·
-    <a href="https://v2d.illli.cc/zh/plugins/">插件广场 (7)</a> ·
+    <a href="https://v2d.illli.cc/zh/plugins/">插件广场 (14)</a> ·
     <a href="https://v2d.illli.cc/zh/create/">AI 插件说明书</a> ·
     <a href="https://v2d.illli.cc/zh/docs/">使用文档</a> ·
     MIT License
@@ -129,13 +129,20 @@ flowchart LR
 
 | 插件 | 分类 | 双端支持 | Hook 实时状态 | 详情 |
 | :--- | :--- | :---: | :---: | :--- |
-| **ChatGPT** | AI 助手 | Win · Mac | 支持 | [查看说明 →](https://v2d.illli.cc/zh/plugins/chatgpt/) |
+| **Antigravity** | AI 助手 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/antigravity/) |
+| **Codex 桌面端** | AI 助手 | Win · Mac | 支持 | [查看说明 →](https://v2d.illli.cc/zh/plugins/codex/) |
+| **ChatGPT** | AI 助手 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/chatgpt/) |
 | **Claude Code** | AI 助手 | Win · Mac | 支持 | [查看说明 →](https://v2d.illli.cc/zh/plugins/claude-code/) |
 | **Cursor** | AI 助手 | Win · Mac | 支持 | [查看说明 →](https://v2d.illli.cc/zh/plugins/cursor/) |
 | **WorkBuddy** | AI 助手 | Win · Mac | 支持 | [查看说明 →](https://v2d.illli.cc/zh/plugins/workbuddy/) |
-| 🎬 **OBS Studio** | 影音直播 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/obs-studio/) |
-| 📊 **PPT / WPS / Keynote 演示遥控** | 办公演示 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/powerpoint/) |
-| 🎵 **音乐遥控** | 影音直播 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/music-remote/) |
+| **VS Code** | 开发工具 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/vscode/) |
+| **浏览器遥控 (Chrome / Edge)** | 工具 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/chrome/) |
+| **飞书 Feishu** | 办公协作 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/feishu/) |
+| **微信桌面端** | 聊天工具 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/wechat/) |
+| **Notion** | 办公笔记 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/notion/) |
+| **PPT / WPS / Keynote 演示遥控** | 办公演示 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/powerpoint/) |
+| **OBS Studio** | 影音直播 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/obs-studio/) |
+| **音乐遥控** | 影音直播 | Win · Mac | — | [查看说明 →](https://v2d.illli.cc/zh/plugins/music-remote/) |
 
 ## 🤖 写给 AI Agent / LLM 的快速接入指南
 

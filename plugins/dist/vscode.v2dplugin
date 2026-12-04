@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "id": "vscode",
+  "name": "VS Code",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "tools",
+  "tags": [
+    "IDE",
+    "开发工具",
+    "快捷键"
+  ],
+  "tagsEn": [
+    "IDE",
+    "DevTools",
+    "Shortcuts"
+  ],
+  "description": "Visual Studio Code 双端遥控：命令面板、快速搜文件、开关终端、保存与侧栏切换",
+  "descriptionEn": "Visual Studio Code remote deck on Windows & macOS: Command Palette, Quick Open, Terminal toggle, Save & Sidebar.",
+  "homepage": "https://code.visualstudio.com",
+  "iconBg": "#eff6ff",
+  "detect": {
+    "aliases": [
+      "code",
+      "visual-studio-code"
+    ],
+    "windowPatterns": [
+      "visual studio code",
+      "code.exe",
+      "com.microsoft.vscode"
+    ],
+    "startAppPatterns": [
+      "microsoft.visualstudiocode",
+      "visual studio code"
+    ],
+    "exePaths": [
+      "$LOCALAPPDATA/Programs/Microsoft VS Code/Code.exe",
+      "/Applications/Visual Studio Code.app"
+    ],
+    "cliNames": [],
+    "sessionDirs": []
+  },
+  "hook": {
+    "schema": "none",
+    "configPaths": [],
+    "events": []
+  },
+  "actions": [
+    {
+      "id": "launch",
+      "label": "启动 VS Code",
+      "hint": "打开编辑器",
+      "icon": "window",
+      "kind": "primary",
+      "when": "stopped",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "focus",
+      "label": "切到 VS Code",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "running",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "palette",
+      "label": "命令面板",
+      "hint": "Mod + Shift + P",
+      "icon": "command",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + P"
+      }
+    },
+    {
+      "id": "quick_open",
+      "label": "快速搜文件",
+      "hint": "Mod + P",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + P"
+      }
+    },
+    {
+      "id": "terminal",
+      "label": "开关终端",
+      "hint": "Ctrl + `",
+      "icon": "command",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + `"
+      }
+    },
+    {
+      "id": "save",
+      "label": "保存文件",
+      "hint": "Mod + S",
+      "icon": "check",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + S"
+      }
+    },
+    {
+      "id": "sidebar",
+      "label": "开关侧边栏",
+      "hint": "Mod + B",
+      "icon": "window",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + B"
+      }
+    },
+    {
+      "id": "ai_chat",
+      "label": "AI 对话 / 语音",
+      "hint": "Ctrl + Alt + I",
+      "hintMac": "⌃ + ⌘ + I",
+      "icon": "mic",
+      "kind": "secondary",
+      "when": "running",
+      "autoMic": true,
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + Alt + I",
+        "chordMac": "Ctrl + Cmd + I"
+      }
+    }
+  ],
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InZzYy1iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRUZGNkZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0RCRUFGRSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjdnNjLWJnKSIvPgogIDxwYXRoIGQ9Ik00NC41IDE0TDIzLjIgMzMuNCAxNS44IDI3LjYgMTIgMjkuOHY0LjRsMy44IDIuMiA3LjQtNS44TDQ0LjUgNTBsNy41LTMuNlYxNy42TDQ0LjUgMTR6IiBmaWxsPSIjMDA3QUNDIi8+CiAgPHBhdGggZD0iTTQ0LjUgMTRsNy41IDMuNnYyOC44TDQ0LjUgNTBWMTR6IiBmaWxsPSIjMUY5Q0YwIi8+CiAgPHBhdGggZD0iTTI4LjUgMzJsMTYtMTEuNXYyM0wyOC41IDMyeiIgZmlsbD0iI0VGRjZGRiIvPgo8L3N2Zz4="
+}

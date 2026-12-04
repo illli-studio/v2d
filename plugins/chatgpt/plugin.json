@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "chatgpt",
   "name": "ChatGPT",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "v2d-official",
   "category": "ai",
   "tags": [
@@ -10,58 +10,44 @@
     "语音对话",
     "桌面助手"
   ],
-  "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：Windows 与 macOS 自动识别窗口、实时语音对话、听写与审批放行",
+  "tagsEn": [
+    "AI",
+    "Voice",
+    "Desktop"
+  ],
+  "description": "OpenAI ChatGPT 桌面客户端：Windows 与 macOS 自动识别窗口、实时语音对话、听写输入与新对话",
+  "descriptionEn": "OpenAI ChatGPT Desktop App for Windows & macOS: live voice mode, dictation, new chat & text prompts.",
   "homepage": "https://chatgpt.com",
   "iconBg": "#ffffff",
   "detect": {
     "aliases": [
-      "codex",
-      "openai-codex",
-      "openai"
+      "openai-chatgpt"
     ],
     "windowPatterns": [
-      "chatgpt",
-      "codex"
+      "chatgpt"
     ],
     "startAppPatterns": [
-      "openai.codex",
+      "openai.chatgpt",
       "chatgpt"
     ],
     "exePaths": [
-      "$LOCALAPPDATA/Programs/OpenAI/Codex/bin/codex.exe",
       "/Applications/ChatGPT.app",
-      "/Applications/Codex.app"
+      "$LOCALAPPDATA/Programs/ChatGPT/ChatGPT.exe"
     ],
-    "cliNames": [
-      "codex"
-    ],
-    "sessionDirs": [
-      "$CODEX_HOME/sessions",
-      "$HOME/.codex/sessions"
-    ],
+    "cliNames": [],
+    "sessionDirs": [],
     "voiceProbe": "gpt"
   },
   "hook": {
-    "schema": "nested",
-    "configPaths": [
-      "$CODEX_HOME/hooks.json",
-      "$HOME/.codex/hooks.json"
-    ],
-    "events": [
-      "SessionStart",
-      "UserPromptSubmit",
-      "PreToolUse",
-      "PermissionRequest",
-      "PostToolUse",
-      "Stop",
-      "SessionEnd"
-    ]
+    "schema": "none",
+    "configPaths": [],
+    "events": []
   },
   "actions": [
     {
       "id": "launch",
       "label": "启动 ChatGPT",
-      "hint": "打开并置顶",
+      "hint": "打开桌面端",
       "icon": "window",
       "kind": "primary",
       "when": "stopped",
@@ -77,41 +63,6 @@
       "when": "stopped",
       "exec": {
         "type": "reset"
-      }
-    },
-    {
-      "id": "approve",
-      "label": "允许执行",
-      "hint": "点击立即放行",
-      "icon": "check",
-      "kind": "primary",
-      "when": "waiting_approval",
-      "exec": {
-        "type": "uia",
-        "target": "approve"
-      }
-    },
-    {
-      "id": "stop",
-      "label": "拒绝 / 停止",
-      "hint": "中断当前输出",
-      "icon": "stop",
-      "kind": "danger",
-      "when": "waiting_approval",
-      "exec": {
-        "type": "uia",
-        "target": "stop"
-      }
-    },
-    {
-      "id": "focus",
-      "label": "切到窗口",
-      "hint": "置顶到最前",
-      "icon": "window",
-      "kind": "secondary",
-      "when": "waiting_approval",
-      "exec": {
-        "type": "focus"
       }
     },
     {
@@ -163,37 +114,27 @@
       }
     },
     {
-      "id": "approve_running",
-      "label": "允许 / 确认",
-      "icon": "check",
+      "id": "new_chat",
+      "label": "新对话",
+      "hint": "Mod + Shift + O",
+      "icon": "spark",
       "kind": "secondary",
       "when": "running",
       "exec": {
-        "type": "uia",
-        "target": "approve"
+        "type": "hotkey",
+        "chord": "Mod + Shift + O"
       }
     },
     {
       "id": "stop_running",
       "label": "停止生成",
+      "hint": "Esc",
       "icon": "stop",
       "kind": "secondary",
       "when": "running",
       "exec": {
-        "type": "uia",
-        "target": "stop"
-      }
-    },
-    {
-      "id": "new_chat",
-      "label": "新对话",
-      "hint": "开启新话题",
-      "icon": "spark",
-      "kind": "secondary",
-      "when": "running",
-      "exec": {
-        "type": "uia",
-        "target": "new_chat"
+        "type": "hotkey",
+        "chord": "Esc"
       }
     },
     {
@@ -207,11 +148,5 @@
         "type": "send_text"
       }
     }
-  ],
-  "descriptionEn": "OpenAI ChatGPT / Codex desktop & CLI: auto window detection, live voice mode, dictation, approval controls & text commands.",
-  "tagsEn": [
-    "AI",
-    "Voice",
-    "Desktop"
   ]
 }

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "id": "notion",
+  "name": "Notion",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "office",
+  "tags": [
+    "笔记",
+    "知识库",
+    "办公"
+  ],
+  "tagsEn": [
+    "Notes",
+    "Workspace",
+    "Office"
+  ],
+  "description": "Notion 桌面端双端遥控：快速检索、新建页面、开关侧栏、返回上一页与语音口述记录",
+  "descriptionEn": "Notion Desktop remote for Windows & macOS: Quick Find, New Page, Sidebar toggle, Back & dictate notes.",
+  "homepage": "https://www.notion.so",
+  "iconBg": "#ffffff",
+  "detect": {
+    "aliases": [
+      "notion-app"
+    ],
+    "windowPatterns": [
+      "notion",
+      "notion.id"
+    ],
+    "startAppPatterns": [
+      "notion"
+    ],
+    "exePaths": [
+      "$LOCALAPPDATA/Programs/Notion/Notion.exe",
+      "/Applications/Notion.app"
+    ],
+    "cliNames": [],
+    "sessionDirs": []
+  },
+  "hook": {
+    "schema": "none",
+    "configPaths": [],
+    "events": []
+  },
+  "actions": [
+    {
+      "id": "launch",
+      "label": "启动 Notion",
+      "hint": "打开桌面端",
+      "icon": "window",
+      "kind": "primary",
+      "when": "stopped",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "focus",
+      "label": "切到 Notion",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "running",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "quick_find",
+      "label": "快速搜索",
+      "hint": "Mod + K",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + K"
+      }
+    },
+    {
+      "id": "new_page",
+      "label": "新建页面",
+      "hint": "Mod + N",
+      "icon": "command",
+      "kind": "secondary",
+      "when": "running",
+      "autoMic": true,
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + N"
+      }
+    },
+    {
+      "id": "sidebar",
+      "label": "开关侧栏",
+      "hint": "Mod + \\",
+      "icon": "window",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + \\"
+      }
+    },
+    {
+      "id": "back",
+      "label": "返回上页",
+      "hint": "Mod + [",
+      "icon": "left",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + ["
+      }
+    },
+    {
+      "id": "compose",
+      "label": "快速记一段",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "always",
+      "ui": "compose",
+      "exec": {
+        "type": "send_text"
+      }
+    }
+  ]
+}

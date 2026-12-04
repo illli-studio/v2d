@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "id": "chrome",
+  "name": "浏览器遥控",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "tools",
+  "tags": [
+    "浏览器",
+    "Chrome",
+    "Edge"
+  ],
+  "tagsEn": [
+    "Browser",
+    "Chrome",
+    "Edge"
+  ],
+  "description": "兼容 Chrome 与 Edge：隔空新建/关闭标签、恢复误关页、刷新、切标签与后退",
+  "descriptionEn": "Remote control for Chrome & Edge on Windows & macOS: tabs, reload, address bar, back & reopen closed tab.",
+  "homepage": "https://www.google.com/chrome/",
+  "iconBg": "#ffffff",
+  "detect": {
+    "aliases": [
+      "edge",
+      "msedge",
+      "browser"
+    ],
+    "windowPatterns": [
+      "chrome",
+      "msedge",
+      "google chrome",
+      "microsoft edge",
+      "com.google.chrome"
+    ],
+    "startAppPatterns": [
+      "chrome",
+      "msedge",
+      "google chrome"
+    ],
+    "exePaths": [
+      "$PROGRAMFILES/Google/Chrome/Application/chrome.exe",
+      "$PROGRAMFILES86/Google/Chrome/Application/chrome.exe",
+      "/Applications/Google Chrome.app"
+    ],
+    "cliNames": [],
+    "sessionDirs": [],
+    "alwaysShowRunning": true
+  },
+  "hook": {
+    "schema": "none",
+    "configPaths": [],
+    "events": []
+  },
+  "actions": [
+    {
+      "id": "focus",
+      "label": "切到浏览器",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "always",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "new_tab",
+      "label": "新建标签页",
+      "hint": "Mod + T",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + T"
+      }
+    },
+    {
+      "id": "reload",
+      "label": "刷新页面",
+      "hint": "Mod + R",
+      "icon": "refresh",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + R"
+      }
+    },
+    {
+      "id": "next_tab",
+      "label": "下一个标签",
+      "hint": "Ctrl + Tab",
+      "icon": "right",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + Tab"
+      }
+    },
+    {
+      "id": "prev_tab",
+      "label": "上一个标签",
+      "hint": "Ctrl + Shift + Tab",
+      "icon": "left",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Ctrl + Shift + Tab"
+      }
+    },
+    {
+      "id": "back",
+      "label": "返回上一页",
+      "hint": "Alt + Left",
+      "hintMac": "⌘ + [",
+      "icon": "left",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Alt + Left",
+        "chordMac": "Cmd + ["
+      }
+    },
+    {
+      "id": "reopen",
+      "label": "恢复关闭页",
+      "hint": "Mod + Shift + T",
+      "icon": "refresh",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + T"
+      }
+    },
+    {
+      "id": "close_tab",
+      "label": "关闭标签页",
+      "hint": "Mod + W",
+      "icon": "stop",
+      "kind": "danger",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + W"
+      }
+    }
+  ],
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMCIgZmlsbD0iI0VBNDMzNSIvPgogIDxwYXRoIGQ9Ik0zMiAzMmwxNy4zIDEwQTIwIDIwIDAgMCAxIDE0LjcgNDJMMzIgMzJ6IiBmaWxsPSIjMzRBODUzIi8+CiAgPHBhdGggZD0iTTMyIDMyaDIwYTIwIDIwIDAgMCAxLTIuNyAxMEwzMiAzMnoiIGZpbGw9IiNGQkJDMDUiLz4KICA8cGF0aCBkPSJNMzIgMTJhMjAgMjAgMCAwIDEgMTkuOSAxOEgzMmwtOC43LTE1QTIwIDIwIDAgMCAxIDMyIDEyeiIgZmlsbD0iI0VBNDMzNSIvPgogIDxwYXRoIGQ9Ik0zMiAzMkwyMy4zIDQ3QTIwIDIwIDAgMCAxIDE0LjcgMjJMMzIgMzJ6IiBmaWxsPSIjMzRBODUzIi8+CiAgPHBhdGggZD0iTTUxLjkgMzBBMjAgMjAgMCAwIDEgMjMuMyA0N0wzMiAzMmgxOS45eiIgZmlsbD0iI0ZCQkMwNSIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjkuNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjcuMiIgZmlsbD0iIzQyODVGNCIvPgo8L3N2Zz4="
+}

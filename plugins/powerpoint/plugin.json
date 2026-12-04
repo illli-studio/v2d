@@ -2,25 +2,52 @@
   "schemaVersion": 2,
   "id": "powerpoint",
   "name": "PPT 演示遥控",
-  "version": "1.1.0",
-  "author": "illli-studio",
+  "version": "1.2.0",
+  "author": "v2d-official",
   "category": "office",
-  "tags": ["演示", "翻页笔", "办公"],
-  "tagsEn": ["Slides", "Presenter", "Office"],
-  "description": "Windows & macOS 无线演讲翻页笔，兼容 PowerPoint / WPS / Keynote 一键放映与翻页",
-  "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and Keynote on both Windows & macOS.",
+  "tags": [
+    "演示",
+    "翻页笔",
+    "办公"
+  ],
+  "tagsEn": [
+    "Slides",
+    "Presenter",
+    "Office"
+  ],
+  "description": "Windows & macOS 无线演讲翻页笔，全面适配 PowerPoint、WPS 演示与 macOS Keynote",
+  "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and macOS Keynote on Windows & macOS.",
   "homepage": "https://v2d.illli.cc",
-  "icon": "📊",
   "iconBg": "#fff7ed",
   "detect": {
-    "aliases": ["ppt", "wpp", "keynote"],
-    "windowPatterns": ["powerpoint", "wps", "keynote"],
-    "startAppPatterns": ["powerpoint", "wps", "keynote"],
+    "aliases": [
+      "ppt",
+      "wpp",
+      "keynote"
+    ],
+    "windowPatterns": [
+      "powerpoint",
+      "powerpnt",
+      "wps",
+      "wpp",
+      "kprometheus",
+      "keynote",
+      "com.apple.iwork.keynote"
+    ],
+    "startAppPatterns": [
+      "powerpoint",
+      "powerpnt",
+      "wps",
+      "kingsoft.office",
+      "keynote"
+    ],
     "exePaths": [
       "/Applications/Keynote.app",
       "/Applications/Microsoft PowerPoint.app",
       "/Applications/wpsoffice.app"
     ],
+    "cliNames": [],
+    "sessionDirs": [],
     "alwaysShowRunning": true
   },
   "hook": {
@@ -37,7 +64,11 @@
       "icon": "window",
       "kind": "primary",
       "when": "always",
-      "exec": { "type": "hotkey", "chord": "F5", "chordMac": "Option + Cmd + P" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "F5",
+        "chordMac": "Option + Cmd + P"
+      }
     },
     {
       "id": "next",
@@ -46,7 +77,10 @@
       "icon": "right",
       "kind": "secondary",
       "when": "always",
-      "exec": { "type": "hotkey", "chord": "Right" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Right"
+      }
     },
     {
       "id": "prev",
@@ -55,7 +89,22 @@
       "icon": "left",
       "kind": "secondary",
       "when": "always",
-      "exec": { "type": "hotkey", "chord": "Left" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Left"
+      }
+    },
+    {
+      "id": "black",
+      "label": "黑屏暂停",
+      "hint": "B",
+      "icon": "stop",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "B"
+      }
     },
     {
       "id": "exit",
@@ -64,7 +113,10 @@
       "icon": "stop",
       "kind": "danger",
       "when": "always",
-      "exec": { "type": "hotkey", "chord": "Esc" }
+      "exec": {
+        "type": "hotkey",
+        "chord": "Esc"
+      }
     }
   ]
 }

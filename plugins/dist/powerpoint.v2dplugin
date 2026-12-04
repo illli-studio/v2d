@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "id": "powerpoint",
   "name": "PPT 演示遥控",
-  "version": "1.1.0",
-  "author": "illli-studio",
+  "version": "1.2.0",
+  "author": "v2d-official",
   "category": "office",
   "tags": [
     "演示",
@@ -15,10 +15,9 @@
     "Presenter",
     "Office"
   ],
-  "description": "Windows & macOS 无线演讲翻页笔，兼容 PowerPoint / WPS / Keynote 一键放映与翻页",
-  "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and Keynote on both Windows & macOS.",
+  "description": "Windows & macOS 无线演讲翻页笔，全面适配 PowerPoint、WPS 演示与 macOS Keynote",
+  "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and macOS Keynote on Windows & macOS.",
   "homepage": "https://v2d.illli.cc",
-  "icon": "📊",
   "iconBg": "#fff7ed",
   "detect": {
     "aliases": [
@@ -28,12 +27,18 @@
     ],
     "windowPatterns": [
       "powerpoint",
+      "powerpnt",
       "wps",
-      "keynote"
+      "wpp",
+      "kprometheus",
+      "keynote",
+      "com.apple.iwork.keynote"
     ],
     "startAppPatterns": [
       "powerpoint",
+      "powerpnt",
       "wps",
+      "kingsoft.office",
       "keynote"
     ],
     "exePaths": [
@@ -41,6 +46,8 @@
       "/Applications/Microsoft PowerPoint.app",
       "/Applications/wpsoffice.app"
     ],
+    "cliNames": [],
+    "sessionDirs": [],
     "alwaysShowRunning": true
   },
   "hook": {
@@ -88,6 +95,18 @@
       }
     },
     {
+      "id": "black",
+      "label": "黑屏暂停",
+      "hint": "B",
+      "icon": "stop",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "B"
+      }
+    },
+    {
       "id": "exit",
       "label": "退出放映",
       "hint": "Esc",
@@ -99,5 +118,6 @@
         "chord": "Esc"
       }
     }
-  ]
+  ],
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBwdC1iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGN0VEIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZGRURENSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjcHB0LWJnKSIvPgogIDxjaXJjbGUgY3g9IjM2IiBjeT0iMzIiIHI9IjE2IiBmaWxsPSIjRkI5MjNDIi8+CiAgPHBhdGggZD0iTTM2IDE2YTE2IDE2IDAgMCAxIDE2IDE2SDM2VjE2eiIgZmlsbD0iI0Y5NzMxNiIvPgogIDxyZWN0IHg9IjEzIiB5PSIyMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iI0VBNTgwQyIvPgogIDxwYXRoIGQ9Ik0yMSAzOFYyNmg1LjJjMi44IDAgNC42IDEuNSA0LjYgNHMtMS44IDQtNC42IDRoLTIuMnY0SDIxem0zLTYuNGgyYzEuMSAwIDEuOC0uNiAxLjgtMS42cy0uNy0xLjYtMS44LTEuNmgtMnYzLjJ6IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPg=="
 }

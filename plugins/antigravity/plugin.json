@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "id": "antigravity",
+  "name": "Antigravity",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "ai",
+  "tags": [
+    "AI",
+    "IDE",
+    "Agent"
+  ],
+  "tagsEn": [
+    "AI",
+    "IDE",
+    "Agent"
+  ],
+  "description": "Google Antigravity IDE 双端控制：一键切窗、打开 Agent 面板、接受改动、语音口述需求与发指令",
+  "descriptionEn": "Control Google Antigravity IDE on Windows & macOS: focus window, open Agent panel, accept diffs, dictate & send prompts.",
+  "homepage": "https://antigravity.google",
+  "iconBg": "#eef2ff",
+  "detect": {
+    "aliases": [
+      "agy",
+      "google-antigravity"
+    ],
+    "windowPatterns": [
+      "antigravity",
+      "electron.app.antigravity"
+    ],
+    "startAppPatterns": [
+      "electron.app.antigravity",
+      "antigravity"
+    ],
+    "exePaths": [
+      "$LOCALAPPDATA/Programs/Antigravity/Antigravity.exe",
+      "/Applications/Antigravity.app"
+    ],
+    "cliNames": [],
+    "sessionDirs": [
+      "$HOME/.gemini/antigravity/brain"
+    ]
+  },
+  "hook": {
+    "schema": "none",
+    "configPaths": [],
+    "events": []
+  },
+  "actions": [
+    {
+      "id": "launch",
+      "label": "启动 Antigravity",
+      "hint": "打开并置顶",
+      "icon": "window",
+      "kind": "primary",
+      "when": "stopped",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "reset",
+      "label": "刷新状态",
+      "icon": "refresh",
+      "kind": "secondary",
+      "when": "stopped",
+      "exec": {
+        "type": "reset"
+      }
+    },
+    {
+      "id": "focus",
+      "label": "切到窗口",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "running",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "agent_panel",
+      "label": "AI 对话面板",
+      "hint": "Mod + L",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running",
+      "autoMic": true,
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + L"
+      }
+    },
+    {
+      "id": "accept",
+      "label": "接受 / 确认",
+      "hint": "Mod + Enter",
+      "icon": "check",
+      "kind": "primary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Enter"
+      }
+    },
+    {
+      "id": "stop",
+      "label": "停止 / 取消",
+      "hint": "Esc",
+      "icon": "stop",
+      "kind": "danger",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Esc"
+      }
+    },
+    {
+      "id": "new_chat",
+      "label": "新对话",
+      "hint": "Mod + Shift + L",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + L"
+      }
+    },
+    {
+      "id": "continue_run",
+      "label": "发「继续」",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "send_text",
+        "text": "继续"
+      }
+    },
+    {
+      "id": "compose",
+      "label": "发文字指令",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "always",
+      "ui": "compose",
+      "exec": {
+        "type": "send_text"
+      }
+    }
+  ]
+}

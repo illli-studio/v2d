@@ -2,24 +2,46 @@
   "schemaVersion": 2,
   "id": "obs-studio",
   "name": "OBS Studio",
-  "version": "1.1.0",
-  "author": "illli-studio",
+  "version": "1.2.0",
+  "author": "v2d-official",
   "category": "media",
-  "tags": ["直播", "录屏", "媒体"],
-  "tagsEn": ["Streaming", "Recording", "Media"],
-  "description": "Windows & macOS 手机一键控制 OBS 开始/停止录制、推流与全局静音，录课直播更从容",
-  "descriptionEn": "Control OBS recording, streaming, and mic mute on Windows & macOS straight from your phone.",
+  "tags": [
+    "直播",
+    "录屏",
+    "OBS"
+  ],
+  "tagsEn": [
+    "Streaming",
+    "Recording",
+    "OBS"
+  ],
+  "description": "Windows & macOS 隔空控制 OBS 录制、推流、暂停与静音（需在 OBS 设置对应快捷键）",
+  "descriptionEn": "Remote record, stream, pause & mute controls for OBS Studio on Windows & macOS.",
   "homepage": "https://obsproject.com",
-  "icon": "🎬",
-  "iconBg": "#eef2ff",
+  "iconBg": "#181920",
   "detect": {
-    "aliases": ["obs", "obs64"],
-    "windowPatterns": ["obs"],
-    "startAppPatterns": ["obs studio", "obs"],
+    "aliases": [
+      "obs",
+      "obs64"
+    ],
+    "windowPatterns": [
+      "obs64",
+      "obs32",
+      "obs studio",
+      "com.obsproject.obs-studio"
+    ],
+    "startAppPatterns": [
+      "obs studio",
+      "obs64",
+      "obs"
+    ],
     "exePaths": [
       "$PROGRAMFILES/obs-studio/bin/64bit/obs64.exe",
       "/Applications/OBS.app"
-    ]
+    ],
+    "cliNames": [],
+    "sessionDirs": [],
+    "alwaysShowRunning": true
   },
   "hook": {
     "schema": "none",
@@ -28,22 +50,15 @@
   },
   "actions": [
     {
-      "id": "launch",
-      "label": "启动 OBS",
-      "hint": "打开并置顶",
-      "icon": "window",
-      "kind": "primary",
-      "when": "stopped",
-      "exec": { "type": "focus" }
-    },
-    {
       "id": "focus",
       "label": "切到 OBS",
       "hint": "置顶到最前",
       "icon": "window",
       "kind": "primary",
-      "when": "running",
-      "exec": { "type": "focus" }
+      "when": "always",
+      "exec": {
+        "type": "focus"
+      }
     },
     {
       "id": "record",
@@ -51,8 +66,11 @@
       "hint": "Mod + Shift + R",
       "icon": "mic",
       "kind": "secondary",
-      "when": "running",
-      "exec": { "type": "hotkey", "chord": "Mod + Shift + R" }
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + R"
+      }
     },
     {
       "id": "stream",
@@ -60,17 +78,35 @@
       "hint": "Mod + Shift + S",
       "icon": "voice",
       "kind": "secondary",
-      "when": "running",
-      "exec": { "type": "hotkey", "chord": "Mod + Shift + S" }
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + S"
+      }
+    },
+    {
+      "id": "pause",
+      "label": "暂停 / 恢复录制",
+      "hint": "Mod + Shift + P",
+      "icon": "command",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + P"
+      }
     },
     {
       "id": "mute",
       "label": "静音切换",
       "hint": "Mod + Shift + M",
       "icon": "stop",
-      "kind": "secondary",
-      "when": "running",
-      "exec": { "type": "hotkey", "chord": "Mod + Shift + M" }
+      "kind": "danger",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + M"
+      }
     }
   ]
 }

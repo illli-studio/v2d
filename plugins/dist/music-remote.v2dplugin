@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "id": "music-remote",
   "name": "音乐遥控",
-  "version": "1.1.0",
-  "author": "illli-studio",
+  "version": "1.2.0",
+  "author": "v2d-official",
   "category": "media",
   "tags": [
     "音乐",
@@ -15,10 +15,9 @@
     "Playback",
     "Media"
   ],
-  "description": "Windows & macOS 隔空控制 Spotify、Apple Music、网易云音乐、QQ 音乐播放与切歌",
-  "descriptionEn": "Remote play/pause and skip tracks for Spotify, Apple Music & desktop players on Windows & macOS.",
+  "description": "Windows & macOS 隔空控制 Spotify、Apple Music、网易云音乐、QQ 音乐播放、切歌与音量",
+  "descriptionEn": "Remote play/pause, skip tracks & volume for Spotify, Apple Music, NetEase & QQ Music.",
   "homepage": "https://v2d.illli.cc",
-  "icon": "🎵",
   "iconBg": "#ecfdf5",
   "detect": {
     "aliases": [
@@ -32,20 +31,25 @@
       "cloudmusic",
       "qqmusic",
       "neteasemusic",
-      "music"
+      "com.apple.music",
+      "com.spotify.client"
     ],
     "startAppPatterns": [
       "spotify",
-      "music",
+      "cloudmusic",
       "netease",
-      "qqmusic"
+      "qqmusic",
+      "apple music"
     ],
     "exePaths": [
+      "$APPDATA/Spotify/Spotify.exe",
       "/Applications/Spotify.app",
       "/Applications/NeteaseMusic.app",
       "/Applications/QQMusic.app",
       "/System/Applications/Music.app"
     ],
+    "cliNames": [],
+    "sessionDirs": [],
     "alwaysShowRunning": true
   },
   "hook": {
@@ -91,6 +95,30 @@
       }
     },
     {
+      "id": "vol_up",
+      "label": "音量 +",
+      "hint": "Mod + Up",
+      "icon": "command",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Up"
+      }
+    },
+    {
+      "id": "vol_down",
+      "label": "音量 -",
+      "hint": "Mod + Down",
+      "icon": "command",
+      "kind": "secondary",
+      "when": "always",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Down"
+      }
+    },
+    {
       "id": "focus",
       "label": "切到音乐窗口",
       "icon": "window",
@@ -100,5 +128,6 @@
         "type": "focus"
       }
     }
-  ]
+  ],
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im11cy1iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTBCOTgxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA1OTY2OSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjbXVzLWJnKSIvPgogIDxwYXRoIGQ9Ik0yNiA0MlYyMi41bDE4LTRWMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyMS41IiBjeT0iNDIuNSIgcj0iNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjM5LjUiIGN5PSIzOC41IiByPSI1IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPg=="
 }

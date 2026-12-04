@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "claude-code",
   "name": "Claude Code",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "v2d-official",
   "category": "ai",
   "tags": [
@@ -10,7 +10,13 @@
     "终端代理",
     "Hooks"
   ],
-  "description": "Windows & macOS 自动识别 claude CLI、~/.claude/settings.json Hooks 与终端审批放行",
+  "tagsEn": [
+    "AI",
+    "CLI Agent",
+    "Hooks"
+  ],
+  "description": "Windows & macOS 自动识别 Claude Code CLI / 桌面端、~/.claude/settings.json Hooks 与一键审批放行",
+  "descriptionEn": "Claude Code CLI & Desktop for Windows & macOS: ~/.claude/settings.json Hooks, one-tap approval & prompt sending.",
   "homepage": "https://claude.ai/code",
   "iconBg": "#fff7f0",
   "detect": {
@@ -36,6 +42,8 @@
       "warp"
     ],
     "exePaths": [
+      "/Applications/Claude.app",
+      "$LOCALAPPDATA/AnthropicClaude/claude.exe",
       "$HOME/.local/bin/claude.exe",
       "$HOME/.local/bin/claude",
       "/opt/homebrew/bin/claude",
@@ -68,7 +76,7 @@
     {
       "id": "approve_wait",
       "label": "允许执行",
-      "hint": "回车立即放行",
+      "hint": "Enter 立即放行",
       "icon": "check",
       "kind": "primary",
       "when": "waiting_approval",
@@ -91,7 +99,7 @@
     },
     {
       "id": "focus",
-      "label": "切到终端",
+      "label": "切到窗口",
       "hint": "置顶到最前",
       "icon": "window",
       "kind": "primary",
@@ -103,6 +111,7 @@
     {
       "id": "approve",
       "label": "允许 / 回车",
+      "hint": "Enter",
       "icon": "check",
       "kind": "secondary",
       "when": "running",
@@ -114,6 +123,7 @@
     {
       "id": "stop",
       "label": "取消 (Esc)",
+      "hint": "Esc",
       "icon": "stop",
       "kind": "secondary",
       "when": "running",
@@ -125,6 +135,7 @@
     {
       "id": "interrupt",
       "label": "中断 Ctrl+C",
+      "hint": "Ctrl + C",
       "icon": "stop",
       "kind": "secondary",
       "when": "always",
@@ -166,11 +177,5 @@
         "type": "send_text"
       }
     }
-  ],
-  "descriptionEn": "Auto-detects claude CLI, ~/.claude/settings.json Hooks, terminal approval controls & live session logs.",
-  "tagsEn": [
-    "AI",
-    "CLI Agent",
-    "Hooks"
   ]
 }

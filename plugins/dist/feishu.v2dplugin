@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "id": "feishu",
+  "name": "飞书 Feishu",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "office",
+  "tags": [
+    "办公",
+    "飞书",
+    "视频会议"
+  ],
+  "tagsEn": [
+    "Office",
+    "Feishu",
+    "Meetings"
+  ],
+  "description": "飞书 / Lark 桌面端遥控：快速搜索、会议一键静音/开关摄像头、截屏与快捷回复消息",
+  "descriptionEn": "Feishu / Lark Desktop control on Windows & macOS: quick search, meeting mic/camera mute, screenshot & quick reply.",
+  "homepage": "https://www.feishu.cn",
+  "iconBg": "#f0f9ff",
+  "detect": {
+    "aliases": [
+      "lark"
+    ],
+    "windowPatterns": [
+      "feishu",
+      "lark",
+      "飞书",
+      "com.electron.feishu",
+      "com.electron.lark"
+    ],
+    "startAppPatterns": [
+      "com.electron.feishu",
+      "feishu",
+      "lark",
+      "飞书"
+    ],
+    "exePaths": [
+      "$LOCALAPPDATA/Feishu/Feishu.exe",
+      "/Applications/Lark.app",
+      "/Applications/Feishu.app"
+    ],
+    "cliNames": [],
+    "sessionDirs": []
+  },
+  "hook": {
+    "schema": "none",
+    "configPaths": [],
+    "events": []
+  },
+  "actions": [
+    {
+      "id": "launch",
+      "label": "启动飞书",
+      "hint": "打开桌面端",
+      "icon": "window",
+      "kind": "primary",
+      "when": "stopped",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "focus",
+      "label": "切到飞书",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "running",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "search",
+      "label": "全局搜索",
+      "hint": "Mod + K",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + K"
+      }
+    },
+    {
+      "id": "mute_mic",
+      "label": "会议静音切换",
+      "hint": "Mod + Shift + D",
+      "icon": "mic",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + D"
+      }
+    },
+    {
+      "id": "toggle_cam",
+      "label": "开关摄像头",
+      "hint": "Mod + Shift + V",
+      "icon": "voice",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + V"
+      }
+    },
+    {
+      "id": "screenshot",
+      "label": "飞书截图",
+      "hint": "Ctrl + Shift + A",
+      "hintMac": "⌘ + ⇧ + A",
+      "icon": "command",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + A"
+      }
+    },
+    {
+      "id": "compose",
+      "label": "发送消息",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "always",
+      "ui": "compose",
+      "exec": {
+        "type": "send_text"
+      }
+    }
+  ],
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZzLWEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwRDZCOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzcwRkYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZzLWIiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzE0NTZGMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzOEJERjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjRjBGOUZGIi8+CiAgPHBhdGggZD0iTTE2IDE4bDMwIDEwLTE0IDgtMTYtMTh6IiBmaWxsPSJ1cmwoI2ZzLWEpIi8+CiAgPHBhdGggZD0iTTE2IDE4bDE2IDE4LTYgMTRMMTYgMTh6IiBmaWxsPSIjMDBDNEI0Ii8+CiAgPHBhdGggZD0iTTQ2IDI4TDI2IDUwbDE4LTYgMi0xNnoiIGZpbGw9InVybCgjZnMtYikiLz4KPC9zdmc+"
+}

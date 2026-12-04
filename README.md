@@ -22,7 +22,7 @@
   <sub>
     <strong>English</strong> ·
     <a href="README.zh-CN.md">简体中文</a> ·
-    <a href="https://v2d.illli.cc/en/plugins/">Plugin Marketplace (7)</a> ·
+    <a href="https://v2d.illli.cc/en/plugins/">Plugin Marketplace (14)</a> ·
     <a href="https://v2d.illli.cc/en/create/">AI Plugin Handbook</a> ·
     <a href="https://v2d.illli.cc/en/docs/">Docs</a> ·
     MIT License
@@ -129,13 +129,20 @@ All official plugins can be installed with one click inside **v2d Desktop → Pl
 
 | Plugin | Category | Dual-OS | Hook Sync | Spec |
 | :--- | :--- | :---: | :---: | :--- |
-| **ChatGPT** | AI Assistants | Win · Mac | Yes | [Details →](https://v2d.illli.cc/en/plugins/chatgpt/) |
+| **Antigravity** | AI Assistants | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/antigravity/) |
+| **Codex Desktop** | AI Assistants | Win · Mac | Yes | [Details →](https://v2d.illli.cc/en/plugins/codex/) |
+| **ChatGPT** | AI Assistants | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/chatgpt/) |
 | **Claude Code** | AI Assistants | Win · Mac | Yes | [Details →](https://v2d.illli.cc/en/plugins/claude-code/) |
 | **Cursor** | AI Assistants | Win · Mac | Yes | [Details →](https://v2d.illli.cc/en/plugins/cursor/) |
 | **WorkBuddy** | AI Assistants | Win · Mac | Yes | [Details →](https://v2d.illli.cc/en/plugins/workbuddy/) |
-| 🎬 **OBS Studio** | Media & Live | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/obs-studio/) |
-| 📊 **Slide Deck (PPT / WPS / Keynote)** | Office & Slides | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/powerpoint/) |
-| 🎵 **Music Remote** | Media & Live | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/music-remote/) |
+| **VS Code** | Dev Tools | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/vscode/) |
+| **Chrome / Edge** | Browser | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/chrome/) |
+| **Feishu / Lark** | Office | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/feishu/) |
+| **WeChat Desktop** | Chat | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/wechat/) |
+| **Notion** | Office | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/notion/) |
+| **Slide Deck (PPT / WPS / Keynote)** | Office & Slides | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/powerpoint/) |
+| **OBS Studio** | Media & Live | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/obs-studio/) |
+| **Music Remote** | Media & Live | Win · Mac | — | [Details →](https://v2d.illli.cc/en/plugins/music-remote/) |
 
 ## 🤖 For AI Agents & LLMs
 

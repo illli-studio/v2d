@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/illli-studio/v2d",
-  "generatedAt": "2026-12-01T09:27:17.240Z",
+  "generatedAt": "2026-12-04T04:30:04.185Z",
   "categories": [
     {
       "id": "all",
@@ -31,102 +31,91 @@
   ],
   "plugins": [
     {
-      "id": "chatgpt",
-      "name": "ChatGPT",
-      "version": "1.1.0",
+      "id": "antigravity",
+      "name": "Antigravity",
+      "version": "1.0.0",
       "author": "v2d-official",
       "category": "ai",
       "tags": [
         "AI",
-        "语音对话",
-        "桌面助手"
+        "IDE",
+        "Agent"
       ],
       "tagsEn": [
         "AI",
-        "Voice",
-        "Desktop"
+        "IDE",
+        "Agent"
       ],
-      "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：Windows 与 macOS 自动识别窗口、实时语音对话、听写与审批放行",
-      "descriptionEn": "OpenAI ChatGPT / Codex desktop & CLI: auto window detection, live voice mode, dictation, approval controls & text commands.",
-      "homepage": "https://chatgpt.com",
-      "iconBg": "#ffffff",
-      "icon": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTExMTExIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMWVtIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+T3BlbkFJPC90aXRsZT48cGF0aCBkPSJNOS4yMDUgOC42NTh2LTIuMjZjMC0uMTkuMDcyLS4zMzMuMjM4LS40MjhsNC41NDMtMi42MTZjLjYxOS0uMzU3IDEuMzU2LS41MjMgMi4xMTctLjUyMyAyLjg1NCAwIDQuNjYyIDIuMjEyIDQuNjYyIDQuNTY2IDAgLjE2NyAwIC4zNTctLjAyNC41NDdsLTQuNzEtMi43NTlhLjc5Ny43OTcgMCAwMC0uODU2IDBsLTUuOTcgMy40NzN6bTEwLjYwOSA4LjhWMTIuMDZjMC0uMzMzLS4xNDMtLjU3LS40MjktLjczN2wtNS45Ny0zLjQ3MyAxLjk1LTEuMTE4YS40MzMuNDMzIDAgMDEuNDc2IDBsNC41NDMgMi42MTdjMS4zMDkuNzYgMi4xODkgMi4zNzggMi4xODkgMy45NDggMCAxLjgwOC0xLjA3IDMuNDczLTIuNzYgNC4xNjN6TTcuODAyIDEyLjcwM2wtMS45NS0xLjE0MmMtLjE2Ny0uMDk1LS4yMzktLjIzOC0uMjM5LS40MjhWNS44OTljMC0yLjU0NSAxLjk1LTQuNDcyIDQuNTkxLTQuNDcyIDEgMCAxLjkyNy4zMzMgMi43MTIuOTI4TDguMjMgNS4wNjdjLS4yODUuMTY2LS40MjguNDA0LS40MjguNzM3djYuODk4ek0xMiAxNS4xMjhsLTIuNzk1LTEuNTd2LTMuMzNMMTIgOC42NThsMi43OTUgMS41N3YzLjMzTDEyIDE1LjEyOHptMS43OTYgNy4yM2MtMSAwLTEuOTI3LS4zMzItMi43MTItLjkyN2w0LjY4Ni0yLjcxMmMuMjg1LS4xNjYuNDI4LS40MDQuNDI4LS43Mzd2LTYuODk4bDEuOTc0IDEuMTQyYy4xNjcuMDk1LjIzOC4yMzguMjM4LjQyOHY1LjIzM2MwIDIuNTQ1LTEuOTc0IDQuNDcyLTQuNjE0IDQuNDcyem0tNS42MzctNS4zMDNsLTQuNTQ0LTIuNjE3Yy0xLjMwOC0uNzYxLTIuMTg4LTIuMzc4LTIuMTg4LTMuOTQ4QTQuNDgyIDQuNDgyIDAgMDE0LjIxIDYuMzI3djUuNDIzYzAgLjMzMy4xNDMuNTcxLjQyOC43MzhsNS45NDcgMy40NDktMS45NSAxLjExOGEuNDMyLjQzMiAwIDAxLS40NzYgMHptLS4yNjIgMy45Yy0yLjY4OCAwLTQuNjYyLTIuMDIxLTQuNjYyLTQuNTE5IDAtLjE5LjAyNC0uMzguMDQ3LS41N2w0LjY4NiAyLjcxYy4yODYuMTY3LjU3MS4xNjcuODU2IDBsNS45Ny0zLjQ0OHYyLjI2YzAgLjE5LS4wNy4zMzMtLjIzNy40MjhsLTQuNTQzIDIuNjE2Yy0uNjE5LjM1Ny0xLjM1Ni41MjMtMi4xMTcuNTIzem01Ljg5OSAyLjgzYTUuOTQ3IDUuOTQ3IDAgMDA1LjgyNy00Ljc1NkMyMi4yODcgMTguMzM5IDI0IDE1Ljg0IDI0IDEzLjI5NmMwLTEuNjY1LS43MTMtMy4yODItMS45OTgtNC40NDguMTE5LS41LjE5LS45OTkuMTktMS40OTggMC0zLjQwMS0yLjc1OS01Ljk0Ny01Ljk0Ni01Ljk0Ny0uNjQyIDAtMS4yNi4wOTUtMS44OC4zMUE1Ljk2MiA1Ljk2MiAwIDAwMTAuMjA1IDBhNS45NDcgNS45NDcgMCAwMC01LjgyNyA0Ljc1N0MxLjcxMyA1LjQ0NyAwIDcuOTQ1IDAgMTAuNDljMCAxLjY2Ni43MTMgMy4yODMgMS45OTggNC40NDgtLjExOS41LS4xOSAxLS4xOSAxLjQ5OSAwIDMuNDAxIDIuNzU5IDUuOTQ2IDUuOTQ2IDUuOTQ2LjY0MiAwIDEuMjYtLjA5NSAxLjg4LS4zMDlhNS45NiA1Ljk2IDAgMDA0LjE2MiAxLjcxM3oiPjwvcGF0aD48L3N2Zz4=",
-      "hookSupported": true,
+      "description": "Google Antigravity IDE 双端控制：一键切窗、打开 Agent 面板、接受改动、语音口述需求与发指令",
+      "descriptionEn": "Control Google Antigravity IDE on Windows & macOS: focus window, open Agent panel, accept diffs, dictate & send prompts.",
+      "homepage": "https://antigravity.google",
+      "iconBg": "#eef2ff",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFnLWJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0RjQ2RTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiM2MzY2RjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDZCNkQ0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJhZy1hcmMiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0UwRjJGRSIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNhZy1iZykiLz4KICA8cGF0aCBkPSJNMTggNDVMMzAuMiAxNy44Yy43LTEuNiAyLjktMS42IDMuNiAwTDQ2IDQ1IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYWctYXJjKSIgc3Ryb2tlLXdpZHRoPSI1LjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMy41IDM2LjVjNS4yLTMuNCAxMS44LTMuNCAxNyAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjkyIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSI0NSIgcj0iMyIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4=",
+      "hookSupported": false,
       "previewActions": [
-        "启动 ChatGPT",
+        "启动 Antigravity",
         "刷新状态",
-        "允许执行",
-        "拒绝 / 停止",
         "切到窗口",
-        "结束语音"
+        "AI 对话面板",
+        "接受 / 确认",
+        "停止 / 取消"
       ],
-      "downloadPath": "plugins/dist/chatgpt.v2dplugin",
-      "downloadUrl": "https://v2d.illli.cc/downloads/chatgpt.v2dplugin",
-      "cdnUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/chatgpt.v2dplugin",
-      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/chatgpt.v2dplugin",
+      "downloadPath": "plugins/dist/antigravity.v2dplugin",
+      "downloadUrl": "https://v2d.illli.cc/downloads/antigravity.v2dplugin",
+      "cdnUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/antigravity.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/antigravity.v2dplugin",
       "manifest": {
         "schemaVersion": 2,
-        "id": "chatgpt",
-        "name": "ChatGPT",
-        "version": "1.1.0",
+        "id": "antigravity",
+        "name": "Antigravity",
+        "version": "1.0.0",
         "author": "v2d-official",
         "category": "ai",
         "tags": [
           "AI",
-          "语音对话",
-          "桌面助手"
+          "IDE",
+          "Agent"
         ],
-        "description": "OpenAI ChatGPT / Codex 桌面端与 CLI：Windows 与 macOS 自动识别窗口、实时语音对话、听写与审批放行",
-        "homepage": "https://chatgpt.com",
-        "iconBg": "#ffffff",
+        "tagsEn": [
+          "AI",
+          "IDE",
+          "Agent"
+        ],
+        "description": "Google Antigravity IDE 双端控制：一键切窗、打开 Agent 面板、接受改动、语音口述需求与发指令",
+        "descriptionEn": "Control Google Antigravity IDE on Windows & macOS: focus window, open Agent panel, accept diffs, dictate & send prompts.",
+        "homepage": "https://antigravity.google",
+        "iconBg": "#eef2ff",
         "detect": {
           "aliases": [
-            "codex",
-            "openai-codex",
-            "openai"
+            "agy",
+            "google-antigravity"
           ],
           "windowPatterns": [
-            "chatgpt",
-            "codex"
+            "antigravity",
+            "electron.app.antigravity"
           ],
           "startAppPatterns": [
-            "openai.codex",
-            "chatgpt"
+            "electron.app.antigravity",
+            "antigravity"
           ],
           "exePaths": [
-            "$LOCALAPPDATA/Programs/OpenAI/Codex/bin/codex.exe",
-            "/Applications/ChatGPT.app",
-            "/Applications/Codex.app"
+            "$LOCALAPPDATA/Programs/Antigravity/Antigravity.exe",
+            "/Applications/Antigravity.app"
           ],
-          "cliNames": [
-            "codex"
-          ],
+          "cliNames": [],
           "sessionDirs": [
-            "$CODEX_HOME/sessions",
-            "$HOME/.codex/sessions"
-          ],
-          "voiceProbe": "gpt"
+            "$HOME/.gemini/antigravity/brain"
+          ]
         },
         "hook": {
-          "schema": "nested",
-          "configPaths": [
-            "$CODEX_HOME/hooks.json",
-            "$HOME/.codex/hooks.json"
-          ],
-          "events": [
-            "SessionStart",
-            "UserPromptSubmit",
-            "PreToolUse",
-            "PermissionRequest",
-            "PostToolUse",
-            "Stop",
-            "SessionEnd"
-          ]
+          "schema": "none",
+          "configPaths": [],
+          "events": []
         },
         "actions": [
           {
             "id": "launch",
-            "label": "启动 ChatGPT",
+            "label": "启动 Antigravity",
             "hint": "打开并置顶",
             "icon": "window",
             "kind": "primary",
@@ -146,38 +135,190 @@
             }
           },
           {
-            "id": "approve",
-            "label": "允许执行",
-            "hint": "点击立即放行",
-            "icon": "check",
-            "kind": "primary",
-            "when": "waiting_approval",
-            "exec": {
-              "type": "uia",
-              "target": "approve"
-            }
-          },
-          {
-            "id": "stop",
-            "label": "拒绝 / 停止",
-            "hint": "中断当前输出",
-            "icon": "stop",
-            "kind": "danger",
-            "when": "waiting_approval",
-            "exec": {
-              "type": "uia",
-              "target": "stop"
-            }
-          },
-          {
             "id": "focus",
             "label": "切到窗口",
             "hint": "置顶到最前",
             "icon": "window",
-            "kind": "secondary",
-            "when": "waiting_approval",
+            "kind": "primary",
+            "when": "running",
             "exec": {
               "type": "focus"
+            }
+          },
+          {
+            "id": "agent_panel",
+            "label": "AI 对话面板",
+            "hint": "Mod + L",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running",
+            "autoMic": true,
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + L"
+            }
+          },
+          {
+            "id": "accept",
+            "label": "接受 / 确认",
+            "hint": "Mod + Enter",
+            "icon": "check",
+            "kind": "primary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Enter"
+            }
+          },
+          {
+            "id": "stop",
+            "label": "停止 / 取消",
+            "hint": "Esc",
+            "icon": "stop",
+            "kind": "danger",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Esc"
+            }
+          },
+          {
+            "id": "new_chat",
+            "label": "新对话",
+            "hint": "Mod + Shift + L",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Shift + L"
+            }
+          },
+          {
+            "id": "continue_run",
+            "label": "发「继续」",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "send_text",
+              "text": "继续"
+            }
+          },
+          {
+            "id": "compose",
+            "label": "发文字指令",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "always",
+            "ui": "compose",
+            "exec": {
+              "type": "send_text"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFnLWJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0RjQ2RTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiM2MzY2RjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDZCNkQ0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJhZy1hcmMiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0UwRjJGRSIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNhZy1iZykiLz4KICA8cGF0aCBkPSJNMTggNDVMMzAuMiAxNy44Yy43LTEuNiAyLjktMS42IDMuNiAwTDQ2IDQ1IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYWctYXJjKSIgc3Ryb2tlLXdpZHRoPSI1LjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMy41IDM2LjVjNS4yLTMuNCAxMS44LTMuNCAxNyAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjkyIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSI0NSIgcj0iMyIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4="
+      }
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "version": "1.2.0",
+      "author": "v2d-official",
+      "category": "ai",
+      "tags": [
+        "AI",
+        "语音对话",
+        "桌面助手"
+      ],
+      "tagsEn": [
+        "AI",
+        "Voice",
+        "Desktop"
+      ],
+      "description": "OpenAI ChatGPT 桌面客户端：Windows 与 macOS 自动识别窗口、实时语音对话、听写输入与新对话",
+      "descriptionEn": "OpenAI ChatGPT Desktop App for Windows & macOS: live voice mode, dictation, new chat & text prompts.",
+      "homepage": "https://chatgpt.com",
+      "iconBg": "#ffffff",
+      "icon": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTExMTExIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMWVtIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+T3BlbkFJPC90aXRsZT48cGF0aCBkPSJNOS4yMDUgOC42NTh2LTIuMjZjMC0uMTkuMDcyLS4zMzMuMjM4LS40MjhsNC41NDMtMi42MTZjLjYxOS0uMzU3IDEuMzU2LS41MjMgMi4xMTctLjUyMyAyLjg1NCAwIDQuNjYyIDIuMjEyIDQuNjYyIDQuNTY2IDAgLjE2NyAwIC4zNTctLjAyNC41NDdsLTQuNzEtMi43NTlhLjc5Ny43OTcgMCAwMC0uODU2IDBsLTUuOTcgMy40NzN6bTEwLjYwOSA4LjhWMTIuMDZjMC0uMzMzLS4xNDMtLjU3LS40MjktLjczN2wtNS45Ny0zLjQ3MyAxLjk1LTEuMTE4YS40MzMuNDMzIDAgMDEuNDc2IDBsNC41NDMgMi42MTdjMS4zMDkuNzYgMi4xODkgMi4zNzggMi4xODkgMy45NDggMCAxLjgwOC0xLjA3IDMuNDczLTIuNzYgNC4xNjN6TTcuODAyIDEyLjcwM2wtMS45NS0xLjE0MmMtLjE2Ny0uMDk1LS4yMzktLjIzOC0uMjM5LS40MjhWNS44OTljMC0yLjU0NSAxLjk1LTQuNDcyIDQuNTkxLTQuNDcyIDEgMCAxLjkyNy4zMzMgMi43MTIuOTI4TDguMjMgNS4wNjdjLS4yODUuMTY2LS40MjguNDA0LS40MjguNzM3djYuODk4ek0xMiAxNS4xMjhsLTIuNzk1LTEuNTd2LTMuMzNMMTIgOC42NThsMi43OTUgMS41N3YzLjMzTDEyIDE1LjEyOHptMS43OTYgNy4yM2MtMSAwLTEuOTI3LS4zMzItMi43MTItLjkyN2w0LjY4Ni0yLjcxMmMuMjg1LS4xNjYuNDI4LS40MDQuNDI4LS43Mzd2LTYuODk4bDEuOTc0IDEuMTQyYy4xNjcuMDk1LjIzOC4yMzguMjM4LjQyOHY1LjIzM2MwIDIuNTQ1LTEuOTc0IDQuNDcyLTQuNjE0IDQuNDcyem0tNS42MzctNS4zMDNsLTQuNTQ0LTIuNjE3Yy0xLjMwOC0uNzYxLTIuMTg4LTIuMzc4LTIuMTg4LTMuOTQ4QTQuNDgyIDQuNDgyIDAgMDE0LjIxIDYuMzI3djUuNDIzYzAgLjMzMy4xNDMuNTcxLjQyOC43MzhsNS45NDcgMy40NDktMS45NSAxLjExOGEuNDMyLjQzMiAwIDAxLS40NzYgMHptLS4yNjIgMy45Yy0yLjY4OCAwLTQuNjYyLTIuMDIxLTQuNjYyLTQuNTE5IDAtLjE5LjAyNC0uMzguMDQ3LS41N2w0LjY4NiAyLjcxYy4yODYuMTY3LjU3MS4xNjcuODU2IDBsNS45Ny0zLjQ0OHYyLjI2YzAgLjE5LS4wNy4zMzMtLjIzNy40MjhsLTQuNTQzIDIuNjE2Yy0uNjE5LjM1Ny0xLjM1Ni41MjMtMi4xMTcuNTIzem01Ljg5OSAyLjgzYTUuOTQ3IDUuOTQ3IDAgMDA1LjgyNy00Ljc1NkMyMi4yODcgMTguMzM5IDI0IDE1Ljg0IDI0IDEzLjI5NmMwLTEuNjY1LS43MTMtMy4yODItMS45OTgtNC40NDguMTE5LS41LjE5LS45OTkuMTktMS40OTggMC0zLjQwMS0yLjc1OS01Ljk0Ny01Ljk0Ni01Ljk0Ny0uNjQyIDAtMS4yNi4wOTUtMS44OC4zMUE1Ljk2MiA1Ljk2MiAwIDAwMTAuMjA1IDBhNS45NDcgNS45NDcgMCAwMC01LjgyNyA0Ljc1N0MxLjcxMyA1LjQ0NyAwIDcuOTQ1IDAgMTAuNDljMCAxLjY2Ni43MTMgMy4yODMgMS45OTggNC40NDgtLjExOS41LS4xOSAxLS4xOSAxLjQ5OSAwIDMuNDAxIDIuNzU5IDUuOTQ2IDUuOTQ2IDUuOTQ2LjY0MiAwIDEuMjYtLjA5NSAxLjg4LS4zMDlhNS45NiA1Ljk2IDAgMDA0LjE2MiAxLjcxM3oiPjwvcGF0aD48L3N2Zz4=",
+      "hookSupported": false,
+      "previewActions": [
+        "启动 ChatGPT",
+        "刷新状态",
+        "结束语音",
+        "语音对话",
+        "听写输入",
+        "切到窗口"
+      ],
+      "downloadPath": "plugins/dist/chatgpt.v2dplugin",
+      "downloadUrl": "https://v2d.illli.cc/downloads/chatgpt.v2dplugin",
+      "cdnUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/chatgpt.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/chatgpt.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "chatgpt",
+        "name": "ChatGPT",
+        "version": "1.2.0",
+        "author": "v2d-official",
+        "category": "ai",
+        "tags": [
+          "AI",
+          "语音对话",
+          "桌面助手"
+        ],
+        "tagsEn": [
+          "AI",
+          "Voice",
+          "Desktop"
+        ],
+        "description": "OpenAI ChatGPT 桌面客户端：Windows 与 macOS 自动识别窗口、实时语音对话、听写输入与新对话",
+        "descriptionEn": "OpenAI ChatGPT Desktop App for Windows & macOS: live voice mode, dictation, new chat & text prompts.",
+        "homepage": "https://chatgpt.com",
+        "iconBg": "#ffffff",
+        "detect": {
+          "aliases": [
+            "openai-chatgpt"
+          ],
+          "windowPatterns": [
+            "chatgpt"
+          ],
+          "startAppPatterns": [
+            "openai.chatgpt",
+            "chatgpt"
+          ],
+          "exePaths": [
+            "/Applications/ChatGPT.app",
+            "$LOCALAPPDATA/Programs/ChatGPT/ChatGPT.exe"
+          ],
+          "cliNames": [],
+          "sessionDirs": [],
+          "voiceProbe": "gpt"
+        },
+        "hook": {
+          "schema": "none",
+          "configPaths": [],
+          "events": []
+        },
+        "actions": [
+          {
+            "id": "launch",
+            "label": "启动 ChatGPT",
+            "hint": "打开桌面端",
+            "icon": "window",
+            "kind": "primary",
+            "when": "stopped",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "reset",
+            "label": "刷新状态",
+            "icon": "refresh",
+            "kind": "secondary",
+            "when": "stopped",
+            "exec": {
+              "type": "reset"
             }
           },
           {
@@ -229,37 +370,27 @@
             }
           },
           {
-            "id": "approve_running",
-            "label": "允许 / 确认",
-            "icon": "check",
+            "id": "new_chat",
+            "label": "新对话",
+            "hint": "Mod + Shift + O",
+            "icon": "spark",
             "kind": "secondary",
             "when": "running",
             "exec": {
-              "type": "uia",
-              "target": "approve"
+              "type": "hotkey",
+              "chord": "Mod + Shift + O"
             }
           },
           {
             "id": "stop_running",
             "label": "停止生成",
+            "hint": "Esc",
             "icon": "stop",
             "kind": "secondary",
             "when": "running",
             "exec": {
-              "type": "uia",
-              "target": "stop"
-            }
-          },
-          {
-            "id": "new_chat",
-            "label": "新对话",
-            "hint": "开启新话题",
-            "icon": "spark",
-            "kind": "secondary",
-            "when": "running",
-            "exec": {
-              "type": "uia",
-              "target": "new_chat"
+              "type": "hotkey",
+              "chord": "Esc"
             }
           },
           {
@@ -274,19 +405,202 @@
             }
           }
         ],
-        "descriptionEn": "OpenAI ChatGPT / Codex desktop & CLI: auto window detection, live voice mode, dictation, approval controls & text commands.",
-        "tagsEn": [
-          "AI",
-          "Voice",
-          "Desktop"
-        ],
         "icon": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTExMTExIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMWVtIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+T3BlbkFJPC90aXRsZT48cGF0aCBkPSJNOS4yMDUgOC42NTh2LTIuMjZjMC0uMTkuMDcyLS4zMzMuMjM4LS40MjhsNC41NDMtMi42MTZjLjYxOS0uMzU3IDEuMzU2LS41MjMgMi4xMTctLjUyMyAyLjg1NCAwIDQuNjYyIDIuMjEyIDQuNjYyIDQuNTY2IDAgLjE2NyAwIC4zNTctLjAyNC41NDdsLTQuNzEtMi43NTlhLjc5Ny43OTcgMCAwMC0uODU2IDBsLTUuOTcgMy40NzN6bTEwLjYwOSA4LjhWMTIuMDZjMC0uMzMzLS4xNDMtLjU3LS40MjktLjczN2wtNS45Ny0zLjQ3MyAxLjk1LTEuMTE4YS40MzMuNDMzIDAgMDEuNDc2IDBsNC41NDMgMi42MTdjMS4zMDkuNzYgMi4xODkgMi4zNzggMi4xODkgMy45NDggMCAxLjgwOC0xLjA3IDMuNDczLTIuNzYgNC4xNjN6TTcuODAyIDEyLjcwM2wtMS45NS0xLjE0MmMtLjE2Ny0uMDk1LS4yMzktLjIzOC0uMjM5LS40MjhWNS44OTljMC0yLjU0NSAxLjk1LTQuNDcyIDQuNTkxLTQuNDcyIDEgMCAxLjkyNy4zMzMgMi43MTIuOTI4TDguMjMgNS4wNjdjLS4yODUuMTY2LS40MjguNDA0LS40MjguNzM3djYuODk4ek0xMiAxNS4xMjhsLTIuNzk1LTEuNTd2LTMuMzNMMTIgOC42NThsMi43OTUgMS41N3YzLjMzTDEyIDE1LjEyOHptMS43OTYgNy4yM2MtMSAwLTEuOTI3LS4zMzItMi43MTItLjkyN2w0LjY4Ni0yLjcxMmMuMjg1LS4xNjYuNDI4LS40MDQuNDI4LS43Mzd2LTYuODk4bDEuOTc0IDEuMTQyYy4xNjcuMDk1LjIzOC4yMzguMjM4LjQyOHY1LjIzM2MwIDIuNTQ1LTEuOTc0IDQuNDcyLTQuNjE0IDQuNDcyem0tNS42MzctNS4zMDNsLTQuNTQ0LTIuNjE3Yy0xLjMwOC0uNzYxLTIuMTg4LTIuMzc4LTIuMTg4LTMuOTQ4QTQuNDgyIDQuNDgyIDAgMDE0LjIxIDYuMzI3djUuNDIzYzAgLjMzMy4xNDMuNTcxLjQyOC43MzhsNS45NDcgMy40NDktMS45NSAxLjExOGEuNDMyLjQzMiAwIDAxLS40NzYgMHptLS4yNjIgMy45Yy0yLjY4OCAwLTQuNjYyLTIuMDIxLTQuNjYyLTQuNTE5IDAtLjE5LjAyNC0uMzguMDQ3LS41N2w0LjY4NiAyLjcxYy4yODYuMTY3LjU3MS4xNjcuODU2IDBsNS45Ny0zLjQ0OHYyLjI2YzAgLjE5LS4wNy4zMzMtLjIzNy40MjhsLTQuNTQzIDIuNjE2Yy0uNjE5LjM1Ny0xLjM1Ni41MjMtMi4xMTcuNTIzem01Ljg5OSAyLjgzYTUuOTQ3IDUuOTQ3IDAgMDA1LjgyNy00Ljc1NkMyMi4yODcgMTguMzM5IDI0IDE1Ljg0IDI0IDEzLjI5NmMwLTEuNjY1LS43MTMtMy4yODItMS45OTgtNC40NDguMTE5LS41LjE5LS45OTkuMTktMS40OTggMC0zLjQwMS0yLjc1OS01Ljk0Ny01Ljk0Ni01Ljk0Ny0uNjQyIDAtMS4yNi4wOTUtMS44OC4zMUE1Ljk2MiA1Ljk2MiAwIDAwMTAuMjA1IDBhNS45NDcgNS45NDcgMCAwMC01LjgyNyA0Ljc1N0MxLjcxMyA1LjQ0NyAwIDcuOTQ1IDAgMTAuNDljMCAxLjY2Ni43MTMgMy4yODMgMS45OTggNC40NDgtLjExOS41LS4xOSAxLS4xOSAxLjQ5OSAwIDMuNDAxIDIuNzU5IDUuOTQ2IDUuOTQ2IDUuOTQ2LjY0MiAwIDEuMjYtLjA5NSAxLjg4LS4zMDlhNS45NiA1Ljk2IDAgMDA0LjE2MiAxLjcxM3oiPjwvcGF0aD48L3N2Zz4="
+      }
+    },
+    {
+      "id": "chrome",
+      "name": "浏览器遥控",
+      "version": "1.0.0",
+      "author": "v2d-official",
+      "category": "tools",
+      "tags": [
+        "浏览器",
+        "Chrome",
+        "Edge"
+      ],
+      "tagsEn": [
+        "Browser",
+        "Chrome",
+        "Edge"
+      ],
+      "description": "兼容 Chrome 与 Edge：隔空新建/关闭标签、恢复误关页、刷新、切标签与后退",
+      "descriptionEn": "Remote control for Chrome & Edge on Windows & macOS: tabs, reload, address bar, back & reopen closed tab.",
+      "homepage": "https://www.google.com/chrome/",
+      "iconBg": "#ffffff",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMCIgZmlsbD0iI0VBNDMzNSIvPgogIDxwYXRoIGQ9Ik0zMiAzMmwxNy4zIDEwQTIwIDIwIDAgMCAxIDE0LjcgNDJMMzIgMzJ6IiBmaWxsPSIjMzRBODUzIi8+CiAgPHBhdGggZD0iTTMyIDMyaDIwYTIwIDIwIDAgMCAxLTIuNyAxMEwzMiAzMnoiIGZpbGw9IiNGQkJDMDUiLz4KICA8cGF0aCBkPSJNMzIgMTJhMjAgMjAgMCAwIDEgMTkuOSAxOEgzMmwtOC43LTE1QTIwIDIwIDAgMCAxIDMyIDEyeiIgZmlsbD0iI0VBNDMzNSIvPgogIDxwYXRoIGQ9Ik0zMiAzMkwyMy4zIDQ3QTIwIDIwIDAgMCAxIDE0LjcgMjJMMzIgMzJ6IiBmaWxsPSIjMzRBODUzIi8+CiAgPHBhdGggZD0iTTUxLjkgMzBBMjAgMjAgMCAwIDEgMjMuMyA0N0wzMiAzMmgxOS45eiIgZmlsbD0iI0ZCQkMwNSIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjkuNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjcuMiIgZmlsbD0iIzQyODVGNCIvPgo8L3N2Zz4=",
+      "hookSupported": false,
+      "previewActions": [
+        "切到浏览器",
+        "新建标签页",
+        "刷新页面",
+        "下一个标签",
+        "上一个标签",
+        "返回上一页"
+      ],
+      "downloadPath": "plugins/dist/chrome.v2dplugin",
+      "downloadUrl": "https://v2d.illli.cc/downloads/chrome.v2dplugin",
+      "cdnUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/chrome.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/chrome.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "chrome",
+        "name": "浏览器遥控",
+        "version": "1.0.0",
+        "author": "v2d-official",
+        "category": "tools",
+        "tags": [
+          "浏览器",
+          "Chrome",
+          "Edge"
+        ],
+        "tagsEn": [
+          "Browser",
+          "Chrome",
+          "Edge"
+        ],
+        "description": "兼容 Chrome 与 Edge：隔空新建/关闭标签、恢复误关页、刷新、切标签与后退",
+        "descriptionEn": "Remote control for Chrome & Edge on Windows & macOS: tabs, reload, address bar, back & reopen closed tab.",
+        "homepage": "https://www.google.com/chrome/",
+        "iconBg": "#ffffff",
+        "detect": {
+          "aliases": [
+            "edge",
+            "msedge",
+            "browser"
+          ],
+          "windowPatterns": [
+            "chrome",
+            "msedge",
+            "google chrome",
+            "microsoft edge",
+            "com.google.chrome"
+          ],
+          "startAppPatterns": [
+            "chrome",
+            "msedge",
+            "google chrome"
+          ],
+          "exePaths": [
+            "$PROGRAMFILES/Google/Chrome/Application/chrome.exe",
+            "$PROGRAMFILES86/Google/Chrome/Application/chrome.exe",
+            "/Applications/Google Chrome.app"
+          ],
+          "cliNames": [],
+          "sessionDirs": [],
+          "alwaysShowRunning": true
+        },
+        "hook": {
+          "schema": "none",
+          "configPaths": [],
+          "events": []
+        },
+        "actions": [
+          {
+            "id": "focus",
+            "label": "切到浏览器",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "primary",
+            "when": "always",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "new_tab",
+            "label": "新建标签页",
+            "hint": "Mod + T",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + T"
+            }
+          },
+          {
+            "id": "reload",
+            "label": "刷新页面",
+            "hint": "Mod + R",
+            "icon": "refresh",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + R"
+            }
+          },
+          {
+            "id": "next_tab",
+            "label": "下一个标签",
+            "hint": "Ctrl + Tab",
+            "icon": "right",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Ctrl + Tab"
+            }
+          },
+          {
+            "id": "prev_tab",
+            "label": "上一个标签",
+            "hint": "Ctrl + Shift + Tab",
+            "icon": "left",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Ctrl + Shift + Tab"
+            }
+          },
+          {
+            "id": "back",
+            "label": "返回上一页",
+            "hint": "Alt + Left",
+            "hintMac": "⌘ + [",
+            "icon": "left",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Alt + Left",
+              "chordMac": "Cmd + ["
+            }
+          },
+          {
+            "id": "reopen",
+            "label": "恢复关闭页",
+            "hint": "Mod + Shift + T",
+            "icon": "refresh",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Shift + T"
+            }
+          },
+          {
+            "id": "close_tab",
+            "label": "关闭标签页",
+            "hint": "Mod + W",
+            "icon": "stop",
+            "kind": "danger",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + W"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMCIgZmlsbD0iI0VBNDMzNSIvPgogIDxwYXRoIGQ9Ik0zMiAzMmwxNy4zIDEwQTIwIDIwIDAgMCAxIDE0LjcgNDJMMzIgMzJ6IiBmaWxsPSIjMzRBODUzIi8+CiAgPHBhdGggZD0iTTMyIDMyaDIwYTIwIDIwIDAgMCAxLTIuNyAxMEwzMiAzMnoiIGZpbGw9IiNGQkJDMDUiLz4KICA8cGF0aCBkPSJNMzIgMTJhMjAgMjAgMCAwIDEgMTkuOSAxOEgzMmwtOC43LTE1QTIwIDIwIDAgMCAxIDMyIDEyeiIgZmlsbD0iI0VBNDMzNSIvPgogIDxwYXRoIGQ9Ik0zMiAzMkwyMy4zIDQ3QTIwIDIwIDAgMCAxIDE0LjcgMjJMMzIgMzJ6IiBmaWxsPSIjMzRBODUzIi8+CiAgPHBhdGggZD0iTTUxLjkgMzBBMjAgMjAgMCAwIDEgMjMuMyA0N0wzMiAzMmgxOS45eiIgZmlsbD0iI0ZCQkMwNSIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjkuNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjcuMiIgZmlsbD0iIzQyODVGNCIvPgo8L3N2Zz4="
       }
     },
     {
       "id": "claude-code",
       "name": "Claude Code",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "v2d-official",
       "category": "ai",
       "tags": [
@@ -299,8 +613,8 @@
         "CLI Agent",
         "Hooks"
       ],
-      "description": "Windows & macOS 自动识别 claude CLI、~/.claude/settings.json Hooks 与终端审批放行",
-      "descriptionEn": "Auto-detects claude CLI, ~/.claude/settings.json Hooks, terminal approval controls & live session logs.",
+      "description": "Windows & macOS 自动识别 Claude Code CLI / 桌面端、~/.claude/settings.json Hooks 与一键审批放行",
+      "descriptionEn": "Claude Code CLI & Desktop for Windows & macOS: ~/.claude/settings.json Hooks, one-tap approval & prompt sending.",
       "homepage": "https://claude.ai/code",
       "iconBg": "#fff7f0",
       "icon": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNsYXVkZTwvdGl0bGU+PHBhdGggZD0iTTQuNzA5IDE1Ljk1NWw0LjcyLTIuNjQ3LjA4LS4yMy0uMDgtLjEyOEg5LjJsLS43OS0uMDQ4LTIuNjk4LS4wNzMtMi4zMzktLjA5Ny0yLjI2Ni0uMTIyLS41NzEtLjEyMUwwIDExLjc4NGwuMDU1LS4zNTIuNDgtLjMyMS42ODYuMDYgMS41Mi4xMDMgMi4yNzguMTU4IDEuNjUyLjA5NyAyLjQ0OS4yNTVoLjM4OWwuMDU1LS4xNTctLjEzNC0uMDk4LS4xMDMtLjA5Ny0yLjM1OC0xLjU5Ni0yLjU1Mi0xLjY4OC0xLjMzNi0uOTcyLS43MjQtLjQ5MS0uMzY0LS40NjItLjE1OC0xLjAwOC42NTYtLjcyMi44ODEuMDYuMjI1LjA2MS44OTMuNjg2IDEuOTA4IDEuNDc2IDIuNDkxIDEuODMzLjM2NS4zMDQuMTQ1LS4xMDMuMDE5LS4wNzMtLjE2NC0uMjc0LTEuMzU1LTIuNDQ2LTEuNDQ2LTIuNDktLjY0NC0xLjAzMi0uMTctLjYxOWEyLjk3IDIuOTcgMCAwMS0uMTA0LS43MjlMNi4yODMuMTM0IDYuNjk2IDBsLjk5Ni4xMzQuNDIuMzY0LjYyIDEuNDE0IDEuMDAyIDIuMjI5IDEuNTU1IDMuMDMuNDU2Ljg5OC4yNDMuODMyLjA5MS4yNTVoLjE1OFY5LjAxbC4xMjgtMS43MDYuMjM3LTIuMDk1LjIzLTIuNjk1LjA4LS43Ni4zNzYtLjkxLjc0Ny0uNDkyLjU4NC4yOC40OC42ODUtLjA2Ny40NDQtLjI4NiAxLjg1MS0uNTU5IDIuOTAzLS4zNjQgMS45NDJoLjIxMmwuMjQzLS4yNDIuOTg1LTEuMzA2IDEuNjUyLTIuMDY0LjczLS44Mi44NS0uOTA0LjU0Ny0uNDMxaDEuMDMzbC43NiAxLjEyOS0uMzQgMS4xNjYtMS4wNjQgMS4zNDctLjg4MSAxLjE0Mi0xLjI2NCAxLjctLjc5IDEuMzYuMDczLjExLjE4OC0uMDIgMi44NTYtLjYwNiAxLjU0My0uMjggMS44NDEtLjMxNS44MzMuMzg4LjA5MS4zOTUtLjMyOC44MDctMS45NjkuNDg2LTIuMzA5LjQ2Mi0zLjQzOS44MTMtLjA0Mi4wMy4wNDkuMDYxIDEuNTQ5LjE0Ni42NjIuMDM2aDEuNjIybDMuMDIuMjI1Ljc5LjUyMi40NzQuNjM4LS4wNzkuNDg1LTEuMjE1LjYyLTEuNjQtLjM4OS0zLjgyOS0uOTEtMS4zMTItLjMyOWgtLjE4MnYuMTFsMS4wOTMgMS4wNjggMi4wMDYgMS44MSAyLjUwOSAyLjMzLjEyNy41NzgtLjMyMi40NTUtLjM0LS4wNDktMi4yMDUtMS42NTctLjg1MS0uNzQ3LTEuOTI2LTEuNjJoLS4xMjh2LjE3bC40NDQuNjQ5IDIuMzQ1IDMuNTIxLjEyMiAxLjA4LS4xNy4zNTMtLjYwOC4yMTMtLjY2OC0uMTIyLTEuMzc0LTEuOTI1LTEuNDE1LTIuMTY3LTEuMTQzLTEuOTQzLS4xNC4wOC0uNjc0IDcuMjU0LS4zMTYuMzctLjcyOS4yOC0uNjA3LS40NjEtLjMyMi0uNzQ3LjMyMi0xLjQ3Ni4zODktMS45MjQuMzE1LTEuNTMuMjg2LTEuOS4xNy0uNjMyLS4wMTItLjA0Mi0uMTQuMDE4LTEuNDM0IDEuOTY3LTIuMTggMi45NDUtMS43MjYgMS44NDUtLjQxNC4xNjQtLjcxNy0uMzcuMDY3LS42NjIuNDAxLS41ODkgMi4zODgtMy4wMzYgMS40NC0xLjg4Mi45My0xLjA4Ni0uMDA2LS4xNThoLS4wNTVMNC4xMzIgMTguNTZsLTEuMTMuMTQ2LS40ODctLjQ1Ni4wNjEtLjc0Ni4yMzEtLjI0MyAxLjkwOC0xLjMxMi0uMDA2LjAwNnoiIGZpbGw9IiNEOTc3NTciIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg==",
@@ -308,7 +622,7 @@
       "previewActions": [
         "允许执行",
         "拒绝 (Esc)",
-        "切到终端",
+        "切到窗口",
         "允许 / 回车",
         "取消 (Esc)",
         "中断 Ctrl+C"
@@ -321,7 +635,7 @@
         "schemaVersion": 2,
         "id": "claude-code",
         "name": "Claude Code",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "author": "v2d-official",
         "category": "ai",
         "tags": [
@@ -329,7 +643,13 @@
           "终端代理",
           "Hooks"
         ],
-        "description": "Windows & macOS 自动识别 claude CLI、~/.claude/settings.json Hooks 与终端审批放行",
+        "tagsEn": [
+          "AI",
+          "CLI Agent",
+          "Hooks"
+        ],
+        "description": "Windows & macOS 自动识别 Claude Code CLI / 桌面端、~/.claude/settings.json Hooks 与一键审批放行",
+        "descriptionEn": "Claude Code CLI & Desktop for Windows & macOS: ~/.claude/settings.json Hooks, one-tap approval & prompt sending.",
         "homepage": "https://claude.ai/code",
         "iconBg": "#fff7f0",
         "detect": {
@@ -355,6 +675,8 @@
             "warp"
           ],
           "exePaths": [
+            "/Applications/Claude.app",
+            "$LOCALAPPDATA/AnthropicClaude/claude.exe",
             "$HOME/.local/bin/claude.exe",
             "$HOME/.local/bin/claude",
             "/opt/homebrew/bin/claude",
@@ -387,7 +709,7 @@
           {
             "id": "approve_wait",
             "label": "允许执行",
-            "hint": "回车立即放行",
+            "hint": "Enter 立即放行",
             "icon": "check",
             "kind": "primary",
             "when": "waiting_approval",
@@ -410,7 +732,7 @@
           },
           {
             "id": "focus",
-            "label": "切到终端",
+            "label": "切到窗口",
             "hint": "置顶到最前",
             "icon": "window",
             "kind": "primary",
@@ -422,6 +744,7 @@
           {
             "id": "approve",
             "label": "允许 / 回车",
+            "hint": "Enter",
             "icon": "check",
             "kind": "secondary",
             "when": "running",
@@ -433,6 +756,7 @@
           {
             "id": "stop",
             "label": "取消 (Esc)",
+            "hint": "Esc",
             "icon": "stop",
             "kind": "secondary",
             "when": "running",
@@ -444,6 +768,7 @@
           {
             "id": "interrupt",
             "label": "中断 Ctrl+C",
+            "hint": "Ctrl + C",
             "icon": "stop",
             "kind": "secondary",
             "when": "always",
@@ -486,19 +811,238 @@
             }
           }
         ],
-        "descriptionEn": "Auto-detects claude CLI, ~/.claude/settings.json Hooks, terminal approval controls & live session logs.",
-        "tagsEn": [
+        "icon": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNsYXVkZTwvdGl0bGU+PHBhdGggZD0iTTQuNzA5IDE1Ljk1NWw0LjcyLTIuNjQ3LjA4LS4yMy0uMDgtLjEyOEg5LjJsLS43OS0uMDQ4LTIuNjk4LS4wNzMtMi4zMzktLjA5Ny0yLjI2Ni0uMTIyLS41NzEtLjEyMUwwIDExLjc4NGwuMDU1LS4zNTIuNDgtLjMyMS42ODYuMDYgMS41Mi4xMDMgMi4yNzguMTU4IDEuNjUyLjA5NyAyLjQ0OS4yNTVoLjM4OWwuMDU1LS4xNTctLjEzNC0uMDk4LS4xMDMtLjA5Ny0yLjM1OC0xLjU5Ni0yLjU1Mi0xLjY4OC0xLjMzNi0uOTcyLS43MjQtLjQ5MS0uMzY0LS40NjItLjE1OC0xLjAwOC42NTYtLjcyMi44ODEuMDYuMjI1LjA2MS44OTMuNjg2IDEuOTA4IDEuNDc2IDIuNDkxIDEuODMzLjM2NS4zMDQuMTQ1LS4xMDMuMDE5LS4wNzMtLjE2NC0uMjc0LTEuMzU1LTIuNDQ2LTEuNDQ2LTIuNDktLjY0NC0xLjAzMi0uMTctLjYxOWEyLjk3IDIuOTcgMCAwMS0uMTA0LS43MjlMNi4yODMuMTM0IDYuNjk2IDBsLjk5Ni4xMzQuNDIuMzY0LjYyIDEuNDE0IDEuMDAyIDIuMjI5IDEuNTU1IDMuMDMuNDU2Ljg5OC4yNDMuODMyLjA5MS4yNTVoLjE1OFY5LjAxbC4xMjgtMS43MDYuMjM3LTIuMDk1LjIzLTIuNjk1LjA4LS43Ni4zNzYtLjkxLjc0Ny0uNDkyLjU4NC4yOC40OC42ODUtLjA2Ny40NDQtLjI4NiAxLjg1MS0uNTU5IDIuOTAzLS4zNjQgMS45NDJoLjIxMmwuMjQzLS4yNDIuOTg1LTEuMzA2IDEuNjUyLTIuMDY0LjczLS44Mi44NS0uOTA0LjU0Ny0uNDMxaDEuMDMzbC43NiAxLjEyOS0uMzQgMS4xNjYtMS4wNjQgMS4zNDctLjg4MSAxLjE0Mi0xLjI2NCAxLjctLjc5IDEuMzYuMDczLjExLjE4OC0uMDIgMi44NTYtLjYwNiAxLjU0My0uMjggMS44NDEtLjMxNS44MzMuMzg4LjA5MS4zOTUtLjMyOC44MDctMS45NjkuNDg2LTIuMzA5LjQ2Mi0zLjQzOS44MTMtLjA0Mi4wMy4wNDkuMDYxIDEuNTQ5LjE0Ni42NjIuMDM2aDEuNjIybDMuMDIuMjI1Ljc5LjUyMi40NzQuNjM4LS4wNzkuNDg1LTEuMjE1LjYyLTEuNjQtLjM4OS0zLjgyOS0uOTEtMS4zMTItLjMyOWgtLjE4MnYuMTFsMS4wOTMgMS4wNjggMi4wMDYgMS44MSAyLjUwOSAyLjMzLjEyNy41NzgtLjMyMi40NTUtLjM0LS4wNDktMi4yMDUtMS42NTctLjg1MS0uNzQ3LTEuOTI2LTEuNjJoLS4xMjh2LjE3bC40NDQuNjQ5IDIuMzQ1IDMuNTIxLjEyMiAxLjA4LS4xNy4zNTMtLjYwOC4yMTMtLjY2OC0uMTIyLTEuMzc0LTEuOTI1LTEuNDE1LTIuMTY3LTEuMTQzLTEuOTQzLS4xNC4wOC0uNjc0IDcuMjU0LS4zMTYuMzctLjcyOS4yOC0uNjA3LS40NjEtLjMyMi0uNzQ3LjMyMi0xLjQ3Ni4zODktMS45MjQuMzE1LTEuNTMuMjg2LTEuOS4xNy0uNjMyLS4wMTItLjA0Mi0uMTQuMDE4LTEuNDM0IDEuOTY3LTIuMTggMi45NDUtMS43MjYgMS44NDUtLjQxNC4xNjQtLjcxNy0uMzcuMDY3LS42NjIuNDAxLS41ODkgMi4zODgtMy4wMzYgMS40NC0xLjg4Mi45My0xLjA4Ni0uMDA2LS4xNThoLS4wNTVMNC4xMzIgMTguNTZsLTEuMTMuMTQ2LS40ODctLjQ1Ni4wNjEtLjc0Ni4yMzEtLjI0MyAxLjkwOC0xLjMxMi0uMDA2LjAwNnoiIGZpbGw9IiNEOTc3NTciIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg=="
+      }
+    },
+    {
+      "id": "codex",
+      "name": "Codex 桌面端",
+      "version": "1.0.0",
+      "author": "v2d-official",
+      "category": "ai",
+      "tags": [
+        "AI",
+        "桌面端",
+        "Hooks"
+      ],
+      "tagsEn": [
+        "AI",
+        "Desktop App",
+        "Hooks"
+      ],
+      "description": "OpenAI Codex 桌面客户端（非终端）：Windows 商店版与 macOS 原生版自动识别、审批放行、新对话与语音输入",
+      "descriptionEn": "OpenAI Codex Desktop App (not terminal) for Windows & macOS: window focus, approval controls, new thread, dictation & hooks.",
+      "homepage": "https://openai.com/codex",
+      "iconBg": "#111318",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImN4LWJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxMTEzMTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMUUyNDM2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNjeC1iZykiLz4KICA8cGF0aCBkPSJNMjUgMjJsLTEwIDEwIDEwIDEwTTM5IDIybDEwIDEwLTEwIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNC40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMzQuNSAxOWwtNSAyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODE4Q0Y4IiBzdHJva2Utd2lkdGg9IjQuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==",
+      "hookSupported": true,
+      "previewActions": [
+        "启动 Codex",
+        "刷新状态",
+        "允许执行",
+        "拒绝 / 停止",
+        "切到 Codex",
+        "允许 / 确认"
+      ],
+      "downloadPath": "plugins/dist/codex.v2dplugin",
+      "downloadUrl": "https://v2d.illli.cc/downloads/codex.v2dplugin",
+      "cdnUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/codex.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/codex.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "codex",
+        "name": "Codex 桌面端",
+        "version": "1.0.0",
+        "author": "v2d-official",
+        "category": "ai",
+        "tags": [
           "AI",
-          "CLI Agent",
+          "桌面端",
           "Hooks"
         ],
-        "icon": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNsYXVkZTwvdGl0bGU+PHBhdGggZD0iTTQuNzA5IDE1Ljk1NWw0LjcyLTIuNjQ3LjA4LS4yMy0uMDgtLjEyOEg5LjJsLS43OS0uMDQ4LTIuNjk4LS4wNzMtMi4zMzktLjA5Ny0yLjI2Ni0uMTIyLS41NzEtLjEyMUwwIDExLjc4NGwuMDU1LS4zNTIuNDgtLjMyMS42ODYuMDYgMS41Mi4xMDMgMi4yNzguMTU4IDEuNjUyLjA5NyAyLjQ0OS4yNTVoLjM4OWwuMDU1LS4xNTctLjEzNC0uMDk4LS4xMDMtLjA5Ny0yLjM1OC0xLjU5Ni0yLjU1Mi0xLjY4OC0xLjMzNi0uOTcyLS43MjQtLjQ5MS0uMzY0LS40NjItLjE1OC0xLjAwOC42NTYtLjcyMi44ODEuMDYuMjI1LjA2MS44OTMuNjg2IDEuOTA4IDEuNDc2IDIuNDkxIDEuODMzLjM2NS4zMDQuMTQ1LS4xMDMuMDE5LS4wNzMtLjE2NC0uMjc0LTEuMzU1LTIuNDQ2LTEuNDQ2LTIuNDktLjY0NC0xLjAzMi0uMTctLjYxOWEyLjk3IDIuOTcgMCAwMS0uMTA0LS43MjlMNi4yODMuMTM0IDYuNjk2IDBsLjk5Ni4xMzQuNDIuMzY0LjYyIDEuNDE0IDEuMDAyIDIuMjI5IDEuNTU1IDMuMDMuNDU2Ljg5OC4yNDMuODMyLjA5MS4yNTVoLjE1OFY5LjAxbC4xMjgtMS43MDYuMjM3LTIuMDk1LjIzLTIuNjk1LjA4LS43Ni4zNzYtLjkxLjc0Ny0uNDkyLjU4NC4yOC40OC42ODUtLjA2Ny40NDQtLjI4NiAxLjg1MS0uNTU5IDIuOTAzLS4zNjQgMS45NDJoLjIxMmwuMjQzLS4yNDIuOTg1LTEuMzA2IDEuNjUyLTIuMDY0LjczLS44Mi44NS0uOTA0LjU0Ny0uNDMxaDEuMDMzbC43NiAxLjEyOS0uMzQgMS4xNjYtMS4wNjQgMS4zNDctLjg4MSAxLjE0Mi0xLjI2NCAxLjctLjc5IDEuMzYuMDczLjExLjE4OC0uMDIgMi44NTYtLjYwNiAxLjU0My0uMjggMS44NDEtLjMxNS44MzMuMzg4LjA5MS4zOTUtLjMyOC44MDctMS45NjkuNDg2LTIuMzA5LjQ2Mi0zLjQzOS44MTMtLjA0Mi4wMy4wNDkuMDYxIDEuNTQ5LjE0Ni42NjIuMDM2aDEuNjIybDMuMDIuMjI1Ljc5LjUyMi40NzQuNjM4LS4wNzkuNDg1LTEuMjE1LjYyLTEuNjQtLjM4OS0zLjgyOS0uOTEtMS4zMTItLjMyOWgtLjE4MnYuMTFsMS4wOTMgMS4wNjggMi4wMDYgMS44MSAyLjUwOSAyLjMzLjEyNy41NzgtLjMyMi40NTUtLjM0LS4wNDktMi4yMDUtMS42NTctLjg1MS0uNzQ3LTEuOTI2LTEuNjJoLS4xMjh2LjE3bC40NDQuNjQ5IDIuMzQ1IDMuNTIxLjEyMiAxLjA4LS4xNy4zNTMtLjYwOC4yMTMtLjY2OC0uMTIyLTEuMzc0LTEuOTI1LTEuNDE1LTIuMTY3LTEuMTQzLTEuOTQzLS4xNC4wOC0uNjc0IDcuMjU0LS4zMTYuMzctLjcyOS4yOC0uNjA3LS40NjEtLjMyMi0uNzQ3LjMyMi0xLjQ3Ni4zODktMS45MjQuMzE1LTEuNTMuMjg2LTEuOS4xNy0uNjMyLS4wMTItLjA0Mi0uMTQuMDE4LTEuNDM0IDEuOTY3LTIuMTggMi45NDUtMS43MjYgMS44NDUtLjQxNC4xNjQtLjcxNy0uMzcuMDY3LS42NjIuNDAxLS41ODkgMi4zODgtMy4wMzYgMS40NC0xLjg4Mi45My0xLjA4Ni0uMDA2LS4xNThoLS4wNTVMNC4xMzIgMTguNTZsLTEuMTMuMTQ2LS40ODctLjQ1Ni4wNjEtLjc0Ni4yMzEtLjI0MyAxLjkwOC0xLjMxMi0uMDA2LjAwNnoiIGZpbGw9IiNEOTc3NTciIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg=="
+        "tagsEn": [
+          "AI",
+          "Desktop App",
+          "Hooks"
+        ],
+        "description": "OpenAI Codex 桌面客户端（非终端）：Windows 商店版与 macOS 原生版自动识别、审批放行、新对话与语音输入",
+        "descriptionEn": "OpenAI Codex Desktop App (not terminal) for Windows & macOS: window focus, approval controls, new thread, dictation & hooks.",
+        "homepage": "https://openai.com/codex",
+        "iconBg": "#111318",
+        "detect": {
+          "aliases": [
+            "openai-codex"
+          ],
+          "windowPatterns": [
+            "codex",
+            "openai.codex"
+          ],
+          "startAppPatterns": [
+            "openai.codex",
+            "codex"
+          ],
+          "exePaths": [
+            "/Applications/Codex.app",
+            "$LOCALAPPDATA/Programs/Codex/Codex.exe"
+          ],
+          "cliNames": [],
+          "sessionDirs": [
+            "$CODEX_HOME/sessions",
+            "$HOME/.codex/sessions"
+          ]
+        },
+        "hook": {
+          "schema": "nested",
+          "configPaths": [
+            "$CODEX_HOME/hooks.json",
+            "$HOME/.codex/hooks.json"
+          ],
+          "events": [
+            "SessionStart",
+            "UserPromptSubmit",
+            "PreToolUse",
+            "PermissionRequest",
+            "PostToolUse",
+            "Stop",
+            "SessionEnd"
+          ]
+        },
+        "actions": [
+          {
+            "id": "launch",
+            "label": "启动 Codex",
+            "hint": "打开桌面端",
+            "icon": "window",
+            "kind": "primary",
+            "when": "stopped",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "reset",
+            "label": "刷新状态",
+            "icon": "refresh",
+            "kind": "secondary",
+            "when": "stopped",
+            "exec": {
+              "type": "reset"
+            }
+          },
+          {
+            "id": "approve_wait",
+            "label": "允许执行",
+            "hint": "立即放行",
+            "icon": "check",
+            "kind": "primary",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "uia",
+              "target": "approve"
+            }
+          },
+          {
+            "id": "stop_wait",
+            "label": "拒绝 / 停止",
+            "hint": "Esc 中断",
+            "icon": "stop",
+            "kind": "danger",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Esc"
+            }
+          },
+          {
+            "id": "focus",
+            "label": "切到 Codex",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "primary",
+            "when": "running",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "approve",
+            "label": "允许 / 确认",
+            "hint": "Enter",
+            "icon": "check",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "uia",
+              "target": "approve"
+            }
+          },
+          {
+            "id": "stop",
+            "label": "停止生成",
+            "hint": "Esc",
+            "icon": "stop",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Esc"
+            }
+          },
+          {
+            "id": "new_thread",
+            "label": "新任务",
+            "hint": "Mod + N",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + N"
+            }
+          },
+          {
+            "id": "voice_input",
+            "label": "语音输入",
+            "hint": "开口转文字",
+            "icon": "mic",
+            "kind": "secondary",
+            "when": "running",
+            "autoMic": true,
+            "exec": {
+              "type": "uia",
+              "target": "composer"
+            }
+          },
+          {
+            "id": "continue_run",
+            "label": "发「继续」",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "send_text",
+              "text": "继续"
+            }
+          },
+          {
+            "id": "compose",
+            "label": "发文字指令",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "always",
+            "ui": "compose",
+            "exec": {
+              "type": "send_text"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImN4LWJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxMTEzMTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMUUyNDM2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNjeC1iZykiLz4KICA8cGF0aCBkPSJNMjUgMjJsLTEwIDEwIDEwIDEwTTM5IDIybDEwIDEwLTEwIDEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNC40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMzQuNSAxOWwtNSAyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODE4Q0Y4IiBzdHJva2Utd2lkdGg9IjQuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg=="
       }
     },
     {
       "id": "cursor",
       "name": "Cursor",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "v2d-official",
       "category": "ai",
       "tags": [
@@ -511,8 +1055,8 @@
         "IDE",
         "Code Review"
       ],
-      "description": "Windows & macOS 自动定位 Cursor 窗口与路径，适配 ~/.cursor/hooks.json 与改动一键接受/拒绝",
-      "descriptionEn": "Auto-detects Cursor IDE window & ~/.cursor/hooks.json with one-tap accept/reject diff controls.",
+      "description": "Windows & macOS 自动定位 Cursor 窗口，适配 ~/.cursor/hooks.json、Composer、改动接受/拒绝与语音口述",
+      "descriptionEn": "Cursor IDE for Windows & macOS: window focus, ~/.cursor/hooks.json, Composer, accept/reject diffs & dictation.",
       "homepage": "https://cursor.com",
       "iconBg": "#111116",
       "icon": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMWVtIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q3Vyc29yPC90aXRsZT48cGF0aCBkPSJNMjIuMTA2IDUuNjhMMTIuNS4xMzVhLjk5OC45OTggMCAwMC0uOTk4IDBMMS44OTMgNS42OGEuODQuODQgMCAwMC0uNDE5LjcyNnYxMS4xODZjMCAuMy4xNi41NzcuNDIuNzI3bDkuNjA3IDUuNTQ3YS45OTkuOTk5IDAgMDAuOTk4IDBsOS42MDgtNS41NDdhLjg0Ljg0IDAgMDAuNDItLjcyN1Y2LjQwN2EuODQuODQgMCAwMC0uNDItLjcyNnptLS42MDMgMS4xNzZMMTIuMjI4IDIyLjkyYy0uMDYzLjEwOC0uMjI4LjA2NC0uMjI4LS4wNjFWMTIuMzRhLjU5LjU5IDAgMDAtLjI5NS0uNTFsLTkuMTEtNS4yNmMtLjEwNy0uMDYyLS4wNjMtLjIyOC4wNjItLjIyOGgxOC41NWMuMjY0IDAgLjQyOC4yODYuMjk2LjUxNHoiPjwvcGF0aD48L3N2Zz4=",
@@ -521,9 +1065,9 @@
         "启动 Cursor",
         "刷新状态",
         "接受改动",
-        "拒绝改动",
-        "切到窗口",
-        "打开对话"
+        "拒绝 / 停止",
+        "切到 Cursor",
+        "打开 Agent / 语音"
       ],
       "downloadPath": "plugins/dist/cursor.v2dplugin",
       "downloadUrl": "https://v2d.illli.cc/downloads/cursor.v2dplugin",
@@ -533,7 +1077,7 @@
         "schemaVersion": 2,
         "id": "cursor",
         "name": "Cursor",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "author": "v2d-official",
         "category": "ai",
         "tags": [
@@ -541,7 +1085,13 @@
           "IDE",
           "代码审查"
         ],
-        "description": "Windows & macOS 自动定位 Cursor 窗口与路径，适配 ~/.cursor/hooks.json 与改动一键接受/拒绝",
+        "tagsEn": [
+          "AI",
+          "IDE",
+          "Code Review"
+        ],
+        "description": "Windows & macOS 自动定位 Cursor 窗口，适配 ~/.cursor/hooks.json、Composer、改动接受/拒绝与语音口述",
+        "descriptionEn": "Cursor IDE for Windows & macOS: window focus, ~/.cursor/hooks.json, Composer, accept/reject diffs & dictation.",
         "homepage": "https://cursor.com",
         "iconBg": "#111116",
         "detect": {
@@ -559,9 +1109,7 @@
             "$LOCALAPPDATA/Programs/cursor/Cursor.exe",
             "/Applications/Cursor.app"
           ],
-          "cliNames": [
-            "cursor"
-          ],
+          "cliNames": [],
           "sessionDirs": [
             "$HOME/.cursor/projects"
           ]
@@ -584,7 +1132,7 @@
           {
             "id": "launch",
             "label": "启动 Cursor",
-            "hint": "打开并置顶",
+            "hint": "打开 IDE",
             "icon": "window",
             "kind": "primary",
             "when": "stopped",
@@ -603,12 +1151,72 @@
             }
           },
           {
-            "id": "accept",
+            "id": "accept_wait",
             "label": "接受改动",
             "hint": "Mod + Enter",
             "icon": "check",
             "kind": "primary",
-            "when": "running_or_wait",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Enter"
+            }
+          },
+          {
+            "id": "reject_wait",
+            "label": "拒绝 / 停止",
+            "hint": "Mod + Backspace",
+            "icon": "stop",
+            "kind": "danger",
+            "when": "waiting_approval",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Backspace"
+            }
+          },
+          {
+            "id": "focus",
+            "label": "切到 Cursor",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "primary",
+            "when": "running",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "composer",
+            "label": "打开 Agent / 语音",
+            "hint": "Mod + I",
+            "icon": "mic",
+            "kind": "secondary",
+            "when": "running",
+            "autoMic": true,
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + I"
+            }
+          },
+          {
+            "id": "chat",
+            "label": "打开侧栏对话",
+            "hint": "Mod + L",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + L"
+            }
+          },
+          {
+            "id": "accept",
+            "label": "接受改动",
+            "hint": "Mod + Enter",
+            "icon": "check",
+            "kind": "secondary",
+            "when": "running",
             "exec": {
               "type": "hotkey",
               "chord": "Mod + Enter"
@@ -619,45 +1227,11 @@
             "label": "拒绝改动",
             "hint": "Mod + Backspace",
             "icon": "stop",
-            "kind": "danger",
-            "when": "running_or_wait",
+            "kind": "secondary",
+            "when": "running",
             "exec": {
               "type": "hotkey",
               "chord": "Mod + Backspace"
-            }
-          },
-          {
-            "id": "focus",
-            "label": "切到窗口",
-            "hint": "置顶到最前",
-            "icon": "window",
-            "kind": "secondary",
-            "when": "running_or_wait",
-            "exec": {
-              "type": "focus"
-            }
-          },
-          {
-            "id": "agent",
-            "label": "打开对话",
-            "hint": "Mod + L",
-            "icon": "spark",
-            "kind": "secondary",
-            "when": "running_or_wait",
-            "exec": {
-              "type": "hotkey",
-              "chord": "Mod + L"
-            }
-          },
-          {
-            "id": "stop",
-            "label": "停止生成",
-            "icon": "stop",
-            "kind": "secondary",
-            "when": "running_or_wait",
-            "exec": {
-              "type": "uia",
-              "target": "stop"
             }
           },
           {
@@ -665,7 +1239,7 @@
             "label": "发「继续」",
             "icon": "send",
             "kind": "secondary",
-            "when": "running_or_wait",
+            "when": "running",
             "exec": {
               "type": "send_text",
               "text": "继续"
@@ -683,20 +1257,186 @@
             }
           }
         ],
-        "descriptionEn": "Auto-detects Cursor IDE window & ~/.cursor/hooks.json with one-tap accept/reject diff controls.",
-        "tagsEn": [
-          "AI",
-          "IDE",
-          "Code Review"
-        ],
         "icon": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMWVtIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q3Vyc29yPC90aXRsZT48cGF0aCBkPSJNMjIuMTA2IDUuNjhMMTIuNS4xMzVhLjk5OC45OTggMCAwMC0uOTk4IDBMMS44OTMgNS42OGEuODQuODQgMCAwMC0uNDE5LjcyNnYxMS4xODZjMCAuMy4xNi41NzcuNDIuNzI3bDkuNjA3IDUuNTQ3YS45OTkuOTk5IDAgMDAuOTk4IDBsOS42MDgtNS41NDdhLjg0Ljg0IDAgMDAuNDItLjcyN1Y2LjQwN2EuODQuODQgMCAwMC0uNDItLjcyNnptLS42MDMgMS4xNzZMMTIuMjI4IDIyLjkyYy0uMDYzLjEwOC0uMjI4LjA2NC0uMjI4LS4wNjFWMTIuMzRhLjU5LjU5IDAgMDAtLjI5NS0uNTFsLTkuMTEtNS4yNmMtLjEwNy0uMDYyLS4wNjMtLjIyOC4wNjItLjIyOGgxOC41NWMuMjY0IDAgLjQyOC4yODYuMjk2LjUxNHoiPjwvcGF0aD48L3N2Zz4="
+      }
+    },
+    {
+      "id": "feishu",
+      "name": "飞书 Feishu",
+      "version": "1.0.0",
+      "author": "v2d-official",
+      "category": "office",
+      "tags": [
+        "办公",
+        "飞书",
+        "视频会议"
+      ],
+      "tagsEn": [
+        "Office",
+        "Feishu",
+        "Meetings"
+      ],
+      "description": "飞书 / Lark 桌面端遥控：快速搜索、会议一键静音/开关摄像头、截屏与快捷回复消息",
+      "descriptionEn": "Feishu / Lark Desktop control on Windows & macOS: quick search, meeting mic/camera mute, screenshot & quick reply.",
+      "homepage": "https://www.feishu.cn",
+      "iconBg": "#f0f9ff",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZzLWEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwRDZCOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzcwRkYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZzLWIiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzE0NTZGMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzOEJERjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjRjBGOUZGIi8+CiAgPHBhdGggZD0iTTE2IDE4bDMwIDEwLTE0IDgtMTYtMTh6IiBmaWxsPSJ1cmwoI2ZzLWEpIi8+CiAgPHBhdGggZD0iTTE2IDE4bDE2IDE4LTYgMTRMMTYgMTh6IiBmaWxsPSIjMDBDNEI0Ii8+CiAgPHBhdGggZD0iTTQ2IDI4TDI2IDUwbDE4LTYgMi0xNnoiIGZpbGw9InVybCgjZnMtYikiLz4KPC9zdmc+",
+      "hookSupported": false,
+      "previewActions": [
+        "启动飞书",
+        "切到飞书",
+        "全局搜索",
+        "会议静音切换",
+        "开关摄像头",
+        "飞书截图"
+      ],
+      "downloadPath": "plugins/dist/feishu.v2dplugin",
+      "downloadUrl": "https://v2d.illli.cc/downloads/feishu.v2dplugin",
+      "cdnUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/feishu.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/feishu.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "feishu",
+        "name": "飞书 Feishu",
+        "version": "1.0.0",
+        "author": "v2d-official",
+        "category": "office",
+        "tags": [
+          "办公",
+          "飞书",
+          "视频会议"
+        ],
+        "tagsEn": [
+          "Office",
+          "Feishu",
+          "Meetings"
+        ],
+        "description": "飞书 / Lark 桌面端遥控：快速搜索、会议一键静音/开关摄像头、截屏与快捷回复消息",
+        "descriptionEn": "Feishu / Lark Desktop control on Windows & macOS: quick search, meeting mic/camera mute, screenshot & quick reply.",
+        "homepage": "https://www.feishu.cn",
+        "iconBg": "#f0f9ff",
+        "detect": {
+          "aliases": [
+            "lark"
+          ],
+          "windowPatterns": [
+            "feishu",
+            "lark",
+            "飞书",
+            "com.electron.feishu",
+            "com.electron.lark"
+          ],
+          "startAppPatterns": [
+            "com.electron.feishu",
+            "feishu",
+            "lark",
+            "飞书"
+          ],
+          "exePaths": [
+            "$LOCALAPPDATA/Feishu/Feishu.exe",
+            "/Applications/Lark.app",
+            "/Applications/Feishu.app"
+          ],
+          "cliNames": [],
+          "sessionDirs": []
+        },
+        "hook": {
+          "schema": "none",
+          "configPaths": [],
+          "events": []
+        },
+        "actions": [
+          {
+            "id": "launch",
+            "label": "启动飞书",
+            "hint": "打开桌面端",
+            "icon": "window",
+            "kind": "primary",
+            "when": "stopped",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "focus",
+            "label": "切到飞书",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "primary",
+            "when": "running",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "search",
+            "label": "全局搜索",
+            "hint": "Mod + K",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + K"
+            }
+          },
+          {
+            "id": "mute_mic",
+            "label": "会议静音切换",
+            "hint": "Mod + Shift + D",
+            "icon": "mic",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Shift + D"
+            }
+          },
+          {
+            "id": "toggle_cam",
+            "label": "开关摄像头",
+            "hint": "Mod + Shift + V",
+            "icon": "voice",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Shift + V"
+            }
+          },
+          {
+            "id": "screenshot",
+            "label": "飞书截图",
+            "hint": "Ctrl + Shift + A",
+            "hintMac": "⌘ + ⇧ + A",
+            "icon": "command",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Shift + A"
+            }
+          },
+          {
+            "id": "compose",
+            "label": "发送消息",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "always",
+            "ui": "compose",
+            "exec": {
+              "type": "send_text"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZzLWEiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwRDZCOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzcwRkYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZzLWIiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzE0NTZGMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzOEJERjgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjRjBGOUZGIi8+CiAgPHBhdGggZD0iTTE2IDE4bDMwIDEwLTE0IDgtMTYtMTh6IiBmaWxsPSJ1cmwoI2ZzLWEpIi8+CiAgPHBhdGggZD0iTTE2IDE4bDE2IDE4LTYgMTRMMTYgMTh6IiBmaWxsPSIjMDBDNEI0Ii8+CiAgPHBhdGggZD0iTTQ2IDI4TDI2IDUwbDE4LTYgMi0xNnoiIGZpbGw9InVybCgjZnMtYikiLz4KPC9zdmc+"
       }
     },
     {
       "id": "music-remote",
       "name": "音乐遥控",
-      "version": "1.1.0",
-      "author": "illli-studio",
+      "version": "1.2.0",
+      "author": "v2d-official",
       "category": "media",
       "tags": [
         "音乐",
@@ -708,16 +1448,18 @@
         "Playback",
         "Media"
       ],
-      "description": "Windows & macOS 隔空控制 Spotify、Apple Music、网易云音乐、QQ 音乐播放与切歌",
-      "descriptionEn": "Remote play/pause and skip tracks for Spotify, Apple Music & desktop players on Windows & macOS.",
+      "description": "Windows & macOS 隔空控制 Spotify、Apple Music、网易云音乐、QQ 音乐播放、切歌与音量",
+      "descriptionEn": "Remote play/pause, skip tracks & volume for Spotify, Apple Music, NetEase & QQ Music.",
       "homepage": "https://v2d.illli.cc",
       "iconBg": "#ecfdf5",
-      "icon": "🎵",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im11cy1iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTBCOTgxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA1OTY2OSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjbXVzLWJnKSIvPgogIDxwYXRoIGQ9Ik0yNiA0MlYyMi41bDE4LTRWMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyMS41IiBjeT0iNDIuNSIgcj0iNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjM5LjUiIGN5PSIzOC41IiByPSI1IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPg==",
       "hookSupported": false,
       "previewActions": [
         "播放 / 暂停",
         "下一首",
         "上一首",
+        "音量 +",
+        "音量 -",
         "切到音乐窗口"
       ],
       "downloadPath": "plugins/dist/music-remote.v2dplugin",
@@ -728,8 +1470,8 @@
         "schemaVersion": 2,
         "id": "music-remote",
         "name": "音乐遥控",
-        "version": "1.1.0",
-        "author": "illli-studio",
+        "version": "1.2.0",
+        "author": "v2d-official",
         "category": "media",
         "tags": [
           "音乐",
@@ -741,10 +1483,9 @@
           "Playback",
           "Media"
         ],
-        "description": "Windows & macOS 隔空控制 Spotify、Apple Music、网易云音乐、QQ 音乐播放与切歌",
-        "descriptionEn": "Remote play/pause and skip tracks for Spotify, Apple Music & desktop players on Windows & macOS.",
+        "description": "Windows & macOS 隔空控制 Spotify、Apple Music、网易云音乐、QQ 音乐播放、切歌与音量",
+        "descriptionEn": "Remote play/pause, skip tracks & volume for Spotify, Apple Music, NetEase & QQ Music.",
         "homepage": "https://v2d.illli.cc",
-        "icon": "🎵",
         "iconBg": "#ecfdf5",
         "detect": {
           "aliases": [
@@ -758,20 +1499,25 @@
             "cloudmusic",
             "qqmusic",
             "neteasemusic",
-            "music"
+            "com.apple.music",
+            "com.spotify.client"
           ],
           "startAppPatterns": [
             "spotify",
-            "music",
+            "cloudmusic",
             "netease",
-            "qqmusic"
+            "qqmusic",
+            "apple music"
           ],
           "exePaths": [
+            "$APPDATA/Spotify/Spotify.exe",
             "/Applications/Spotify.app",
             "/Applications/NeteaseMusic.app",
             "/Applications/QQMusic.app",
             "/System/Applications/Music.app"
           ],
+          "cliNames": [],
+          "sessionDirs": [],
           "alwaysShowRunning": true
         },
         "hook": {
@@ -817,6 +1563,30 @@
             }
           },
           {
+            "id": "vol_up",
+            "label": "音量 +",
+            "hint": "Mod + Up",
+            "icon": "command",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Up"
+            }
+          },
+          {
+            "id": "vol_down",
+            "label": "音量 -",
+            "hint": "Mod + Down",
+            "icon": "command",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Down"
+            }
+          },
+          {
             "id": "focus",
             "label": "切到音乐窗口",
             "icon": "window",
@@ -826,36 +1596,202 @@
               "type": "focus"
             }
           }
-        ]
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im11cy1iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMTBCOTgxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA1OTY2OSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjbXVzLWJnKSIvPgogIDxwYXRoIGQ9Ik0yNiA0MlYyMi41bDE4LTRWMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyMS41IiBjeT0iNDIuNSIgcj0iNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjM5LjUiIGN5PSIzOC41IiByPSI1IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPg=="
+      }
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "version": "1.0.0",
+      "author": "v2d-official",
+      "category": "office",
+      "tags": [
+        "笔记",
+        "知识库",
+        "办公"
+      ],
+      "tagsEn": [
+        "Notes",
+        "Workspace",
+        "Office"
+      ],
+      "description": "Notion 桌面端双端遥控：快速检索、新建页面、开关侧栏、返回上一页与语音口述记录",
+      "descriptionEn": "Notion Desktop remote for Windows & macOS: Quick Find, New Page, Sidebar toggle, Back & dictate notes.",
+      "homepage": "https://www.notion.so",
+      "iconBg": "#ffffff",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNGRkZGRkYiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzE0MTUxOCIgc3Ryb2tlLXdpZHRoPSIzLjIiLz4KICA8cGF0aCBkPSJNMjMgNDNWMjFoNC42bDExLjIgMTUuMlYyMUg0M3YyMmgtNC41TDI3LjIgMjcuNlY0M0gyM3oiIGZpbGw9IiMxNDE1MTgiLz4KPC9zdmc+",
+      "hookSupported": false,
+      "previewActions": [
+        "启动 Notion",
+        "切到 Notion",
+        "快速搜索",
+        "新建页面",
+        "开关侧栏",
+        "返回上页"
+      ],
+      "downloadPath": "plugins/dist/notion.v2dplugin",
+      "downloadUrl": "https://v2d.illli.cc/downloads/notion.v2dplugin",
+      "cdnUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/notion.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/notion.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "notion",
+        "name": "Notion",
+        "version": "1.0.0",
+        "author": "v2d-official",
+        "category": "office",
+        "tags": [
+          "笔记",
+          "知识库",
+          "办公"
+        ],
+        "tagsEn": [
+          "Notes",
+          "Workspace",
+          "Office"
+        ],
+        "description": "Notion 桌面端双端遥控：快速检索、新建页面、开关侧栏、返回上一页与语音口述记录",
+        "descriptionEn": "Notion Desktop remote for Windows & macOS: Quick Find, New Page, Sidebar toggle, Back & dictate notes.",
+        "homepage": "https://www.notion.so",
+        "iconBg": "#ffffff",
+        "detect": {
+          "aliases": [
+            "notion-app"
+          ],
+          "windowPatterns": [
+            "notion",
+            "notion.id"
+          ],
+          "startAppPatterns": [
+            "notion"
+          ],
+          "exePaths": [
+            "$LOCALAPPDATA/Programs/Notion/Notion.exe",
+            "/Applications/Notion.app"
+          ],
+          "cliNames": [],
+          "sessionDirs": []
+        },
+        "hook": {
+          "schema": "none",
+          "configPaths": [],
+          "events": []
+        },
+        "actions": [
+          {
+            "id": "launch",
+            "label": "启动 Notion",
+            "hint": "打开桌面端",
+            "icon": "window",
+            "kind": "primary",
+            "when": "stopped",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "focus",
+            "label": "切到 Notion",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "primary",
+            "when": "running",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "quick_find",
+            "label": "快速搜索",
+            "hint": "Mod + K",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + K"
+            }
+          },
+          {
+            "id": "new_page",
+            "label": "新建页面",
+            "hint": "Mod + N",
+            "icon": "command",
+            "kind": "secondary",
+            "when": "running",
+            "autoMic": true,
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + N"
+            }
+          },
+          {
+            "id": "sidebar",
+            "label": "开关侧栏",
+            "hint": "Mod + \\",
+            "icon": "window",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + \\"
+            }
+          },
+          {
+            "id": "back",
+            "label": "返回上页",
+            "hint": "Mod + [",
+            "icon": "left",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + ["
+            }
+          },
+          {
+            "id": "compose",
+            "label": "快速记一段",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "always",
+            "ui": "compose",
+            "exec": {
+              "type": "send_text"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNGRkZGRkYiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTMiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzE0MTUxOCIgc3Ryb2tlLXdpZHRoPSIzLjIiLz4KICA8cGF0aCBkPSJNMjMgNDNWMjFoNC42bDExLjIgMTUuMlYyMUg0M3YyMmgtNC41TDI3LjIgMjcuNlY0M0gyM3oiIGZpbGw9IiMxNDE1MTgiLz4KPC9zdmc+"
       }
     },
     {
       "id": "obs-studio",
       "name": "OBS Studio",
-      "version": "1.1.0",
-      "author": "illli-studio",
+      "version": "1.2.0",
+      "author": "v2d-official",
       "category": "media",
       "tags": [
         "直播",
         "录屏",
-        "媒体"
+        "OBS"
       ],
       "tagsEn": [
         "Streaming",
         "Recording",
-        "Media"
+        "OBS"
       ],
-      "description": "Windows & macOS 手机一键控制 OBS 开始/停止录制、推流与全局静音，录课直播更从容",
-      "descriptionEn": "Control OBS recording, streaming, and mic mute on Windows & macOS straight from your phone.",
+      "description": "Windows & macOS 隔空控制 OBS 录制、推流、暂停与静音（需在 OBS 设置对应快捷键）",
+      "descriptionEn": "Remote record, stream, pause & mute controls for OBS Studio on Windows & macOS.",
       "homepage": "https://obsproject.com",
-      "iconBg": "#eef2ff",
-      "icon": "🎬",
+      "iconBg": "#181920",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxODE5MjAiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNiIgb3BhY2l0eT0iMC4yMiIvPgogIDxwYXRoIGQ9Ik0zMiAxNWE5IDkgMCAwIDEgNy44IDEzLjVBOSA5IDAgMCAwIDI0LjUgMjQgOSA5IDAgMCAxIDMyIDE1eiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik00Ni43IDQwLjVhOSA5IDAgMCAxLTE1LjYgMCA5IDkgMCAwIDAgMTItMTIgOSA5IDAgMCAxIDMuNiAxMnoiIGZpbGw9IiNGRkZGRkYiLz4KICA8cGF0aCBkPSJNMTcuMyA0MC41YTkgOSAwIDAgMSA3LjgtMTMuNSA5IDkgMCAwIDAgMy42IDE2LjUgOSA5IDAgMCAxLTExLjQtM3oiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0LjIiIGZpbGw9IiNFRjQ0NDQiLz4KPC9zdmc+",
       "hookSupported": false,
       "previewActions": [
-        "启动 OBS",
         "切到 OBS",
         "开始 / 停止录制",
         "开始 / 停止推流",
+        "暂停 / 恢复录制",
         "静音切换"
       ],
       "downloadPath": "plugins/dist/obs-studio.v2dplugin",
@@ -866,40 +1802,46 @@
         "schemaVersion": 2,
         "id": "obs-studio",
         "name": "OBS Studio",
-        "version": "1.1.0",
-        "author": "illli-studio",
+        "version": "1.2.0",
+        "author": "v2d-official",
         "category": "media",
         "tags": [
           "直播",
           "录屏",
-          "媒体"
+          "OBS"
         ],
         "tagsEn": [
           "Streaming",
           "Recording",
-          "Media"
+          "OBS"
         ],
-        "description": "Windows & macOS 手机一键控制 OBS 开始/停止录制、推流与全局静音，录课直播更从容",
-        "descriptionEn": "Control OBS recording, streaming, and mic mute on Windows & macOS straight from your phone.",
+        "description": "Windows & macOS 隔空控制 OBS 录制、推流、暂停与静音（需在 OBS 设置对应快捷键）",
+        "descriptionEn": "Remote record, stream, pause & mute controls for OBS Studio on Windows & macOS.",
         "homepage": "https://obsproject.com",
-        "icon": "🎬",
-        "iconBg": "#eef2ff",
+        "iconBg": "#181920",
         "detect": {
           "aliases": [
             "obs",
             "obs64"
           ],
           "windowPatterns": [
-            "obs"
+            "obs64",
+            "obs32",
+            "obs studio",
+            "com.obsproject.obs-studio"
           ],
           "startAppPatterns": [
             "obs studio",
+            "obs64",
             "obs"
           ],
           "exePaths": [
             "$PROGRAMFILES/obs-studio/bin/64bit/obs64.exe",
             "/Applications/OBS.app"
-          ]
+          ],
+          "cliNames": [],
+          "sessionDirs": [],
+          "alwaysShowRunning": true
         },
         "hook": {
           "schema": "none",
@@ -908,23 +1850,12 @@
         },
         "actions": [
           {
-            "id": "launch",
-            "label": "启动 OBS",
-            "hint": "打开并置顶",
-            "icon": "window",
-            "kind": "primary",
-            "when": "stopped",
-            "exec": {
-              "type": "focus"
-            }
-          },
-          {
             "id": "focus",
             "label": "切到 OBS",
             "hint": "置顶到最前",
             "icon": "window",
             "kind": "primary",
-            "when": "running",
+            "when": "always",
             "exec": {
               "type": "focus"
             }
@@ -935,7 +1866,7 @@
             "hint": "Mod + Shift + R",
             "icon": "mic",
             "kind": "secondary",
-            "when": "running",
+            "when": "always",
             "exec": {
               "type": "hotkey",
               "chord": "Mod + Shift + R"
@@ -947,10 +1878,22 @@
             "hint": "Mod + Shift + S",
             "icon": "voice",
             "kind": "secondary",
-            "when": "running",
+            "when": "always",
             "exec": {
               "type": "hotkey",
               "chord": "Mod + Shift + S"
+            }
+          },
+          {
+            "id": "pause",
+            "label": "暂停 / 恢复录制",
+            "hint": "Mod + Shift + P",
+            "icon": "command",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Shift + P"
             }
           },
           {
@@ -958,21 +1901,22 @@
             "label": "静音切换",
             "hint": "Mod + Shift + M",
             "icon": "stop",
-            "kind": "secondary",
-            "when": "running",
+            "kind": "danger",
+            "when": "always",
             "exec": {
               "type": "hotkey",
               "chord": "Mod + Shift + M"
             }
           }
-        ]
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxODE5MjAiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIuNiIgb3BhY2l0eT0iMC4yMiIvPgogIDxwYXRoIGQ9Ik0zMiAxNWE5IDkgMCAwIDEgNy44IDEzLjVBOSA5IDAgMCAwIDI0LjUgMjQgOSA5IDAgMCAxIDMyIDE1eiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik00Ni43IDQwLjVhOSA5IDAgMCAxLTE1LjYgMCA5IDkgMCAwIDAgMTItMTIgOSA5IDAgMCAxIDMuNiAxMnoiIGZpbGw9IiNGRkZGRkYiLz4KICA8cGF0aCBkPSJNMTcuMyA0MC41YTkgOSAwIDAgMSA3LjgtMTMuNSA5IDkgMCAwIDAgMy42IDE2LjUgOSA5IDAgMCAxLTExLjQtM3oiIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0LjIiIGZpbGw9IiNFRjQ0NDQiLz4KPC9zdmc+"
       }
     },
     {
       "id": "powerpoint",
       "name": "PPT 演示遥控",
-      "version": "1.1.0",
-      "author": "illli-studio",
+      "version": "1.2.0",
+      "author": "v2d-official",
       "category": "office",
       "tags": [
         "演示",
@@ -984,16 +1928,17 @@
         "Presenter",
         "Office"
       ],
-      "description": "Windows & macOS 无线演讲翻页笔，兼容 PowerPoint / WPS / Keynote 一键放映与翻页",
-      "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and Keynote on both Windows & macOS.",
+      "description": "Windows & macOS 无线演讲翻页笔，全面适配 PowerPoint、WPS 演示与 macOS Keynote",
+      "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and macOS Keynote on Windows & macOS.",
       "homepage": "https://v2d.illli.cc",
       "iconBg": "#fff7ed",
-      "icon": "📊",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBwdC1iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGN0VEIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZGRURENSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjcHB0LWJnKSIvPgogIDxjaXJjbGUgY3g9IjM2IiBjeT0iMzIiIHI9IjE2IiBmaWxsPSIjRkI5MjNDIi8+CiAgPHBhdGggZD0iTTM2IDE2YTE2IDE2IDAgMCAxIDE2IDE2SDM2VjE2eiIgZmlsbD0iI0Y5NzMxNiIvPgogIDxyZWN0IHg9IjEzIiB5PSIyMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iI0VBNTgwQyIvPgogIDxwYXRoIGQ9Ik0yMSAzOFYyNmg1LjJjMi44IDAgNC42IDEuNSA0LjYgNHMtMS44IDQtNC42IDRoLTIuMnY0SDIxem0zLTYuNGgyYzEuMSAwIDEuOC0uNiAxLjgtMS42cy0uNy0xLjYtMS44LTEuNmgtMnYzLjJ6IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPg==",
       "hookSupported": false,
       "previewActions": [
         "开始放映",
         "下一页",
         "上一页",
+        "黑屏暂停",
         "退出放映"
       ],
       "downloadPath": "plugins/dist/powerpoint.v2dplugin",
@@ -1004,8 +1949,8 @@
         "schemaVersion": 2,
         "id": "powerpoint",
         "name": "PPT 演示遥控",
-        "version": "1.1.0",
-        "author": "illli-studio",
+        "version": "1.2.0",
+        "author": "v2d-official",
         "category": "office",
         "tags": [
           "演示",
@@ -1017,10 +1962,9 @@
           "Presenter",
           "Office"
         ],
-        "description": "Windows & macOS 无线演讲翻页笔，兼容 PowerPoint / WPS / Keynote 一键放映与翻页",
-        "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and Keynote on both Windows & macOS.",
+        "description": "Windows & macOS 无线演讲翻页笔，全面适配 PowerPoint、WPS 演示与 macOS Keynote",
+        "descriptionEn": "Wireless slide presenter for PowerPoint, WPS, and macOS Keynote on Windows & macOS.",
         "homepage": "https://v2d.illli.cc",
-        "icon": "📊",
         "iconBg": "#fff7ed",
         "detect": {
           "aliases": [
@@ -1030,12 +1974,18 @@
           ],
           "windowPatterns": [
             "powerpoint",
+            "powerpnt",
             "wps",
-            "keynote"
+            "wpp",
+            "kprometheus",
+            "keynote",
+            "com.apple.iwork.keynote"
           ],
           "startAppPatterns": [
             "powerpoint",
+            "powerpnt",
             "wps",
+            "kingsoft.office",
             "keynote"
           ],
           "exePaths": [
@@ -1043,6 +1993,8 @@
             "/Applications/Microsoft PowerPoint.app",
             "/Applications/wpsoffice.app"
           ],
+          "cliNames": [],
+          "sessionDirs": [],
           "alwaysShowRunning": true
         },
         "hook": {
@@ -1090,6 +2042,18 @@
             }
           },
           {
+            "id": "black",
+            "label": "黑屏暂停",
+            "hint": "B",
+            "icon": "stop",
+            "kind": "secondary",
+            "when": "always",
+            "exec": {
+              "type": "hotkey",
+              "chord": "B"
+            }
+          },
+          {
             "id": "exit",
             "label": "退出放映",
             "hint": "Esc",
@@ -1101,27 +2065,371 @@
               "chord": "Esc"
             }
           }
-        ]
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBwdC1iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGN0VEIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZGRURENSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjcHB0LWJnKSIvPgogIDxjaXJjbGUgY3g9IjM2IiBjeT0iMzIiIHI9IjE2IiBmaWxsPSIjRkI5MjNDIi8+CiAgPHBhdGggZD0iTTM2IDE2YTE2IDE2IDAgMCAxIDE2IDE2SDM2VjE2eiIgZmlsbD0iI0Y5NzMxNiIvPgogIDxyZWN0IHg9IjEzIiB5PSIyMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iI0VBNTgwQyIvPgogIDxwYXRoIGQ9Ik0yMSAzOFYyNmg1LjJjMi44IDAgNC42IDEuNSA0LjYgNHMtMS44IDQtNC42IDRoLTIuMnY0SDIxem0zLTYuNGgyYzEuMSAwIDEuOC0uNiAxLjgtMS42cy0uNy0xLjYtMS44LTEuNmgtMnYzLjJ6IiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPg=="
+      }
+    },
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "version": "1.0.0",
+      "author": "v2d-official",
+      "category": "tools",
+      "tags": [
+        "IDE",
+        "开发工具",
+        "快捷键"
+      ],
+      "tagsEn": [
+        "IDE",
+        "DevTools",
+        "Shortcuts"
+      ],
+      "description": "Visual Studio Code 双端遥控：命令面板、快速搜文件、开关终端、保存与侧栏切换",
+      "descriptionEn": "Visual Studio Code remote deck on Windows & macOS: Command Palette, Quick Open, Terminal toggle, Save & Sidebar.",
+      "homepage": "https://code.visualstudio.com",
+      "iconBg": "#eff6ff",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InZzYy1iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRUZGNkZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0RCRUFGRSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjdnNjLWJnKSIvPgogIDxwYXRoIGQ9Ik00NC41IDE0TDIzLjIgMzMuNCAxNS44IDI3LjYgMTIgMjkuOHY0LjRsMy44IDIuMiA3LjQtNS44TDQ0LjUgNTBsNy41LTMuNlYxNy42TDQ0LjUgMTR6IiBmaWxsPSIjMDA3QUNDIi8+CiAgPHBhdGggZD0iTTQ0LjUgMTRsNy41IDMuNnYyOC44TDQ0LjUgNTBWMTR6IiBmaWxsPSIjMUY5Q0YwIi8+CiAgPHBhdGggZD0iTTI4LjUgMzJsMTYtMTEuNXYyM0wyOC41IDMyeiIgZmlsbD0iI0VGRjZGRiIvPgo8L3N2Zz4=",
+      "hookSupported": false,
+      "previewActions": [
+        "启动 VS Code",
+        "切到 VS Code",
+        "命令面板",
+        "快速搜文件",
+        "开关终端",
+        "保存文件"
+      ],
+      "downloadPath": "plugins/dist/vscode.v2dplugin",
+      "downloadUrl": "https://v2d.illli.cc/downloads/vscode.v2dplugin",
+      "cdnUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/vscode.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/vscode.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "vscode",
+        "name": "VS Code",
+        "version": "1.0.0",
+        "author": "v2d-official",
+        "category": "tools",
+        "tags": [
+          "IDE",
+          "开发工具",
+          "快捷键"
+        ],
+        "tagsEn": [
+          "IDE",
+          "DevTools",
+          "Shortcuts"
+        ],
+        "description": "Visual Studio Code 双端遥控：命令面板、快速搜文件、开关终端、保存与侧栏切换",
+        "descriptionEn": "Visual Studio Code remote deck on Windows & macOS: Command Palette, Quick Open, Terminal toggle, Save & Sidebar.",
+        "homepage": "https://code.visualstudio.com",
+        "iconBg": "#eff6ff",
+        "detect": {
+          "aliases": [
+            "code",
+            "visual-studio-code"
+          ],
+          "windowPatterns": [
+            "visual studio code",
+            "code.exe",
+            "com.microsoft.vscode"
+          ],
+          "startAppPatterns": [
+            "microsoft.visualstudiocode",
+            "visual studio code"
+          ],
+          "exePaths": [
+            "$LOCALAPPDATA/Programs/Microsoft VS Code/Code.exe",
+            "/Applications/Visual Studio Code.app"
+          ],
+          "cliNames": [],
+          "sessionDirs": []
+        },
+        "hook": {
+          "schema": "none",
+          "configPaths": [],
+          "events": []
+        },
+        "actions": [
+          {
+            "id": "launch",
+            "label": "启动 VS Code",
+            "hint": "打开编辑器",
+            "icon": "window",
+            "kind": "primary",
+            "when": "stopped",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "focus",
+            "label": "切到 VS Code",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "primary",
+            "when": "running",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "palette",
+            "label": "命令面板",
+            "hint": "Mod + Shift + P",
+            "icon": "command",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + Shift + P"
+            }
+          },
+          {
+            "id": "quick_open",
+            "label": "快速搜文件",
+            "hint": "Mod + P",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + P"
+            }
+          },
+          {
+            "id": "terminal",
+            "label": "开关终端",
+            "hint": "Ctrl + `",
+            "icon": "command",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Ctrl + `"
+            }
+          },
+          {
+            "id": "save",
+            "label": "保存文件",
+            "hint": "Mod + S",
+            "icon": "check",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + S"
+            }
+          },
+          {
+            "id": "sidebar",
+            "label": "开关侧边栏",
+            "hint": "Mod + B",
+            "icon": "window",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + B"
+            }
+          },
+          {
+            "id": "ai_chat",
+            "label": "AI 对话 / 语音",
+            "hint": "Ctrl + Alt + I",
+            "hintMac": "⌃ + ⌘ + I",
+            "icon": "mic",
+            "kind": "secondary",
+            "when": "running",
+            "autoMic": true,
+            "exec": {
+              "type": "hotkey",
+              "chord": "Ctrl + Alt + I",
+              "chordMac": "Ctrl + Cmd + I"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InZzYy1iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRUZGNkZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0RCRUFGRSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjdnNjLWJnKSIvPgogIDxwYXRoIGQ9Ik00NC41IDE0TDIzLjIgMzMuNCAxNS44IDI3LjYgMTIgMjkuOHY0LjRsMy44IDIuMiA3LjQtNS44TDQ0LjUgNTBsNy41LTMuNlYxNy42TDQ0LjUgMTR6IiBmaWxsPSIjMDA3QUNDIi8+CiAgPHBhdGggZD0iTTQ0LjUgMTRsNy41IDMuNnYyOC44TDQ0LjUgNTBWMTR6IiBmaWxsPSIjMUY5Q0YwIi8+CiAgPHBhdGggZD0iTTI4LjUgMzJsMTYtMTEuNXYyM0wyOC41IDMyeiIgZmlsbD0iI0VGRjZGRiIvPgo8L3N2Zz4="
+      }
+    },
+    {
+      "id": "wechat",
+      "name": "微信桌面端",
+      "version": "1.0.0",
+      "author": "v2d-official",
+      "category": "tools",
+      "tags": [
+        "聊天",
+        "微信",
+        "快捷回复"
+      ],
+      "tagsEn": [
+        "Chat",
+        "WeChat",
+        "Quick Reply"
+      ],
+      "description": "微信 Windows & macOS 桌面端遥控：置顶窗口、搜索联系人、一键截图、锁屏与手机快捷发文字",
+      "descriptionEn": "WeChat Desktop remote for Windows & macOS: focus window, search, screenshot, lock & send text messages.",
+      "homepage": "https://weixin.qq.com",
+      "iconBg": "#ecfdf5",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwN0MxNjAiLz4KICA8ZWxsaXBzZSBjeD0iMjYuNSIgY3k9IjI4IiByeD0iMTMuNSIgcnk9IjExIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBhdGggZD0iTTE5IDM3bC0zIDUuNSA2LjUtMi44eiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjYuNSIgcj0iMS44IiBmaWxsPSIjMDdDMTYwIi8+CiAgPGNpcmNsZSBjeD0iMzEiIGN5PSIyNi41IiByPSIxLjgiIGZpbGw9IiMwN0MxNjAiLz4KICA8ZWxsaXBzZSBjeD0iNDAuNSIgY3k9IjM3LjUiIHJ4PSIxMC41IiByeT0iOC44IiBmaWxsPSIjRThGQkYwIiBzdHJva2U9IiMwN0MxNjAiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgPHBhdGggZD0iTTQ2IDQ0LjVsMi44IDQuNS01LjUtMi4yeiIgZmlsbD0iI0U4RkJGMCIvPgogIDxjaXJjbGUgY3g9IjM3LjIiIGN5PSIzNi41IiByPSIxLjQiIGZpbGw9IiMwN0MxNjAiLz4KICA8Y2lyY2xlIGN4PSI0My44IiBjeT0iMzYuNSIgcj0iMS40IiBmaWxsPSIjMDdDMTYwIi8+Cjwvc3ZnPg==",
+      "hookSupported": false,
+      "previewActions": [
+        "启动微信",
+        "切到微信",
+        "搜索联系人",
+        "微信截图",
+        "锁定微信",
+        "发消息"
+      ],
+      "downloadPath": "plugins/dist/wechat.v2dplugin",
+      "downloadUrl": "https://v2d.illli.cc/downloads/wechat.v2dplugin",
+      "cdnUrl": "https://cdn.jsdelivr.net/gh/illli-studio/v2d@main/plugins/dist/wechat.v2dplugin",
+      "rawUrl": "https://raw.githubusercontent.com/illli-studio/v2d/main/plugins/dist/wechat.v2dplugin",
+      "manifest": {
+        "schemaVersion": 2,
+        "id": "wechat",
+        "name": "微信桌面端",
+        "version": "1.0.0",
+        "author": "v2d-official",
+        "category": "tools",
+        "tags": [
+          "聊天",
+          "微信",
+          "快捷回复"
+        ],
+        "tagsEn": [
+          "Chat",
+          "WeChat",
+          "Quick Reply"
+        ],
+        "description": "微信 Windows & macOS 桌面端遥控：置顶窗口、搜索联系人、一键截图、锁屏与手机快捷发文字",
+        "descriptionEn": "WeChat Desktop remote for Windows & macOS: focus window, search, screenshot, lock & send text messages.",
+        "homepage": "https://weixin.qq.com",
+        "iconBg": "#ecfdf5",
+        "detect": {
+          "aliases": [
+            "weixin"
+          ],
+          "windowPatterns": [
+            "wechat",
+            "weixin",
+            "微信",
+            "com.tencent.xinwechat"
+          ],
+          "startAppPatterns": [
+            "wechat",
+            "weixin",
+            "微信"
+          ],
+          "exePaths": [
+            "$PROGRAMFILES/Tencent/WeChat/WeChat.exe",
+            "$PROGRAMFILES86/Tencent/WeChat/WeChat.exe",
+            "$PROGRAMFILES/Tencent/Weixin/Weixin.exe",
+            "/Applications/WeChat.app"
+          ],
+          "cliNames": [],
+          "sessionDirs": []
+        },
+        "hook": {
+          "schema": "none",
+          "configPaths": [],
+          "events": []
+        },
+        "actions": [
+          {
+            "id": "launch",
+            "label": "启动微信",
+            "hint": "打开桌面端",
+            "icon": "window",
+            "kind": "primary",
+            "when": "stopped",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "focus",
+            "label": "切到微信",
+            "hint": "置顶到最前",
+            "icon": "window",
+            "kind": "primary",
+            "when": "running",
+            "exec": {
+              "type": "focus"
+            }
+          },
+          {
+            "id": "search",
+            "label": "搜索联系人",
+            "hint": "Mod + F",
+            "icon": "spark",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + F"
+            }
+          },
+          {
+            "id": "screenshot",
+            "label": "微信截图",
+            "hint": "Alt + A",
+            "hintMac": "⌃ + ⌘ + A",
+            "icon": "command",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Alt + A",
+              "chordMac": "Ctrl + Cmd + A"
+            }
+          },
+          {
+            "id": "lock",
+            "label": "锁定微信",
+            "hint": "Mod + L",
+            "icon": "stop",
+            "kind": "secondary",
+            "when": "running",
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + L"
+            }
+          },
+          {
+            "id": "compose",
+            "label": "发消息",
+            "icon": "send",
+            "kind": "secondary",
+            "when": "always",
+            "ui": "compose",
+            "exec": {
+              "type": "send_text"
+            }
+          }
+        ],
+        "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwN0MxNjAiLz4KICA8ZWxsaXBzZSBjeD0iMjYuNSIgY3k9IjI4IiByeD0iMTMuNSIgcnk9IjExIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBhdGggZD0iTTE5IDM3bC0zIDUuNSA2LjUtMi44eiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjYuNSIgcj0iMS44IiBmaWxsPSIjMDdDMTYwIi8+CiAgPGNpcmNsZSBjeD0iMzEiIGN5PSIyNi41IiByPSIxLjgiIGZpbGw9IiMwN0MxNjAiLz4KICA8ZWxsaXBzZSBjeD0iNDAuNSIgY3k9IjM3LjUiIHJ4PSIxMC41IiByeT0iOC44IiBmaWxsPSIjRThGQkYwIiBzdHJva2U9IiMwN0MxNjAiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgPHBhdGggZD0iTTQ2IDQ0LjVsMi44IDQuNS01LjUtMi4yeiIgZmlsbD0iI0U4RkJGMCIvPgogIDxjaXJjbGUgY3g9IjM3LjIiIGN5PSIzNi41IiByPSIxLjQiIGZpbGw9IiMwN0MxNjAiLz4KICA8Y2lyY2xlIGN4PSI0My44IiBjeT0iMzYuNSIgcj0iMS40IiBmaWxsPSIjMDdDMTYwIi8+Cjwvc3ZnPg=="
       }
     },
     {
       "id": "workbuddy",
       "name": "WorkBuddy",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "v2d-official",
       "category": "ai",
       "tags": [
         "AI",
         "编程助手",
-        "审批联动"
+        "双端适配"
       ],
       "tagsEn": [
         "AI",
         "Coding",
-        "Hooks"
+        "Dual-OS"
       ],
-      "description": "Windows & macOS 自动适配 ~/.workbuddy / ~/.codebuddy 目录、窗口状态与审批放行",
-      "descriptionEn": "Auto-detects ~/.workbuddy & ~/.codebuddy workspaces, window focus, approval controls & session activity.",
+      "description": "腾讯 WorkBuddy / CodeBuddy 桌面端双端适配：自动定位窗口、快捷聚焦对话、审批放行与一键发送指令",
+      "descriptionEn": "Tencent WorkBuddy / CodeBuddy Desktop for Windows & macOS: reliable window focus, chat panel, accept/stop hotkeys & prompts.",
       "homepage": "https://copilot.tencent.com",
       "iconBg": "#ffffff",
       "icon": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPldvcmtCdWRkeTwvdGl0bGU+PGcgY2xpcC1wYXRoPSJ1cmwoI2xvYmUtaWNvbnMtd29yay1idWRkeS0wLV9SXzBfKSI+PG1hc2sgaGVpZ2h0PSIyNCIgaWQ9ImxvYmUtaWNvbnMtd29yay1idWRkeS0xLV9SXzBfIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgd2lkdGg9IjI0IiB4PSIwIiB5PSIwIj48cGF0aCBkPSJNMTguODIxIDBINS4xNzlBNS4xOCA1LjE4IDAgMCAwIDAgNS4xNzl2MTMuNjQyQTUuMTggNS4xOCAwIDAgMCA1LjE3OSAyNGgxMy42NDJBNS4xOCA1LjE4IDAgMCAwIDI0IDE4LjgyMVY1LjE3OUE1LjE4IDUuMTggMCAwIDAgMTguODIxIDAiIGZpbGw9IiNmZmYiPjwvcGF0aD48L21hc2s+PGcgbWFzaz0idXJsKCNsb2JlLWljb25zLXdvcmstYnVkZHktMS1fUl8wXykiPjxwYXRoIGQ9Ik0xOC44MjEgMEg1LjE3OUE1LjE4IDUuMTggMCAwIDAgMCA1LjE3OXYxMy42NDJBNS4xOCA1LjE4IDAgMCAwIDUuMTc5IDI0aDEzLjY0MkE1LjE4IDUuMTggMCAwIDAgMjQgMTguODIxVjUuMTc5QTUuMTggNS4xOCAwIDAgMCAxOC44MjEgMCIgZmlsbD0idXJsKCNsb2JlLWljb25zLXdvcmstYnVkZHktMi1fUl8wXykiPjwvcGF0aD48ZyBmaWx0ZXI9InVybCgjbG9iZS1pY29ucy13b3JrLWJ1ZGR5LTMtX1JfMF8pIj48cGF0aCBkPSJNMTguODA0IDMzLjg5NGE3LjcyMiA3LjcyMiAwIDEgMCAwLTE1LjQ0NSA3LjcyMiA3LjcyMiAwIDAgMCAwIDE1LjQ0NSIgZmlsbD0iI2ZmZTM1NSIgZmlsbC1vcGFjaXR5PSIuNDkiPjwvcGF0aD48L2c+PHBhdGggZD0iTTE4LjQ1NiAyLjAzMWMuMjM1LS4yMS4yNS0uMjE5LjQyMi0uMjMuMjgtLjAyLjUzNS4xMTUuOTcxLjUxMiAxLjAxOS45MjUgMi40MzcgMi44MjcgMy4zMTggNC40NTJsLjM0LjYzLjQ4Mi4yNGMuNDY0LjIzNSAxLjIyNi43MTUgMS41NDQuOTczLjE0NC4xMi4xNjUuMTIyLjMxNS4wNjQuNjc1LS4yNjMgMS42NDIuMDg2IDIuNDk1LjkwNC43NjguNzM2IDEuNTA0IDEuOTk0IDEuNzg2IDMuMDQ0LjA0MS4xNy4wOTYuNTMzLjExNi44MDMuMDY0Ljk1LS4yNCAxLjcwOC0uODI3IDIuMDUyLS4xMi4wNjktLjEyOC4wODgtLjEyNS4zODYuMDI3IDEuNDIzLS4zNTYgMi44NDItMS4xMjYgNC4yMjctLjg3IDEuNTU1LTIuNDE4IDMuMTYzLTQuNTEzIDQuNjc5LTEuMTI2LjgxOS0zLjc4OCAyLjM3LTQuOTkxIDIuOTE1LTIuODg0IDEuMjk4LTUuMTk2IDEuNzk1LTcuMjA0IDEuNTUtMS4xOTctLjE0Ni0yLjU1My0uNjEzLTMuMzU1LTEuMTU2LS4yMTEtLjE0Ni0uMjQ1LS4xNTUtLjQwNi0uMTA5LS44NTkuMjQ3LTEuOTgzLS4yNi0yLjkzOC0xLjMyLS4zODEtLjQyNC0uOTk2LTEuNDY1LTEuMTk2LTIuMDIyLS40NjEtMS4zMDMtLjM3LTIuNDguMjQ1LTMuMTgyLjE1OS0uMTgxLjE2NC0uMTg5LjEyOS0uNDkzYTEyIDEyIDAgMCAxLS4wNTctMS43MWwuMDItLjQ0NS0uNjY2LTEuMThjLTEuMDMzLTEuODM4LTEuNjktMy4zODEtMS45NDMtNC41Ni0uMTMzLS42NDctLjEyNS0uOTM0LjAzOS0xLjE0Ni4xLS4xMjguNDI4LS4yNjEuODIzLS4zMzUuOTk0LS4xNzQgMy4xNjItLjAxNiA1LjU3NS40MWwuMjUuMDQ0LjU1MS0uNDg4Yy45MTQtLjgxIDEuNTIyLTEuMjYzIDIuNjQyLTEuOTYyIDEuMTY2LS43MyAyLjQ4My0xLjMzIDMuOTY3LTEuODA2bC40NzUtLjE1Mi4yNjItLjY4N2MuOTM3LTIuNDczIDEuODk2LTQuMjk1IDIuNTgtNC45MDJtLTcuODQ1IDEyLjY3Yy0xLjA1OS42MS0xLjU4OC45MTYtMS45NzcgMS4yNTlhNS4yMSA1LjIxIDAgMCAwLTEuNDk0IDUuNTdjLjE2NS40OTEuNDcgMS4wMiAxLjA4MiAyLjA4LjYxIDEuMDU4LjkxNyAxLjU4NyAxLjI2IDEuOTc2YTUuMjEgNS4yMSAwIDAgMCA1LjU3MSAxLjQ5M2MuNDkxLS4xNjUgMS4wMi0uNDcxIDIuMDc5LTEuMDgybDYuMDktMy41MTZjMS4wNTgtLjYxMSAxLjU4Ny0uOTE2IDEuOTc2LTEuMjU5YTUuMjEgNS4yMSAwIDAgMCAxLjQ5Mi01LjU3MmMtLjE2NS0uNDkxLS40Ny0xLjAyLTEuMDgyLTIuMDc5LS42MTEtMS4wNTgtLjkxNi0xLjU4OC0xLjI1OS0xLjk3NmE1LjIxIDUuMjEgMCAwIDAtNS41NzEtMS40OTNjLS40OTEuMTY1LTEuMDIuNDctMi4wOCAxLjA4MnoiIGZpbGw9InVybCgjbG9iZS1pY29ucy13b3JrLWJ1ZGR5LTQtX1JfMF8pIj48L3BhdGg+PHBhdGggZD0iTTEzLjg4MiAxOC43OTVhMS4yMDMgMS4yMDMgMCAwIDAtMi4wODMgMS4yMDNsMS4yOTUgMi4yNDNhMS4yMDMgMS4yMDMgMCAxIDAgMi4wODMtMS4yMDN6bTYuNDktMy43NDdhMS4yMDMgMS4yMDMgMCAxIDAtMi4wODMgMS4yMDNsMS4yOTUgMi4yNDNhMS4yMDMgMS4yMDMgMCAwIDAgMi4wODMtMS4yMDN6IiBmaWxsPSIjZmZmIj48L3BhdGg+PC9nPjwvZz48ZGVmcz48bGluZWFyR3JhZGllbnQgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJsb2JlLWljb25zLXdvcmstYnVkZHktMi1fUl8wXyIgeDE9IjEyIiB4Mj0iMTIiIHkxPSIwIiB5Mj0iMjQiPjxzdG9wIHN0b3AtY29sb3I9IiMwZWM4YTkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMWM4ODYiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtd29yay1idWRkeS00LV9SXzBfIiB4MT0iMTAuMDk4IiB4Mj0iMjEuMzI1IiB5MT0iNi44MDIiIHkyPSIyNi4yNDgiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjgiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii40MzgiIHN0b3AtY29sb3I9IiNmZmYiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxjbGlwUGF0aCBpZD0ibG9iZS1pY29ucy13b3JrLWJ1ZGR5LTAtX1JfMF8iPjxwYXRoIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2NsaXBQYXRoPjxmaWx0ZXIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGhlaWdodD0iMzcuNDQ1IiBpZD0ibG9iZS1pY29ucy13b3JrLWJ1ZGR5LTMtX1JfMF8iIHdpZHRoPSIzNy40NDYiIHg9Ii4wODIiIHk9IjcuNDQ5Ij48ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCI+PC9mZUZsb29kPjxmZUJsZW5kIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSI+PC9mZUJsZW5kPjxmZUdhdXNzaWFuQmx1ciByZXN1bHQ9ImVmZmVjdDFfZm9yZWdyb3VuZEJsdXJfNzI2XzI0IiBzdGREZXZpYXRpb249IjUuNSI+PC9mZUdhdXNzaWFuQmx1cj48L2ZpbHRlcj48L2RlZnM+PC9zdmc+",
@@ -1132,7 +2440,7 @@
         "允许执行",
         "拒绝 / 停止",
         "切到窗口",
-        "停止生成"
+        "聚焦对话 / 语音"
       ],
       "downloadPath": "plugins/dist/workbuddy.v2dplugin",
       "downloadUrl": "https://v2d.illli.cc/downloads/workbuddy.v2dplugin",
@@ -1142,15 +2450,21 @@
         "schemaVersion": 2,
         "id": "workbuddy",
         "name": "WorkBuddy",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "author": "v2d-official",
         "category": "ai",
         "tags": [
           "AI",
           "编程助手",
-          "审批联动"
+          "双端适配"
         ],
-        "description": "Windows & macOS 自动适配 ~/.workbuddy / ~/.codebuddy 目录、窗口状态与审批放行",
+        "tagsEn": [
+          "AI",
+          "Coding",
+          "Dual-OS"
+        ],
+        "description": "腾讯 WorkBuddy / CodeBuddy 桌面端双端适配：自动定位窗口、快捷聚焦对话、审批放行与一键发送指令",
+        "descriptionEn": "Tencent WorkBuddy / CodeBuddy Desktop for Windows & macOS: reliable window focus, chat panel, accept/stop hotkeys & prompts.",
         "homepage": "https://copilot.tencent.com",
         "iconBg": "#ffffff",
         "detect": {
@@ -1163,6 +2477,7 @@
             "codebuddy"
           ],
           "startAppPatterns": [
+            "workbuddy.workbuddy",
             "workbuddy",
             "codebuddy"
           ],
@@ -1174,10 +2489,7 @@
             "/Applications/CodeBuddy.app",
             "/Applications/CodeBuddy CN.app"
           ],
-          "cliNames": [
-            "workbuddy",
-            "codebuddy"
-          ],
+          "cliNames": [],
           "sessionDirs": [
             "$HOME/.workbuddy/sessions",
             "$HOME/.workbuddy-ai/sessions",
@@ -1207,7 +2519,7 @@
           {
             "id": "launch",
             "label": "启动 WorkBuddy",
-            "hint": "打开并置顶",
+            "hint": "打开桌面端",
             "icon": "window",
             "kind": "primary",
             "when": "stopped",
@@ -1228,35 +2540,25 @@
           {
             "id": "approve_wait",
             "label": "允许执行",
-            "hint": "点击立即放行",
+            "hint": "Mod + Enter",
             "icon": "check",
             "kind": "primary",
             "when": "waiting_approval",
             "exec": {
-              "type": "uia",
-              "target": "approve"
+              "type": "hotkey",
+              "chord": "Mod + Enter"
             }
           },
           {
             "id": "stop_wait",
             "label": "拒绝 / 停止",
-            "hint": "中断当前输出",
+            "hint": "Esc",
             "icon": "stop",
             "kind": "danger",
             "when": "waiting_approval",
             "exec": {
-              "type": "uia",
-              "target": "stop"
-            }
-          },
-          {
-            "id": "focus_wait",
-            "label": "切到窗口",
-            "icon": "window",
-            "kind": "secondary",
-            "when": "waiting_approval",
-            "exec": {
-              "type": "focus"
+              "type": "hotkey",
+              "chord": "Esc"
             }
           },
           {
@@ -1271,36 +2573,52 @@
             }
           },
           {
+            "id": "chat_focus",
+            "label": "聚焦对话 / 语音",
+            "hint": "Mod + L",
+            "icon": "mic",
+            "kind": "secondary",
+            "when": "running",
+            "autoMic": true,
+            "exec": {
+              "type": "hotkey",
+              "chord": "Mod + L"
+            }
+          },
+          {
             "id": "approve",
-            "label": "允许执行",
+            "label": "接受 / 确认",
+            "hint": "Mod + Enter",
             "icon": "check",
             "kind": "secondary",
             "when": "running",
             "exec": {
-              "type": "uia",
-              "target": "approve"
+              "type": "hotkey",
+              "chord": "Mod + Enter"
             }
           },
           {
             "id": "stop",
             "label": "停止生成",
+            "hint": "Esc",
             "icon": "stop",
             "kind": "secondary",
             "when": "running",
             "exec": {
-              "type": "uia",
-              "target": "stop"
+              "type": "hotkey",
+              "chord": "Esc"
             }
           },
           {
             "id": "new_chat",
             "label": "新对话",
+            "hint": "Mod + N",
             "icon": "spark",
             "kind": "secondary",
             "when": "running",
             "exec": {
-              "type": "uia",
-              "target": "new_chat"
+              "type": "hotkey",
+              "chord": "Mod + N"
             }
           },
           {
@@ -1315,19 +2633,6 @@
             }
           },
           {
-            "id": "voice_input",
-            "label": "语音输入",
-            "hint": "开口转文字",
-            "icon": "mic",
-            "kind": "secondary",
-            "when": "running",
-            "autoMic": true,
-            "exec": {
-              "type": "uia",
-              "target": "composer"
-            }
-          },
-          {
             "id": "compose",
             "label": "发文字指令",
             "icon": "send",
@@ -1338,12 +2643,6 @@
               "type": "send_text"
             }
           }
-        ],
-        "descriptionEn": "Auto-detects ~/.workbuddy & ~/.codebuddy workspaces, window focus, approval controls & session activity.",
-        "tagsEn": [
-          "AI",
-          "Coding",
-          "Hooks"
         ],
         "icon": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPldvcmtCdWRkeTwvdGl0bGU+PGcgY2xpcC1wYXRoPSJ1cmwoI2xvYmUtaWNvbnMtd29yay1idWRkeS0wLV9SXzBfKSI+PG1hc2sgaGVpZ2h0PSIyNCIgaWQ9ImxvYmUtaWNvbnMtd29yay1idWRkeS0xLV9SXzBfIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgd2lkdGg9IjI0IiB4PSIwIiB5PSIwIj48cGF0aCBkPSJNMTguODIxIDBINS4xNzlBNS4xOCA1LjE4IDAgMCAwIDAgNS4xNzl2MTMuNjQyQTUuMTggNS4xOCAwIDAgMCA1LjE3OSAyNGgxMy42NDJBNS4xOCA1LjE4IDAgMCAwIDI0IDE4LjgyMVY1LjE3OUE1LjE4IDUuMTggMCAwIDAgMTguODIxIDAiIGZpbGw9IiNmZmYiPjwvcGF0aD48L21hc2s+PGcgbWFzaz0idXJsKCNsb2JlLWljb25zLXdvcmstYnVkZHktMS1fUl8wXykiPjxwYXRoIGQ9Ik0xOC44MjEgMEg1LjE3OUE1LjE4IDUuMTggMCAwIDAgMCA1LjE3OXYxMy42NDJBNS4xOCA1LjE4IDAgMCAwIDUuMTc5IDI0aDEzLjY0MkE1LjE4IDUuMTggMCAwIDAgMjQgMTguODIxVjUuMTc5QTUuMTggNS4xOCAwIDAgMCAxOC44MjEgMCIgZmlsbD0idXJsKCNsb2JlLWljb25zLXdvcmstYnVkZHktMi1fUl8wXykiPjwvcGF0aD48ZyBmaWx0ZXI9InVybCgjbG9iZS1pY29ucy13b3JrLWJ1ZGR5LTMtX1JfMF8pIj48cGF0aCBkPSJNMTguODA0IDMzLjg5NGE3LjcyMiA3LjcyMiAwIDEgMCAwLTE1LjQ0NSA3LjcyMiA3LjcyMiAwIDAgMCAwIDE1LjQ0NSIgZmlsbD0iI2ZmZTM1NSIgZmlsbC1vcGFjaXR5PSIuNDkiPjwvcGF0aD48L2c+PHBhdGggZD0iTTE4LjQ1NiAyLjAzMWMuMjM1LS4yMS4yNS0uMjE5LjQyMi0uMjMuMjgtLjAyLjUzNS4xMTUuOTcxLjUxMiAxLjAxOS45MjUgMi40MzcgMi44MjcgMy4zMTggNC40NTJsLjM0LjYzLjQ4Mi4yNGMuNDY0LjIzNSAxLjIyNi43MTUgMS41NDQuOTczLjE0NC4xMi4xNjUuMTIyLjMxNS4wNjQuNjc1LS4yNjMgMS42NDIuMDg2IDIuNDk1LjkwNC43NjguNzM2IDEuNTA0IDEuOTk0IDEuNzg2IDMuMDQ0LjA0MS4xNy4wOTYuNTMzLjExNi44MDMuMDY0Ljk1LS4yNCAxLjcwOC0uODI3IDIuMDUyLS4xMi4wNjktLjEyOC4wODgtLjEyNS4zODYuMDI3IDEuNDIzLS4zNTYgMi44NDItMS4xMjYgNC4yMjctLjg3IDEuNTU1LTIuNDE4IDMuMTYzLTQuNTEzIDQuNjc5LTEuMTI2LjgxOS0zLjc4OCAyLjM3LTQuOTkxIDIuOTE1LTIuODg0IDEuMjk4LTUuMTk2IDEuNzk1LTcuMjA0IDEuNTUtMS4xOTctLjE0Ni0yLjU1My0uNjEzLTMuMzU1LTEuMTU2LS4yMTEtLjE0Ni0uMjQ1LS4xNTUtLjQwNi0uMTA5LS44NTkuMjQ3LTEuOTgzLS4yNi0yLjkzOC0xLjMyLS4zODEtLjQyNC0uOTk2LTEuNDY1LTEuMTk2LTIuMDIyLS40NjEtMS4zMDMtLjM3LTIuNDguMjQ1LTMuMTgyLjE1OS0uMTgxLjE2NC0uMTg5LjEyOS0uNDkzYTEyIDEyIDAgMCAxLS4wNTctMS43MWwuMDItLjQ0NS0uNjY2LTEuMThjLTEuMDMzLTEuODM4LTEuNjktMy4zODEtMS45NDMtNC41Ni0uMTMzLS42NDctLjEyNS0uOTM0LjAzOS0xLjE0Ni4xLS4xMjguNDI4LS4yNjEuODIzLS4zMzUuOTk0LS4xNzQgMy4xNjItLjAxNiA1LjU3NS40MWwuMjUuMDQ0LjU1MS0uNDg4Yy45MTQtLjgxIDEuNTIyLTEuMjYzIDIuNjQyLTEuOTYyIDEuMTY2LS43MyAyLjQ4My0xLjMzIDMuOTY3LTEuODA2bC40NzUtLjE1Mi4yNjItLjY4N2MuOTM3LTIuNDczIDEuODk2LTQuMjk1IDIuNTgtNC45MDJtLTcuODQ1IDEyLjY3Yy0xLjA1OS42MS0xLjU4OC45MTYtMS45NzcgMS4yNTlhNS4yMSA1LjIxIDAgMCAwLTEuNDk0IDUuNTdjLjE2NS40OTEuNDcgMS4wMiAxLjA4MiAyLjA4LjYxIDEuMDU4LjkxNyAxLjU4NyAxLjI2IDEuOTc2YTUuMjEgNS4yMSAwIDAgMCA1LjU3MSAxLjQ5M2MuNDkxLS4xNjUgMS4wMi0uNDcxIDIuMDc5LTEuMDgybDYuMDktMy41MTZjMS4wNTgtLjYxMSAxLjU4Ny0uOTE2IDEuOTc2LTEuMjU5YTUuMjEgNS4yMSAwIDAgMCAxLjQ5Mi01LjU3MmMtLjE2NS0uNDkxLS40Ny0xLjAyLTEuMDgyLTIuMDc5LS42MTEtMS4wNTgtLjkxNi0xLjU4OC0xLjI1OS0xLjk3NmE1LjIxIDUuMjEgMCAwIDAtNS41NzEtMS40OTNjLS40OTEuMTY1LTEuMDIuNDctMi4wOCAxLjA4MnoiIGZpbGw9InVybCgjbG9iZS1pY29ucy13b3JrLWJ1ZGR5LTQtX1JfMF8pIj48L3BhdGg+PHBhdGggZD0iTTEzLjg4MiAxOC43OTVhMS4yMDMgMS4yMDMgMCAwIDAtMi4wODMgMS4yMDNsMS4yOTUgMi4yNDNhMS4yMDMgMS4yMDMgMCAxIDAgMi4wODMtMS4yMDN6bTYuNDktMy43NDdhMS4yMDMgMS4yMDMgMCAxIDAtMi4wODMgMS4yMDNsMS4yOTUgMi4yNDNhMS4yMDMgMS4yMDMgMCAwIDAgMi4wODMtMS4yMDN6IiBmaWxsPSIjZmZmIj48L3BhdGg+PC9nPjwvZz48ZGVmcz48bGluZWFyR3JhZGllbnQgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJsb2JlLWljb25zLXdvcmstYnVkZHktMi1fUl8wXyIgeDE9IjEyIiB4Mj0iMTIiIHkxPSIwIiB5Mj0iMjQiPjxzdG9wIHN0b3AtY29sb3I9IiMwZWM4YTkiPjwvc3RvcD48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMWM4ODYiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtd29yay1idWRkeS00LV9SXzBfIiB4MT0iMTAuMDk4IiB4Mj0iMjEuMzI1IiB5MT0iNi44MDIiIHkyPSIyNi4yNDgiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjgiPjwvc3RvcD48c3RvcCBvZmZzZXQ9Ii40MzgiIHN0b3AtY29sb3I9IiNmZmYiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxjbGlwUGF0aCBpZD0ibG9iZS1pY29ucy13b3JrLWJ1ZGR5LTAtX1JfMF8iPjxwYXRoIGQ9Ik0wIDBoMjR2MjRIMHoiIGZpbGw9IiNmZmYiPjwvcGF0aD48L2NsaXBQYXRoPjxmaWx0ZXIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIGhlaWdodD0iMzcuNDQ1IiBpZD0ibG9iZS1pY29ucy13b3JrLWJ1ZGR5LTMtX1JfMF8iIHdpZHRoPSIzNy40NDYiIHg9Ii4wODIiIHk9IjcuNDQ5Ij48ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCI+PC9mZUZsb29kPjxmZUJsZW5kIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSI+PC9mZUJsZW5kPjxmZUdhdXNzaWFuQmx1ciByZXN1bHQ9ImVmZmVjdDFfZm9yZWdyb3VuZEJsdXJfNzI2XzI0IiBzdGREZXZpYXRpb249IjUuNSI+PC9mZUdhdXNzaWFuQmx1cj48L2ZpbHRlcj48L2RlZnM+PC9zdmc+"
       }

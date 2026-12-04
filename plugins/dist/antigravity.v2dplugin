@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "id": "antigravity",
+  "name": "Antigravity",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "ai",
+  "tags": [
+    "AI",
+    "IDE",
+    "Agent"
+  ],
+  "tagsEn": [
+    "AI",
+    "IDE",
+    "Agent"
+  ],
+  "description": "Google Antigravity IDE 双端控制：一键切窗、打开 Agent 面板、接受改动、语音口述需求与发指令",
+  "descriptionEn": "Control Google Antigravity IDE on Windows & macOS: focus window, open Agent panel, accept diffs, dictate & send prompts.",
+  "homepage": "https://antigravity.google",
+  "iconBg": "#eef2ff",
+  "detect": {
+    "aliases": [
+      "agy",
+      "google-antigravity"
+    ],
+    "windowPatterns": [
+      "antigravity",
+      "electron.app.antigravity"
+    ],
+    "startAppPatterns": [
+      "electron.app.antigravity",
+      "antigravity"
+    ],
+    "exePaths": [
+      "$LOCALAPPDATA/Programs/Antigravity/Antigravity.exe",
+      "/Applications/Antigravity.app"
+    ],
+    "cliNames": [],
+    "sessionDirs": [
+      "$HOME/.gemini/antigravity/brain"
+    ]
+  },
+  "hook": {
+    "schema": "none",
+    "configPaths": [],
+    "events": []
+  },
+  "actions": [
+    {
+      "id": "launch",
+      "label": "启动 Antigravity",
+      "hint": "打开并置顶",
+      "icon": "window",
+      "kind": "primary",
+      "when": "stopped",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "reset",
+      "label": "刷新状态",
+      "icon": "refresh",
+      "kind": "secondary",
+      "when": "stopped",
+      "exec": {
+        "type": "reset"
+      }
+    },
+    {
+      "id": "focus",
+      "label": "切到窗口",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "running",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "agent_panel",
+      "label": "AI 对话面板",
+      "hint": "Mod + L",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running",
+      "autoMic": true,
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + L"
+      }
+    },
+    {
+      "id": "accept",
+      "label": "接受 / 确认",
+      "hint": "Mod + Enter",
+      "icon": "check",
+      "kind": "primary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Enter"
+      }
+    },
+    {
+      "id": "stop",
+      "label": "停止 / 取消",
+      "hint": "Esc",
+      "icon": "stop",
+      "kind": "danger",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Esc"
+      }
+    },
+    {
+      "id": "new_chat",
+      "label": "新对话",
+      "hint": "Mod + Shift + L",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + Shift + L"
+      }
+    },
+    {
+      "id": "continue_run",
+      "label": "发「继续」",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "send_text",
+        "text": "继续"
+      }
+    },
+    {
+      "id": "compose",
+      "label": "发文字指令",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "always",
+      "ui": "compose",
+      "exec": {
+        "type": "send_text"
+      }
+    }
+  ],
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFnLWJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0RjQ2RTUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiM2MzY2RjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDZCNkQ0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJhZy1hcmMiIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0UwRjJGRSIgc3RvcC1vcGFjaXR5PSIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNhZy1iZykiLz4KICA8cGF0aCBkPSJNMTggNDVMMzAuMiAxNy44Yy43LTEuNiAyLjktMS42IDMuNiAwTDQ2IDQ1IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYWctYXJjKSIgc3Ryb2tlLXdpZHRoPSI1LjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMy41IDM2LjVjNS4yLTMuNCAxMS44LTMuNCAxNyAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjkyIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSI0NSIgcj0iMyIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4="
+}

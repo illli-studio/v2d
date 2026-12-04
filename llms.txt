@@ -9,11 +9,18 @@
 - Windows Local Plugin Path: %APPDATA%\dev.v2d.desktop\plugins\<id>\plugin.json
 - macOS Local Plugin Path: ~/Library/Application Support/dev.v2d.desktop/plugins/<id>/plugin.json
 
-## Official Plugins (7)
-- ChatGPT (chatgpt): OpenAI ChatGPT / Codex desktop & CLI: auto window detection, live voice mode, dictation, approval controls & text commands.
-- Claude Code (claude-code): Auto-detects claude CLI, ~/.claude/settings.json Hooks, terminal approval controls & live session logs.
-- Cursor (cursor): Auto-detects Cursor IDE window & ~/.cursor/hooks.json with one-tap accept/reject diff controls.
-- 音乐遥控 (music-remote): Remote play/pause and skip tracks for Spotify, Apple Music & desktop players on Windows & macOS.
-- OBS Studio (obs-studio): Control OBS recording, streaming, and mic mute on Windows & macOS straight from your phone.
-- PPT 演示遥控 (powerpoint): Wireless slide presenter for PowerPoint, WPS, and Keynote on both Windows & macOS.
-- WorkBuddy (workbuddy): Auto-detects ~/.workbuddy & ~/.codebuddy workspaces, window focus, approval controls & session activity.
+## Official Plugins (14)
+- Antigravity (antigravity): Control Google Antigravity IDE on Windows & macOS: focus window, open Agent panel, accept diffs, dictate & send prompts.
+- ChatGPT (chatgpt): OpenAI ChatGPT Desktop App for Windows & macOS: live voice mode, dictation, new chat & text prompts.
+- 浏览器遥控 (chrome): Remote control for Chrome & Edge on Windows & macOS: tabs, reload, address bar, back & reopen closed tab.
+- Claude Code (claude-code): Claude Code CLI & Desktop for Windows & macOS: ~/.claude/settings.json Hooks, one-tap approval & prompt sending.
+- Codex 桌面端 (codex): OpenAI Codex Desktop App (not terminal) for Windows & macOS: window focus, approval controls, new thread, dictation & hooks.
+- Cursor (cursor): Cursor IDE for Windows & macOS: window focus, ~/.cursor/hooks.json, Composer, accept/reject diffs & dictation.
+- 飞书 Feishu (feishu): Feishu / Lark Desktop control on Windows & macOS: quick search, meeting mic/camera mute, screenshot & quick reply.
+- 音乐遥控 (music-remote): Remote play/pause, skip tracks & volume for Spotify, Apple Music, NetEase & QQ Music.
+- Notion (notion): Notion Desktop remote for Windows & macOS: Quick Find, New Page, Sidebar toggle, Back & dictate notes.
+- OBS Studio (obs-studio): Remote record, stream, pause & mute controls for OBS Studio on Windows & macOS.
+- PPT 演示遥控 (powerpoint): Wireless slide presenter for PowerPoint, WPS, and macOS Keynote on Windows & macOS.
+- VS Code (vscode): Visual Studio Code remote deck on Windows & macOS: Command Palette, Quick Open, Terminal toggle, Save & Sidebar.
+- 微信桌面端 (wechat): WeChat Desktop remote for Windows & macOS: focus window, search, screenshot, lock & send text messages.
+- WorkBuddy (workbuddy): Tencent WorkBuddy / CodeBuddy Desktop for Windows & macOS: reliable window focus, chat panel, accept/stop hotkeys & prompts.

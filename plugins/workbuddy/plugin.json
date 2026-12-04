@@ -2,15 +2,21 @@
   "schemaVersion": 2,
   "id": "workbuddy",
   "name": "WorkBuddy",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "v2d-official",
   "category": "ai",
   "tags": [
     "AI",
     "编程助手",
-    "审批联动"
+    "双端适配"
   ],
-  "description": "Windows & macOS 自动适配 ~/.workbuddy / ~/.codebuddy 目录、窗口状态与审批放行",
+  "tagsEn": [
+    "AI",
+    "Coding",
+    "Dual-OS"
+  ],
+  "description": "腾讯 WorkBuddy / CodeBuddy 桌面端双端适配：自动定位窗口、快捷聚焦对话、审批放行与一键发送指令",
+  "descriptionEn": "Tencent WorkBuddy / CodeBuddy Desktop for Windows & macOS: reliable window focus, chat panel, accept/stop hotkeys & prompts.",
   "homepage": "https://copilot.tencent.com",
   "iconBg": "#ffffff",
   "detect": {
@@ -23,6 +29,7 @@
       "codebuddy"
     ],
     "startAppPatterns": [
+      "workbuddy.workbuddy",
       "workbuddy",
       "codebuddy"
     ],
@@ -34,10 +41,7 @@
       "/Applications/CodeBuddy.app",
       "/Applications/CodeBuddy CN.app"
     ],
-    "cliNames": [
-      "workbuddy",
-      "codebuddy"
-    ],
+    "cliNames": [],
     "sessionDirs": [
       "$HOME/.workbuddy/sessions",
       "$HOME/.workbuddy-ai/sessions",
@@ -67,7 +71,7 @@
     {
       "id": "launch",
       "label": "启动 WorkBuddy",
-      "hint": "打开并置顶",
+      "hint": "打开桌面端",
       "icon": "window",
       "kind": "primary",
       "when": "stopped",
@@ -88,35 +92,25 @@
     {
       "id": "approve_wait",
       "label": "允许执行",
-      "hint": "点击立即放行",
+      "hint": "Mod + Enter",
       "icon": "check",
       "kind": "primary",
       "when": "waiting_approval",
       "exec": {
-        "type": "uia",
-        "target": "approve"
+        "type": "hotkey",
+        "chord": "Mod + Enter"
       }
     },
     {
       "id": "stop_wait",
       "label": "拒绝 / 停止",
-      "hint": "中断当前输出",
+      "hint": "Esc",
       "icon": "stop",
       "kind": "danger",
       "when": "waiting_approval",
       "exec": {
-        "type": "uia",
-        "target": "stop"
-      }
-    },
-    {
-      "id": "focus_wait",
-      "label": "切到窗口",
-      "icon": "window",
-      "kind": "secondary",
-      "when": "waiting_approval",
-      "exec": {
-        "type": "focus"
+        "type": "hotkey",
+        "chord": "Esc"
       }
     },
     {
@@ -131,36 +125,52 @@
       }
     },
     {
+      "id": "chat_focus",
+      "label": "聚焦对话 / 语音",
+      "hint": "Mod + L",
+      "icon": "mic",
+      "kind": "secondary",
+      "when": "running",
+      "autoMic": true,
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + L"
+      }
+    },
+    {
       "id": "approve",
-      "label": "允许执行",
+      "label": "接受 / 确认",
+      "hint": "Mod + Enter",
       "icon": "check",
       "kind": "secondary",
       "when": "running",
       "exec": {
-        "type": "uia",
-        "target": "approve"
+        "type": "hotkey",
+        "chord": "Mod + Enter"
       }
     },
     {
       "id": "stop",
       "label": "停止生成",
+      "hint": "Esc",
       "icon": "stop",
       "kind": "secondary",
       "when": "running",
       "exec": {
-        "type": "uia",
-        "target": "stop"
+        "type": "hotkey",
+        "chord": "Esc"
       }
     },
     {
       "id": "new_chat",
       "label": "新对话",
+      "hint": "Mod + N",
       "icon": "spark",
       "kind": "secondary",
       "when": "running",
       "exec": {
-        "type": "uia",
-        "target": "new_chat"
+        "type": "hotkey",
+        "chord": "Mod + N"
       }
     },
     {
@@ -175,19 +185,6 @@
       }
     },
     {
-      "id": "voice_input",
-      "label": "语音输入",
-      "hint": "开口转文字",
-      "icon": "mic",
-      "kind": "secondary",
-      "when": "running",
-      "autoMic": true,
-      "exec": {
-        "type": "uia",
-        "target": "composer"
-      }
-    },
-    {
       "id": "compose",
       "label": "发文字指令",
       "icon": "send",
@@ -198,11 +195,5 @@
         "type": "send_text"
       }
     }
-  ],
-  "descriptionEn": "Auto-detects ~/.workbuddy & ~/.codebuddy workspaces, window focus, approval controls & session activity.",
-  "tagsEn": [
-    "AI",
-    "Coding",
-    "Hooks"
   ]
 }

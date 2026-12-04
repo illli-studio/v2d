@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "id": "wechat",
+  "name": "微信桌面端",
+  "version": "1.0.0",
+  "author": "v2d-official",
+  "category": "tools",
+  "tags": [
+    "聊天",
+    "微信",
+    "快捷回复"
+  ],
+  "tagsEn": [
+    "Chat",
+    "WeChat",
+    "Quick Reply"
+  ],
+  "description": "微信 Windows & macOS 桌面端遥控：置顶窗口、搜索联系人、一键截图、锁屏与手机快捷发文字",
+  "descriptionEn": "WeChat Desktop remote for Windows & macOS: focus window, search, screenshot, lock & send text messages.",
+  "homepage": "https://weixin.qq.com",
+  "iconBg": "#ecfdf5",
+  "detect": {
+    "aliases": [
+      "weixin"
+    ],
+    "windowPatterns": [
+      "wechat",
+      "weixin",
+      "微信",
+      "com.tencent.xinwechat"
+    ],
+    "startAppPatterns": [
+      "wechat",
+      "weixin",
+      "微信"
+    ],
+    "exePaths": [
+      "$PROGRAMFILES/Tencent/WeChat/WeChat.exe",
+      "$PROGRAMFILES86/Tencent/WeChat/WeChat.exe",
+      "$PROGRAMFILES/Tencent/Weixin/Weixin.exe",
+      "/Applications/WeChat.app"
+    ],
+    "cliNames": [],
+    "sessionDirs": []
+  },
+  "hook": {
+    "schema": "none",
+    "configPaths": [],
+    "events": []
+  },
+  "actions": [
+    {
+      "id": "launch",
+      "label": "启动微信",
+      "hint": "打开桌面端",
+      "icon": "window",
+      "kind": "primary",
+      "when": "stopped",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "focus",
+      "label": "切到微信",
+      "hint": "置顶到最前",
+      "icon": "window",
+      "kind": "primary",
+      "when": "running",
+      "exec": {
+        "type": "focus"
+      }
+    },
+    {
+      "id": "search",
+      "label": "搜索联系人",
+      "hint": "Mod + F",
+      "icon": "spark",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + F"
+      }
+    },
+    {
+      "id": "screenshot",
+      "label": "微信截图",
+      "hint": "Alt + A",
+      "hintMac": "⌃ + ⌘ + A",
+      "icon": "command",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Alt + A",
+        "chordMac": "Ctrl + Cmd + A"
+      }
+    },
+    {
+      "id": "lock",
+      "label": "锁定微信",
+      "hint": "Mod + L",
+      "icon": "stop",
+      "kind": "secondary",
+      "when": "running",
+      "exec": {
+        "type": "hotkey",
+        "chord": "Mod + L"
+      }
+    },
+    {
+      "id": "compose",
+      "label": "发消息",
+      "icon": "send",
+      "kind": "secondary",
+      "when": "always",
+      "ui": "compose",
+      "exec": {
+        "type": "send_text"
+      }
+    }
+  ]
+}
