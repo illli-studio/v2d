@@ -1,28 +1,38 @@
 <div align="center">
 
-<img src="public/assets/logo.png" width="84" height="84" alt="声控台 v2d logo" />
+<br/>
+
+<img src="public/assets/logo.png" width="76" height="76" alt="声控台 v2d logo" />
 
 <h1>声控台 · v2d</h1>
 
-<p><strong>不必连线，开口就控。</strong><br/>把手机变成电脑的局域网 48 kHz 低延迟无线麦克风与可滑动桌面控制中枢，Windows 与 macOS 双端原生支持。</p>
-
 <p>
-  <a href="README.md">English</a> · <strong>简体中文</strong>
+  <strong>不必连线，开口就控。</strong><br/>
+  <sub>把手机变成电脑的局域网 48 kHz 低延迟无线麦克风与可滑动桌面控制中枢，Windows 与 macOS 双端原生支持。</sub>
 </p>
 
 <p>
-  <a href="https://v2d.illli.cc/zh/"><img src="https://img.shields.io/badge/官网-v2d.illli.cc-5B52F5?style=flat-square&logo=googlechrome&logoColor=white" alt="官网" /></a>
-  <a href="https://github.com/illli-studio/v2d/releases/latest"><img src="https://img.shields.io/github/v/release/illli-studio/v2d?style=flat-square&color=15803D&label=下载客户端" alt="下载客户端" /></a>
-  <a href="https://v2d.illli.cc/zh/releases/"><img src="https://img.shields.io/badge/版本记录-实时同步-141518?style=flat-square" alt="版本记录" /></a>
-  <a href="https://v2d.illli.cc/zh/plugins/"><img src="https://img.shields.io/badge/插件广场-7%20个官方插件-6366F1?style=flat-square" alt="插件广场" /></a>
-  <a href="https://v2d.illli.cc/llms.txt"><img src="https://img.shields.io/badge/AI%20友好-llms.txt-0F172A?style=flat-square" alt="llms.txt" /></a>
-  <a href="#开源协议"><img src="https://img.shields.io/badge/License-MIT-64748B?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/illli-studio/v2d/releases/latest"><img src="public/assets/readme/btn-dl-zh.svg" height="38" alt="下载客户端" /></a>&nbsp;&nbsp;
+  <a href="https://v2d.illli.cc/zh/"><img src="public/assets/readme/btn-site-zh.svg" height="38" alt="官网 v2d.illli.cc" /></a>&nbsp;&nbsp;
+  <a href="https://v2d.illli.cc/zh/releases/"><img src="public/assets/readme/btn-rel-zh.svg" height="38" alt="版本记录" /></a>&nbsp;&nbsp;
+  <a href="https://v2d.illli.cc/llms.txt"><img src="public/assets/readme/btn-ai-zh.svg" height="38" alt="AI 规范 llms.txt" /></a>
+</p>
+
+<p>
+  <sub>
+    <a href="README.md">English</a> ·
+    <strong>简体中文</strong> ·
+    <a href="https://v2d.illli.cc/zh/plugins/">插件广场 (7)</a> ·
+    <a href="https://v2d.illli.cc/zh/create/">AI 插件说明书</a> ·
+    <a href="https://v2d.illli.cc/zh/docs/">使用文档</a> ·
+    MIT License
+  </sub>
 </p>
 
 <br/>
 
 <a href="https://v2d.illli.cc/zh/">
-  <img src="public/assets/hero-showcase.webp" width="920" alt="声控台 v2d 桌面端与微信小程序主视觉" />
+  <img src="public/assets/hero-showcase.webp" width="100%" alt="声控台 v2d 桌面端与微信小程序主视觉" />
 </a>
 
 </div>

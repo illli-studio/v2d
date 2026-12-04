@@ -1,28 +1,38 @@
 <div align="center">
 
-<img src="public/assets/logo.png" width="84" height="84" alt="v2d logo" />
+<br/>
+
+<img src="public/assets/logo.png" width="76" height="76" alt="v2d logo" />
 
 <h1>v2d · 声控台</h1>
 
-<p><strong>Zero cables, speak to control.</strong><br/>Turn your smartphone into a 48 kHz local Wi-Fi wireless microphone &amp; swipeable desktop control deck for Windows and macOS.</p>
-
 <p>
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+  <strong>Zero cables, speak to control.</strong><br/>
+  <sub>Turn your phone into a 48 kHz local Wi-Fi wireless microphone &amp; swipeable desktop control deck for Windows and macOS.</sub>
 </p>
 
 <p>
-  <a href="https://v2d.illli.cc/en/"><img src="https://img.shields.io/badge/Website-v2d.illli.cc-5B52F5?style=flat-square&logo=googlechrome&logoColor=white" alt="Website" /></a>
-  <a href="https://github.com/illli-studio/v2d/releases/latest"><img src="https://img.shields.io/github/v/release/illli-studio/v2d?style=flat-square&color=15803D&label=Download" alt="Latest Release" /></a>
-  <a href="https://v2d.illli.cc/en/releases/"><img src="https://img.shields.io/badge/Changelog-Live%20Sync-141518?style=flat-square" alt="Changelog" /></a>
-  <a href="https://v2d.illli.cc/en/plugins/"><img src="https://img.shields.io/badge/Plugins-7%20Official-6366F1?style=flat-square" alt="Official Plugins" /></a>
-  <a href="https://v2d.illli.cc/llms.txt"><img src="https://img.shields.io/badge/AI%20Ready-llms.txt-0F172A?style=flat-square" alt="llms.txt" /></a>
-  <a href="#license"><img src="https://img.shields.io/badge/License-MIT-64748B?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/illli-studio/v2d/releases/latest"><img src="public/assets/readme/btn-dl-en.svg" height="38" alt="Download v2d" /></a>&nbsp;&nbsp;
+  <a href="https://v2d.illli.cc/en/"><img src="public/assets/readme/btn-site-en.svg" height="38" alt="Website v2d.illli.cc" /></a>&nbsp;&nbsp;
+  <a href="https://v2d.illli.cc/en/releases/"><img src="public/assets/readme/btn-rel-en.svg" height="38" alt="Release Notes" /></a>&nbsp;&nbsp;
+  <a href="https://v2d.illli.cc/llms.txt"><img src="public/assets/readme/btn-ai-en.svg" height="38" alt="AI Spec llms.txt" /></a>
+</p>
+
+<p>
+  <sub>
+    <strong>English</strong> ·
+    <a href="README.zh-CN.md">简体中文</a> ·
+    <a href="https://v2d.illli.cc/en/plugins/">Plugin Marketplace (7)</a> ·
+    <a href="https://v2d.illli.cc/en/create/">AI Plugin Handbook</a> ·
+    <a href="https://v2d.illli.cc/en/docs/">Docs</a> ·
+    MIT License
+  </sub>
 </p>
 
 <br/>
 
 <a href="https://v2d.illli.cc/en/">
-  <img src="public/assets/hero-showcase.webp" width="920" alt="v2d Desktop & WeChat Mini Program showcase" />
+  <img src="public/assets/hero-showcase.webp" width="100%" alt="v2d Desktop & WeChat Mini Program showcase" />
 </a>
 
 </div>
