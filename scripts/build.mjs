@@ -777,70 +777,16 @@ a:hover { text-decoration: underline; }
 /* Centered Airy Hero Showcase Frame */
 .v2d-stage-frame {
   position: relative; z-index: 2;
-  max-width: 920px; margin: 12px auto 0;
-  border-radius: 28px; padding: 36px;
-  background:
-    radial-gradient(ellipse 75% 70% at 50% 0%, rgba(154, 146, 255, 0.28), transparent 68%),
-    linear-gradient(180deg, rgba(242, 240, 255, 0.88) 0%, rgba(255, 255, 255, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.98);
-  box-shadow: 0 32px 76px rgba(58, 48, 140, 0.085), 0 1px 3px rgba(20, 21, 24, 0.03);
+  max-width: 960px; margin: 14px auto 0;
+  border-radius: 28px; overflow: hidden;
+  background: #f2f0ff;
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 32px 76px rgba(58, 48, 140, 0.10), 0 2px 6px rgba(20, 21, 24, 0.04);
 }
-.v2d-stage-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 24px; align-items: stretch; }
-.v2d-console-mock {
-  border-radius: 22px; padding: 24px 26px; position: relative; overflow: hidden;
-  background: linear-gradient(155deg, #141726 0%, #1b223d 56%, #111422 100%);
-  color: #f4f7ff; display: flex; flex-direction: column; justify-content: space-between;
-  box-shadow: 0 22px 48px rgba(14, 18, 34, 0.18); min-height: 280px;
+.v2d-stage-img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 1672 / 941; object-fit: cover;
 }
-.v2d-console-aurora {
-  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
-}
-.v2d-cm-head, .v2d-cm-route { position: relative; z-index: 1; }
-.v2d-cm-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(226, 236, 255, 0.72); }
-.v2d-cm-pill {
-  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09); color: #fff; font-weight: 540;
-}
-.v2d-cm-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
-.v2d-wave-bars { display: flex; align-items: center; justify-content: center; gap: 6px; height: 84px; margin: 20px 0; }
-.v2d-wave-bars i {
-  display: block; width: 3.5px; border-radius: 999px;
-  background: linear-gradient(180deg, #93c5fd, #60a5fa, #a5b4fc);
-  animation: v2dWave 1.7s ease-in-out infinite alternate;
-}
-@keyframes v2dWave { from { transform: scaleY(0.28); opacity: 0.55; } to { transform: scaleY(1); opacity: 1; } }
-.v2d-cm-route {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.09);
-  font-size: 12px; color: rgba(226, 236, 255, 0.76);
-}
-.v2d-cm-chip { padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.075); color: rgba(255, 255, 255, 0.9); }
-
-/* Minimal Phone Deck inside Showcase */
-.phone-stage {
-  background: #ffffff; color: var(--ink);
-  border-radius: 22px; padding: 20px 20px 16px;
-  border: 1px solid rgba(20, 21, 24, 0.05);
-  box-shadow: 0 18px 40px rgba(24, 48, 92, 0.075);
-  display: flex; flex-direction: column;
-}
-.ps-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.ps-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-.ps-pill { font-size: 11px; font-weight: 580; color: var(--green); background: var(--green-soft); padding: 3px 10px; border-radius: 999px; }
-.ps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1; }
-.ps-tile {
-  border-radius: 15px; padding: 13px 13px 11px; background: #f7f8fb;
-  border: 1px solid rgba(20, 21, 24, 0.04);
-  display: flex; flex-direction: column; justify-content: space-between; min-height: 72px;
-}
-.ps-tile.primary { background: #141518; color: #fff; border-color: transparent; }
-.ps-tile.danger { background: #fef2f2; color: #dc2626; border-color: rgba(220, 38, 38, 0.12); }
-.ps-tile strong { font-size: 13px; font-weight: 600; }
-.ps-tile span { font-size: 10.5px; opacity: 0.68; }
-.ps-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
-.ps-dot { width: 6px; height: 6px; border-radius: 999px; border: 0; padding: 0; background: rgba(43, 138, 239, 0.22); cursor: pointer; transition: all 0.22s ease; }
-.ps-dot.active { width: 20px; background: var(--brand); }
-.ps-foot { margin-top: 9px; text-align: center; font-size: 11px; color: var(--ink3); }
 
 /* Generous Centered Section Rhythm */
 .v2d-sec { padding: 104px 0; }
@@ -924,20 +870,35 @@ a:hover { text-decoration: underline; }
   color: #fff; font-size: 13px; font-weight: 560;
 }
 .v2d-slide-art {
-  margin: 12px 12px 12px 0; border-radius: 18px; padding: 24px;
+  margin: 12px 12px 12px 0; border-radius: 18px; padding: 18px;
   display: flex; flex-direction: column; justify-content: space-between;
   position: relative; overflow: hidden;
 }
+.v2d-slide-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; z-index: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v2d-slide[data-pos="center"]:hover .v2d-slide-photo { transform: scale(1.03); }
+.v2d-slide-art::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 18, 28, 0.10) 0%, transparent 28%, transparent 56%, rgba(16, 18, 28, 0.26) 100%);
+}
 .v2d-slide-badge {
+  position: relative; z-index: 2;
   align-self: flex-start; padding: 5px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--ink); font-size: 11.5px; font-weight: 600;
+  box-shadow: 0 4px 14px rgba(16, 18, 28, 0.08);
 }
 .v2d-slide-ui {
-  border-radius: 16px; padding: 16px 18px;
+  position: relative; z-index: 2;
+  border-radius: 14px; padding: 13px 15px;
   background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 14px 32px rgba(20, 36, 68, 0.08);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 28px rgba(16, 24, 48, 0.14);
   color: var(--ink);
 }
 .v2d-slide-ui strong { display: block; font-size: 14px; font-weight: 660; }
@@ -1271,6 +1232,7 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
 <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/en${routeSuffix}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/logo.png">
+<script defer src="https://data.illli.cc/script.js" data-website-id="f7f8ec48-8e62-4f21-8e9c-b6f3158f082a"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(description)}">
@@ -1560,33 +1522,7 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
     </div>
 
     <div class="v2d-stage-frame">
-      <div class="v2d-stage-grid">
-        <div class="v2d-console-mock">
-          <canvas class="v2d-console-aurora" id="console-aurora" aria-hidden="true"></canvas>
-          <div class="v2d-cm-head">
-            <span class="v2d-cm-pill"><span class="v2d-cm-dot"></span>${isEn ? 'LAN Audio Active · 48 kHz' : '局域网收音就绪 · 48 kHz'}</span>
-            <span>PCM · Mono</span>
-          </div>
-          <div style="height:120px" aria-hidden="true"></div>
-          <div class="v2d-cm-route">
-            <span class="v2d-cm-chip">${isEn ? 'Phone Mic' : '手机无线麦'}</span>
-            <span>→</span>
-            <span class="v2d-cm-chip">${isEn ? 'Virtual Mic' : '虚拟麦克风'}</span>
-            <span>→</span>
-            <span class="v2d-cm-chip">${isEn ? 'Desktop & AI' : '桌面软件'}</span>
-          </div>
-        </div>
-
-        <div class="phone-stage" aria-label="Interactive Phone Card Preview">
-          <div class="ps-top">
-            <div class="ps-title"><span id="ps-name">${esc(stageCards[0]?.name || 'v2d')}</span></div>
-            <span class="ps-pill">${esc(stageCards[0]?.status || '')}</span>
-          </div>
-          <div class="ps-grid" id="ps-grid"></div>
-          <div class="ps-dots" id="ps-dots"></div>
-          <div class="ps-foot">${esc(t.stageMic)}</div>
-        </div>
-      </div>
+      <img class="v2d-stage-img" src="/assets/hero-showcase.webp" alt="${isEn ? 'v2d Desktop and WeChat Mini Program wireless microphone and control deck' : '声控台 v2d 桌面端与微信小程序无线麦克风及控制中枢'}" width="1672" height="941" decoding="async" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -1699,13 +1635,8 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
         <span class="v2d-morandi-tag" style="background:${s.color}">${esc(s.tag)}</span>
       </div>
       <div class="v2d-slide-art" style="background:${s.bg}">
+        <img class="v2d-slide-photo" src="/assets/scenario-${i + 1}.webp" alt="${esc(s.title)}" width="960" height="1280" loading="lazy" decoding="async">
         <span class="v2d-slide-badge">${esc(s.badge)}</span>
-        <svg viewBox="0 0 240 90" width="100%" height="84" fill="none" aria-hidden="true" style="opacity:0.44;margin:auto 0">
-          <path d="M8 54 C 48 16, 86 84, 126 44 S 196 18, 232 52" stroke="#5b52f5" stroke-width="2" stroke-linecap="round"/>
-          <path d="M8 64 C 52 28, 92 86, 134 52 S 196 28, 232 60" stroke="#8b5cf6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
-          <circle cx="126" cy="44" r="18" stroke="#5b52f5" stroke-opacity="0.28" stroke-width="1.2"/>
-          <circle cx="126" cy="44" r="32" stroke="#5b52f5" stroke-opacity="0.16" stroke-width="1"/>
-        </svg>
         <div class="v2d-slide-ui">
           <strong>${esc(s.cardTitle)}</strong>
           <span>${esc(s.cardSub)}</span>
@@ -1892,27 +1823,7 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
     })
     .catch(() => {})
 
-  // 3. Interactive Phone Card Deck inside Hero Showcase
-  const cards = ${JSON.stringify(stageCards)}
-  const grid = document.getElementById('ps-grid')
-  const dots = document.getElementById('ps-dots')
-  const nameEl = document.getElementById('ps-name')
-  let idx = 0
-  function renderCard(i) {
-    idx = i % cards.length
-    const c = cards[idx]
-    if (!c) return
-    nameEl.textContent = c.name
-    grid.innerHTML = c.actions.map((a) => \`<div class="ps-tile \${a.kind}"><strong>\${a.label}</strong>\${a.hint ? '<span>' + a.hint + '</span>' : ''}</div>\`).join('')
-    dots.innerHTML = cards.map((_, j) => \`<button type="button" class="ps-dot \${j===idx?'active':''}" aria-label="Card \${j+1}"></button>\`).join('')
-    dots.querySelectorAll('.ps-dot').forEach((b, j) => b.addEventListener('click', () => renderCard(j)))
-  }
-  if (cards.length) {
-    renderCard(0)
-    setInterval(() => renderCard(idx + 1), 4600)
-  }
-
-  // 4. 3D-Perspective 5-Card Scenarios Carousel
+  // 3. 3D-Perspective 5-Card Scenarios Carousel
   const slides = [...document.querySelectorAll('#v2d-carousel-stage .v2d-slide')]
   const cdots = [...document.querySelectorAll('#v2d-carousel-dots .v2d-cdot')]
   let cur = 0
@@ -2056,7 +1967,6 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
     requestAnimationFrame(frame)
   }
   mountVoiceAurora(document.getElementById('hero-particles'), 'light')
-  mountVoiceAurora(document.getElementById('console-aurora'), 'dark')
 })()
 </script>`
 
