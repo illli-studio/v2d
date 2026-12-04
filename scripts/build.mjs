@@ -615,6 +615,7 @@ async function fetchReleasesSnapshot() {
 
 const ICO_WIN = `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.6l6-.8v5.8H1V2.6zm0 10.8l6 .8V8.4H1v5zm6.8.9l7.2 1V8.4H7.8v5.9zm0-12.6v5.9H15V.7l-7.2 1z"/></svg>`
 const ICO_APPLE = `<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.6 8.4c0-1.6 1.3-2.4 1.4-2.5-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.2.9 6.9.6.8 1.3 1.7 2.2 1.7.9 0 1.2-.6 2.3-.6s1.4.6 2.3.6c.9 0 1.6-.8 2.1-1.7.7-1 1-2 1-2-.1 0-2.3-.9-2.3-2.8zM9.9 3.5c.5-.6.8-1.4.7-2.2-.7 0-1.6.5-2.1 1.1-.4.5-.8 1.4-.7 2.2.8.1 1.6-.4 2.1-1.1z"/></svg>`
+const ICO_GITHUB = `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`
 const ICO_CHECK = `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1 6.5-7"/></svg>`
 const ICO_MIC = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>`
 
@@ -694,6 +695,14 @@ a:hover { text-decoration: underline; }
 .nav-dl-btn:hover { background: #262830 !important; transform: translateY(-1px); box-shadow: 0 10px 24px rgba(20, 21, 24, 0.22); }
 .lang-link { color: rgba(20, 21, 24, 0.48) !important; font-size: 13px !important; min-width: 28px; text-align: center; }
 .lang-link:hover { color: var(--ink) !important; }
+.nav-gh-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 999px;
+  color: rgba(20, 21, 24, 0.58) !important; padding: 0 !important;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+.nav-gh-link::after { display: none !important; }
+.nav-gh-link:hover { color: var(--ink) !important; background: rgba(20, 21, 24, 0.055); text-decoration: none; }
 
 /* Unified Soft Indigo-Lavender Top Wash for All Subpages */
 .subpage-shell {
@@ -1145,94 +1154,67 @@ a:hover { text-decoration: underline; }
   font-size: 12.8px; color: var(--ink3); border-top: 1px solid rgba(20, 21, 24, 0.045);
 }
 
-/* Releases Timeline Page (/releases/) */
-.rel-hero { text-align: center; max-width: 720px; margin: 0 auto 36px; padding-top: 14px; }
-.rel-hero h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 740; letter-spacing: -0.03em; line-height: 1.18; color: var(--ink); }
-.rel-hero p { margin-top: 12px; font-size: 15.5px; color: var(--ink2); line-height: 1.7; }
-.rel-sync-bar {
-  margin-top: 20px; display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
-  padding: 6px 8px 6px 14px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86); border: 1px solid rgba(20, 21, 24, 0.08);
-  box-shadow: 0 8px 24px rgba(42, 36, 110, 0.05); font-size: 12.5px; color: var(--ink2);
-}
-.rel-sync-dot {
-  width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18); flex: none;
-}
-.rel-sync-dot.is-busy { background: var(--brand); box-shadow: 0 0 0 3px rgba(91, 82, 245, 0.18); }
-.rel-refresh-btn {
-  height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(20, 21, 24, 0.09);
-  background: #fff; color: var(--ink); font-size: 12px; font-weight: 560; cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-.rel-refresh-btn:hover { border-color: var(--brand); color: var(--brand); }
-.rel-gh-link { font-size: 12.5px; font-weight: 560; color: var(--ink2); padding: 0 8px; }
-.rel-gh-link:hover { color: var(--brand); text-decoration: none; }
+/* Minimal Releases Timeline Page (/releases/) */
+.rel-hero { max-width: 820px; margin: 0 auto 36px; padding-top: 20px; }
+.rel-hero h1 { font-size: clamp(28px, 3.6vw, 38px); font-weight: 740; letter-spacing: -0.03em; line-height: 1.18; color: var(--ink); }
+.rel-hero p { margin-top: 8px; font-size: 15px; color: var(--ink2); line-height: 1.6; }
 
 .rel-timeline {
-  position: relative; max-width: 860px; margin: 0 auto;
-  display: flex; flex-direction: column; gap: 22px; padding-left: 28px;
+  position: relative; max-width: 820px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 20px; padding-left: 26px;
 }
 .rel-timeline::before {
-  content: ""; position: absolute; left: 8px; top: 18px; bottom: 18px; width: 2px;
-  background: linear-gradient(180deg, rgba(91, 82, 245, 0.45), rgba(20, 21, 24, 0.08));
+  content: ""; position: absolute; left: 7px; top: 20px; bottom: 20px; width: 1.5px;
+  background: linear-gradient(180deg, rgba(91, 82, 245, 0.36), rgba(20, 21, 24, 0.07));
   border-radius: 999px;
 }
 .rel-item { position: relative; }
 .rel-node {
-  position: absolute; left: -26px; top: 28px; width: 14px; height: 14px; border-radius: 50%;
-  background: #fff; border: 3px solid rgba(20, 21, 24, 0.24); z-index: 1;
+  position: absolute; left: -24px; top: 29px; width: 11px; height: 11px; border-radius: 50%;
+  background: #fff; border: 2.5px solid rgba(20, 21, 24, 0.22); z-index: 1;
 }
 .rel-item.is-latest .rel-node {
   border-color: var(--brand); background: var(--brand);
-  box-shadow: 0 0 0 5px rgba(91, 82, 245, 0.16);
+  box-shadow: 0 0 0 4px rgba(91, 82, 245, 0.14);
 }
-.rel-card { padding: 26px 28px; }
+.rel-card { padding: 24px 28px; }
 .rel-item.is-latest .rel-card {
-  border-color: rgba(91, 82, 245, 0.24);
-  box-shadow: 0 18px 44px rgba(58, 48, 140, 0.08), 0 1px 3px rgba(20, 21, 24, 0.03);
+  border-color: rgba(91, 82, 245, 0.2);
+  box-shadow: 0 16px 40px rgba(58, 48, 140, 0.065), 0 1px 3px rgba(20, 21, 24, 0.025);
 }
 .rel-card-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding-bottom: 16px; border-bottom: 1px solid var(--line);
+  padding-bottom: 14px; border-bottom: 1px solid var(--line);
 }
 .rel-card-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .rel-tag {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 16px; font-weight: 760; color: var(--ink); letter-spacing: -0.02em;
+  font-size: 16.5px; font-weight: 740; color: var(--ink); letter-spacing: -0.02em;
 }
-.rel-name { font-size: 15px; font-weight: 620; color: var(--ink2); }
+.rel-name { font-size: 14.5px; font-weight: 560; color: var(--ink2); }
 .rel-card-right { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink3); }
 .rel-card-right a { color: var(--ink3); font-weight: 540; }
 .rel-card-right a:hover { color: var(--brand); text-decoration: none; }
-.rel-body { padding: 16px 0 4px !important; }
-.rel-body h2, .rel-body h3 { font-size: 15.5px; font-weight: 700; margin: 14px 0 8px; padding: 0; border: 0; color: var(--ink); }
-.rel-body h4 { font-size: 14px; font-weight: 660; margin: 12px 0 6px; color: var(--ink); }
-.rel-body p { font-size: 14.2px; margin: 6px 0; color: var(--ink2); }
-.rel-body ul { margin: 6px 0 10px; padding-left: 20px; font-size: 14px; color: #2b2e3d; }
+.rel-body { padding: 14px 0 2px !important; }
+.rel-body h2, .rel-body h3 { font-size: 15px; font-weight: 680; margin: 12px 0 6px; padding: 0; border: 0; color: var(--ink); }
+.rel-body h4 { font-size: 13.8px; font-weight: 640; margin: 10px 0 5px; color: var(--ink); }
+.rel-body p { font-size: 14px; margin: 6px 0; color: var(--ink2); }
+.rel-body ul { margin: 6px 0 8px; padding-left: 18px; font-size: 14px; color: #2b2e3d; }
 .rel-body li { margin: 5px 0; line-height: 1.65; }
 .rel-assets {
-  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
 }
 .rel-asset-btn {
-  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px;
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px;
   border-radius: 999px; border: 1px solid rgba(20, 21, 24, 0.1); background: #fff;
-  color: var(--ink); font-size: 13px; font-weight: 580;
+  color: var(--ink); font-size: 13px; font-weight: 560;
   transition: transform 0.15s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
-.rel-asset-btn:hover { text-decoration: none; transform: translateY(-1px); border-color: rgba(91, 82, 245, 0.32); box-shadow: 0 8px 20px rgba(42, 36, 110, 0.07); }
+.rel-asset-btn:hover { text-decoration: none; transform: translateY(-1px); border-color: rgba(91, 82, 245, 0.3); box-shadow: 0 8px 20px rgba(42, 36, 110, 0.06); }
 .rel-asset-btn.is-primary { background: #141518; border-color: #141518; color: #fff; }
 .rel-asset-btn.is-primary:hover { background: #262830; }
-.rel-asset-size { font-size: 11.5px; opacity: 0.72; font-weight: 500; }
-.rel-sha-drawer { margin-top: 12px; }
-.rel-sha-drawer summary { font-size: 12.5px; color: var(--ink3); cursor: pointer; list-style: none; }
-.rel-sha-drawer summary:hover { color: var(--ink); }
-.rel-sha-list {
-  margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: #f6f7fb;
-  border: 1px solid var(--line); font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 11.5px; color: var(--ink2); line-height: 1.7; word-break: break-all;
-}
+.rel-asset-size { font-size: 11.5px; opacity: 0.68; font-weight: 500; }
 .rel-empty { text-align: center; padding: 48px 24px; color: var(--ink2); }
 @media (max-width: 900px) {
   .rel-timeline { padding-left: 0; }
@@ -1305,6 +1287,7 @@ function pageShell({ lang, title, description, activeNav, routeSuffix, bodyHtml,
     <nav class="nav" aria-label="Main Navigation">
       ${navItems.map((n) => `<a href="${n.href}"${activeNav === n.key ? ' class="active"' : ''}>${n.label}</a>`).join('')}
       <a class="lang-link" href="${switchHref}" data-set-lang="${t.otherLang}">${t.switchLabel}</a>
+      <a class="nav-gh-link" href="https://github.com/${SITE_REPO}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">${ICO_GITHUB}</a>
       <a class="nav-dl-btn" id="nav-dl-btn" href="${prefix}/#download">${lang === 'en' ? 'Download' : '下载客户端'}</a>
     </nav>
   </div>
@@ -2486,19 +2469,22 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
     }))
   }
 
-  // 7. Releases Timeline Page (/releases/) — Build-time snapshot + Live GitHub Releases API Auto-Sync
+  // 7. Releases Timeline Page (/releases/) — Minimalist design + Silent Live GitHub Releases Sync
   const fmtBytes = (b) => (b && b > 0 ? `${(b / 1048576).toFixed(1)} MB` : '')
+  const isRedundantTitle = (rel) => {
+    const n = String(rel.name || '').trim().toLowerCase()
+    const tag = String(rel.tag || '').trim().toLowerCase()
+    return !n || n === tag || n === `v2d ${tag}` || n === `声控台 ${tag}`
+  }
   const renderReleaseItem = (rel, index) => {
     const winAsset = (rel.assets || []).find((a) => /setup.*\.exe$/i.test(a.name)) || (rel.assets || []).find((a) => /\.exe$/i.test(a.name))
     const macAsset = (rel.assets || []).find((a) => /\.dmg$/i.test(a.name))
-    const shaAsset = (rel.assets || []).find((a) => /sha256/i.test(a.name))
     const hasDownloads = Boolean(winAsset || macAsset)
     const cleaned = cleanReleaseBody(rel.body, hasDownloads)
     const bodyHtml = cleaned
       ? renderMarkdown(cleaned, prefix)
       : `<p>${isEn ? 'See GitHub release for full notes.' : '本次更新包含客户端体验优化与稳定性提升。'}</p>`
     const dateStr = rel.publishedAt ? String(rel.publishedAt).slice(0, 10) : ''
-    const digests = [winAsset, macAsset].filter((a) => a && a.digest)
 
     return `<article class="rel-item${index === 0 ? ' is-latest' : ''}">
       <span class="rel-node" aria-hidden="true"></span>
@@ -2508,7 +2494,7 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
             <span class="rel-tag">${esc(rel.tag)}</span>
             ${index === 0 ? `<span class="badge badge-green">${isEn ? 'Latest' : '最新版'}</span>` : ''}
             ${rel.prerelease ? `<span class="badge badge-brand">${isEn ? 'Pre-release' : '预览版'}</span>` : ''}
-            ${rel.name && rel.name !== rel.tag ? `<span class="rel-name">${esc(rel.name)}</span>` : ''}
+            ${!isRedundantTitle(rel) ? `<span class="rel-name">${esc(rel.name)}</span>` : ''}
           </div>
           <div class="rel-card-right">
             ${dateStr ? `<time datetime="${esc(rel.publishedAt)}">${esc(dateStr)}</time>` : ''}
@@ -2517,39 +2503,23 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
         </div>
         <div class="prose rel-body">${bodyHtml}</div>
         ${hasDownloads ? `<div class="rel-assets">
-          ${winAsset ? `<a class="rel-asset-btn is-primary" href="${esc(winAsset.downloadUrl)}">${ICO_WIN}<span>${isEn ? 'Windows Installer' : '下载 Windows 版'}</span>${winAsset.size ? `<span class="rel-asset-size">${fmtBytes(winAsset.size)}</span>` : ''}</a>` : ''}
-          ${macAsset ? `<a class="rel-asset-btn" href="${esc(macAsset.downloadUrl)}">${ICO_APPLE}<span>${isEn ? 'macOS Installer' : '下载 macOS 版'}</span>${macAsset.size ? `<span class="rel-asset-size">${fmtBytes(macAsset.size)}</span>` : ''}</a>` : ''}
-          ${shaAsset ? `<a class="rel-asset-btn" href="${esc(shaAsset.downloadUrl)}" target="_blank" rel="noopener">SHA256SUMS.txt</a>` : ''}
+          ${winAsset ? `<a class="rel-asset-btn is-primary" href="${esc(winAsset.downloadUrl)}">${ICO_WIN}<span>${isEn ? 'Windows' : '下载 Windows 版'}</span>${winAsset.size ? `<span class="rel-asset-size">${fmtBytes(winAsset.size)}</span>` : ''}</a>` : ''}
+          ${macAsset ? `<a class="rel-asset-btn" href="${esc(macAsset.downloadUrl)}">${ICO_APPLE}<span>${isEn ? 'macOS' : '下载 macOS 版'}</span>${macAsset.size ? `<span class="rel-asset-size">${fmtBytes(macAsset.size)}</span>` : ''}</a>` : ''}
         </div>` : ''}
-        ${digests.length ? `<details class="rel-sha-drawer">
-          <summary>${isEn ? 'Show SHA-256 checksums ▾' : '查看 SHA-256 校验值 ▾'}</summary>
-          <div class="rel-sha-list">${digests.map((a) => `<div><strong>${esc(a.name)}</strong><br>${esc(a.digest)}</div>`).join('')}</div>
-        </details>` : ''}
       </div>
     </article>`
   }
 
   const initialTimelineHtml = releases.length
     ? releases.map((r, i) => renderReleaseItem(r, i)).join('\n')
-    : `<div class="card rel-empty">${isEn ? 'Loading release history from GitHub…' : '正在从 GitHub 获取最新发行记录…'}</div>`
+    : `<div class="card rel-empty">${isEn ? 'Loading release history…' : '正在加载版本记录…'}</div>`
 
   const releasesBody = `
 <section class="sec" style="padding-top:16px;padding-bottom:76px">
   <div class="wrap">
     <div class="rel-hero">
-      <div class="bp-kicker">${isEn ? 'Live Sync · GitHub Releases' : '实时同步 · GitHub Releases'}</div>
       <h1>${esc(t.releasesTitle)}</h1>
-      <p>${isEn
-        ? 'Every official v2d Desktop release for Windows & macOS — changelogs, installers, and SHA-256 checksums synced automatically from GitHub.'
-        : '声控台 (v2d) Windows 与 macOS 双端官方发行记录、更新日志与安装包校验信息，自动与 GitHub Releases 保持同步。'}</p>
-      <div class="rel-sync-bar">
-        <span class="rel-sync-dot" id="rel-sync-dot"></span>
-        <span id="rel-sync-text">${releases.length
-          ? (isEn ? `${releases.length} releases loaded · syncing latest…` : `已加载 ${releases.length} 个版本 · 正在检查 GitHub 最新记录…`)
-          : (isEn ? 'Syncing with GitHub Releases…' : '正在连接 GitHub Releases…')}</span>
-        <button type="button" class="rel-refresh-btn" id="rel-refresh-btn">${isEn ? 'Refresh' : '刷新'}</button>
-        <a class="rel-gh-link" href="${RELEASES_URL}" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
+      <p>${isEn ? 'Every release and improvement to v2d Desktop.' : '声控台 (v2d) 的每次更新与版本下载'}</p>
     </div>
 
     <div class="rel-timeline" id="rel-timeline">
@@ -2567,12 +2537,14 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
   const icoWin = ${JSON.stringify(ICO_WIN)}
   const icoApple = ${JSON.stringify(ICO_APPLE)}
   const timeline = document.getElementById('rel-timeline')
-  const syncDot = document.getElementById('rel-sync-dot')
-  const syncText = document.getElementById('rel-sync-text')
-  const refreshBtn = document.getElementById('rel-refresh-btn')
 
   const escHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
   const fmtBytes = (b) => (b && b > 0 ? (b / 1048576).toFixed(1) + ' MB' : '')
+  const isRedundant = (rel) => {
+    const n = String(rel.name || '').trim().toLowerCase()
+    const tag = String(rel.tag || '').trim().toLowerCase()
+    return !n || n === tag || n === 'v2d ' + tag || n === '声控台 ' + tag
+  }
 
   function renderInlineMd(text) {
     let out = escHtml(text)
@@ -2617,12 +2589,11 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
 
   function normalizeGh(r) {
     const assets = (Array.isArray(r.assets) ? r.assets : [])
-      .filter((a) => a && a.name && /\\.(exe|dmg|txt)$/i.test(a.name))
+      .filter((a) => a && a.name && /\\.(exe|dmg)$/i.test(a.name))
       .map((a) => ({
         name: String(a.name),
         size: Number(a.size || 0),
         downloadUrl: String(a.browser_download_url || a.downloadUrl || ''),
-        digest: typeof a.digest === 'string' ? a.digest.replace(/^sha256:/i, '') : '',
       }))
     return {
       tag: String(r.tag_name || r.tag || ''),
@@ -2645,10 +2616,8 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
       const assets = rel.assets || []
       const winAsset = assets.find((a) => /setup.*\\.exe$/i.test(a.name)) || assets.find((a) => /\\.exe$/i.test(a.name))
       const macAsset = assets.find((a) => /\\.dmg$/i.test(a.name))
-      const shaAsset = assets.find((a) => /sha256/i.test(a.name))
       const hasDl = Boolean(winAsset || macAsset)
       const dateStr = rel.publishedAt ? rel.publishedAt.slice(0, 10) : ''
-      const digests = [winAsset, macAsset].filter((a) => a && a.digest)
       return '<article class="rel-item' + (idx === 0 ? ' is-latest' : '') + '">' +
         '<span class="rel-node" aria-hidden="true"></span>' +
         '<div class="card rel-card">' +
@@ -2657,7 +2626,7 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
               '<span class="rel-tag">' + escHtml(rel.tag) + '</span>' +
               (idx === 0 ? '<span class="badge badge-green">' + (isEn ? 'Latest' : '最新版') + '</span>' : '') +
               (rel.prerelease ? '<span class="badge badge-brand">' + (isEn ? 'Pre-release' : '预览版') + '</span>' : '') +
-              (rel.name && rel.name !== rel.tag ? '<span class="rel-name">' + escHtml(rel.name) + '</span>' : '') +
+              (!isRedundant(rel) ? '<span class="rel-name">' + escHtml(rel.name) + '</span>' : '') +
             '</div>' +
             '<div class="rel-card-right">' +
               (dateStr ? '<time datetime="' + escHtml(rel.publishedAt) + '">' + escHtml(dateStr) + '</time>' : '') +
@@ -2666,57 +2635,33 @@ function buildLangSite(lang, registry, docs, blog, releases = []) {
           '</div>' +
           '<div class="prose rel-body">' + renderSimpleMd(rel.body, hasDl) + '</div>' +
           (hasDl ? '<div class="rel-assets">' +
-            (winAsset ? '<a class="rel-asset-btn is-primary" href="' + escHtml(winAsset.downloadUrl) + '">' + icoWin + '<span>' + (isEn ? 'Windows Installer' : '下载 Windows 版') + '</span>' + (winAsset.size ? '<span class="rel-asset-size">' + fmtBytes(winAsset.size) + '</span>' : '') + '</a>' : '') +
-            (macAsset ? '<a class="rel-asset-btn" href="' + escHtml(macAsset.downloadUrl) + '">' + icoApple + '<span>' + (isEn ? 'macOS Installer' : '下载 macOS 版') + '</span>' + (macAsset.size ? '<span class="rel-asset-size">' + fmtBytes(macAsset.size) + '</span>' : '') + '</a>' : '') +
-            (shaAsset ? '<a class="rel-asset-btn" href="' + escHtml(shaAsset.downloadUrl) + '" target="_blank" rel="noopener">SHA256SUMS.txt</a>' : '') +
+            (winAsset ? '<a class="rel-asset-btn is-primary" href="' + escHtml(winAsset.downloadUrl) + '">' + icoWin + '<span>' + (isEn ? 'Windows' : '下载 Windows 版') + '</span>' + (winAsset.size ? '<span class="rel-asset-size">' + fmtBytes(winAsset.size) + '</span>' : '') + '</a>' : '') +
+            (macAsset ? '<a class="rel-asset-btn" href="' + escHtml(macAsset.downloadUrl) + '">' + icoApple + '<span>' + (isEn ? 'macOS' : '下载 macOS 版') + '</span>' + (macAsset.size ? '<span class="rel-asset-size">' + fmtBytes(macAsset.size) + '</span>' : '') + '</a>' : '') +
           '</div>' : '') +
-          (digests.length ? '<details class="rel-sha-drawer"><summary>' + (isEn ? 'Show SHA-256 checksums ▾' : '查看 SHA-256 校验值 ▾') + '</summary><div class="rel-sha-list">' + digests.map((a) => '<div><strong>' + escHtml(a.name) + '</strong><br>' + escHtml(a.digest) + '</div>').join('') + '</div></details>' : '') +
         '</div>' +
       '</article>'
     }).join('')
   }
 
   async function syncFromGithub() {
-    if (syncDot) syncDot.classList.add('is-busy')
-    if (refreshBtn) refreshBtn.disabled = true
     try {
       const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
       if (!res.ok) throw new Error('HTTP ' + res.status)
       const raw = await res.json()
       const list = Array.isArray(raw) ? raw.filter((r) => r && !r.draft && r.tag_name).map(normalizeGh) : []
-      if (list.length) {
-        renderTimeline(list)
-        if (syncText) syncText.textContent = isEn
-          ? 'Synced live with GitHub · ' + list.length + ' release(s) · Latest ' + list[0].tag
-          : '已实时同步 GitHub · 共 ' + list.length + ' 个版本 · 最新 ' + list[0].tag
-        return
-      }
+      if (list.length) renderTimeline(list)
     } catch {
-      // Fallback to build-time /releases.json snapshot
       try {
         const res = await fetch(fallbackUrl)
         if (res.ok) {
           const data = await res.json()
           const list = Array.isArray(data.releases) ? data.releases.map(normalizeGh) : []
-          if (list.length) {
-            renderTimeline(list)
-            if (syncText) syncText.textContent = isEn
-              ? 'Showing synced mirror · ' + list.length + ' release(s)'
-              : '已展示官网同步快照 · 共 ' + list.length + ' 个版本'
-            return
-          }
+          if (list.length) renderTimeline(list)
         }
       } catch {}
-      if (syncText) syncText.textContent = isEn
-        ? 'Showing cached release list (GitHub API unavailable)'
-        : '已展示缓存记录（当前网络无法直连 GitHub API）'
-    } finally {
-      if (syncDot) syncDot.classList.remove('is-busy')
-      if (refreshBtn) refreshBtn.disabled = false
     }
   }
 
-  if (refreshBtn) refreshBtn.addEventListener('click', syncFromGithub)
   syncFromGithub()
 })()
 </script>`
