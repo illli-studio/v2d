@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "chatgpt",
   "name": "ChatGPT / Codex",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "author": "v2d-official",
   "category": "ai",
   "tags": [
@@ -43,10 +43,7 @@
       "$LOCALAPPDATA/Programs/Codex/Codex.exe"
     ],
     "cliNames": [],
-    "sessionDirs": [
-      "$CODEX_HOME/sessions",
-      "$HOME/.codex/sessions"
-    ],
+    "sessionDirs": [],
     "voiceProbe": "gpt"
   },
   "hook": {
